@@ -2664,12 +2664,15 @@ export function KhataBookApp() {
         </div>
       )}
 
-      {/* Mid-page Ad Slot */}
-      <div className="w-full bg-slate-200/70 border border-dashed border-slate-300 rounded-lg p-2.5 sm:p-3 text-center text-xs text-slate-500 no-print flex items-center justify-between px-3 sm:px-4">
-        <span className="font-semibold text-slate-600 truncate">Advertisement Slot (Vyapar Loans &amp; Business Banking)</span>
-        <span className="text-[10px] bg-slate-300 px-1.5 py-0.5 rounded uppercase font-bold text-slate-600 shrink-0">
-          Ad
-        </span>
+      {/* Google AdSense In-Feed Slot (Hidden until filled) */}
+      <div className="adsense-slot-wrapper no-print" data-slot-key="khata-book-infeed" aria-hidden="true">
+        <ins
+          className="adsbygoogle hidden"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="khata-book-infeed"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
       </div>
 
       {/* FAQs Section (Khata Book & WhatsApp Reminder FAQs) */}

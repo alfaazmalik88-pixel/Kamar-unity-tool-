@@ -1338,44 +1338,64 @@ export default function App() {
               </h4>
               <ul className="space-y-2 text-xs text-slate-400">
                 <li>
-                  <button
-                    onClick={() => setActivePage('about')}
+                  <a
+                    href="/about"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActivePage('about');
+                    }}
                     className="hover:text-sky-400 transition-colors text-left cursor-pointer"
                   >
                     About Us
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setActivePage('contact')}
+                  <a
+                    href="/contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActivePage('contact');
+                    }}
                     className="hover:text-sky-400 transition-colors text-left cursor-pointer"
                   >
                     Contact Us
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setActivePage('privacy')}
+                  <a
+                    href="/privacy-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActivePage('privacy');
+                    }}
                     className="hover:text-sky-400 transition-colors text-left cursor-pointer"
                   >
                     Privacy Policy
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setActivePage('terms')}
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActivePage('terms');
+                    }}
                     className="hover:text-sky-400 transition-colors text-left cursor-pointer"
                   >
                     Terms &amp; Conditions
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setActivePage('refundPolicy')}
+                  <a
+                    href="/refund-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActivePage('refundPolicy');
+                    }}
                     className="hover:text-sky-400 transition-colors text-left cursor-pointer"
                   >
                     Refund &amp; Cancellation Policy
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -1387,40 +1407,60 @@ export default function App() {
               &copy; 2026 <strong className="text-white">FastUtility</strong> (viralclipai.in) &mdash; A ViralClipAI Utility Hub
             </div>
             <div className="flex flex-wrap items-center gap-3.5">
-              <button
-                onClick={() => setActivePage('privacy')}
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('privacy');
+                }}
                 className="hover:text-white cursor-pointer"
               >
                 Privacy Policy
-              </button>
+              </a>
               <span aria-hidden="true">·</span>
-              <button
-                onClick={() => setActivePage('terms')}
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('terms');
+                }}
                 className="hover:text-white cursor-pointer"
               >
                 Terms
-              </button>
+              </a>
               <span aria-hidden="true">·</span>
-              <button
-                onClick={() => setActivePage('refundPolicy')}
+              <a
+                href="/refund-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('refundPolicy');
+                }}
                 className="hover:text-white cursor-pointer"
               >
                 Refund Policy
-              </button>
+              </a>
               <span aria-hidden="true">·</span>
-              <button
-                onClick={() => setActivePage('about')}
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('about');
+                }}
                 className="hover:text-white cursor-pointer"
               >
                 About
-              </button>
+              </a>
               <span aria-hidden="true">·</span>
-              <button
-                onClick={() => setActivePage('contact')}
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('contact');
+                }}
                 className="hover:text-white cursor-pointer"
               >
                 Contact
-              </button>
+              </a>
             </div>
           </div>
         </div>

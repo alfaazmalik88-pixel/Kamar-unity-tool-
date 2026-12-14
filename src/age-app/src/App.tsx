@@ -962,17 +962,20 @@ Online Age Calculator: https://onlineagecalculator.app`;
 
   return (
     <div className="min-h-screen bg-[#f0f2f5] text-slate-800 flex flex-col items-center px-3 py-2 sm:p-6 antialiased pb-24 sm:pb-8 w-full">
-      {/* 1. Top Banner (Fixed Size 320x50 ya Responsive Banner - AdSense Display) */}
+      {/* 1. Google AdSense Top Slot (Hidden until filled) */}
       <div
         id="adSlotTop"
-        className="w-full max-w-[480px] h-[50px] sm:h-[55px] bg-white border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center text-center px-3 py-1 my-1.5 shadow-xs transition hover:border-slate-400 select-none overflow-hidden"
+        className="adsense-slot-wrapper no-print w-full max-w-[480px]"
+        data-slot-key="age-top-banner"
+        aria-hidden="true"
       >
-        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-0.5">
-          Advertisement • AdSense Display Responsive (320x50 Mobile Strip)
-        </span>
-        <span className="text-xs text-slate-600 font-semibold truncate max-w-full">
-          📢 सरकारी भर्ती ऑल इंडिया लाइव टेस्ट सीरीज़ & स्टडी पैकेज
-        </span>
+        <ins
+          className="adsbygoogle hidden"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="age-top-banner"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
       </div>
 
       {/* Main Card */}
@@ -1644,36 +1647,20 @@ Online Age Calculator: https://onlineagecalculator.app`;
               </div>
             </div>
 
-            {/* 2. Result Card Ke Niche: Native / In-Article Ad (300x250 / In-Article Display) */}
+            {/* 2. Google AdSense In-Article Slot (Hidden until filled) */}
             <div
               id="adSlotResultNative"
-              className="mt-4 p-3 bg-gradient-to-b from-slate-50 to-indigo-50/40 border border-indigo-100 rounded-xl shadow-xs text-center select-none"
+              className="adsense-slot-wrapper no-print"
+              data-slot-key="age-result-inarticle"
+              aria-hidden="true"
             >
-              <div className="flex items-center justify-between pb-1.5 border-b border-indigo-100/80 mb-2">
-                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                  AdSense In-Article / 300x250 Native Ad (Study & Mock Tests)
-                </span>
-                <span className="text-[9px] bg-indigo-100 text-indigo-700 font-semibold px-1.5 py-0.5 rounded">
-                  Sponsored
-                </span>
-              </div>
-              <div className="py-2.5 px-3 bg-white rounded-lg border border-indigo-100 flex flex-col items-center justify-center">
-                <div className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                  <span>{selectedExamObj ? `${selectedExamObj.name} Special` : "Govt Job"} Mock Test Series</span>
-                </div>
-                <h4 className="text-xs sm:text-sm font-bold text-slate-800">
-                  🎯 50+ All India Mock Tests & Previous Year Papers (Hindi & English)
-                </h4>
-                <p className="text-[11px] text-slate-500 mt-1 max-w-sm">
-                  अपनी परीक्षा की कटऑफ पार करें। 1 लाख+ अभ्यर्थियों द्वारा रेटेड स्टडी किट।
-                </p>
-                <div className="mt-2">
-                  <span className="inline-block px-4 py-1.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-lg shadow-xs transition cursor-pointer">
-                    फ्री टेस्ट दें (Start Free Mock Test)
-                  </span>
-                </div>
-              </div>
+              <ins
+                className="adsbygoogle hidden"
+                data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                data-ad-slot="age-result-inarticle"
+                data-ad-format="auto"
+                data-full-width-responsive="true"
+              />
             </div>
 
             {/* 3. Ek Smart Trick: Download Result Card / Save Eligibility Slip (PDF) */}
@@ -1725,12 +1712,20 @@ Online Age Calculator: https://onlineagecalculator.app`;
         )}
       </main>
 
-      {/* Bottom Ad Slot */}
+      {/* Google AdSense Bottom Slot (Hidden until filled) */}
       <div
         id="adSlotBottom"
-        className="w-full max-w-[480px] h-[60px] bg-slate-200 border border-dashed border-slate-400 rounded-lg flex items-center justify-center text-xs sm:text-sm text-slate-500 my-2 select-none"
+        className="adsense-slot-wrapper no-print w-full max-w-[480px]"
+        data-slot-key="age-bottom-banner"
+        aria-hidden="true"
       >
-        Ad Slot: Banner (Bottom)
+        <ins
+          className="adsbygoogle hidden"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="age-bottom-banner"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
       </div>
 
       {/* Info Section */}

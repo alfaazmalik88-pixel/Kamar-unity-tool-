@@ -116,19 +116,17 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3.5 sm:py-8 space-y-4 sm:space-y-8">
-        {/* Top High-CPC Ad Placement Zone (Hidden during print) */}
-        <section aria-label="Featured Advertisement" className="no-print">
-          <AdSlot
-            type="top-banner"
-            categoryName={
-              activeView === 'khatabook'
-                ? 'Khata Book & Business Credit'
-                : activeView === 'invoice'
-                ? 'GST Invoicing Software & Billing'
-                : currentCategory.title.replace('GST Calculator for ', '')
-            }
-          />
-        </section>
+        {/* Google AdSense Top Slot (Hidden until filled) */}
+        <AdSlot
+          type="top-banner"
+          categoryName={
+            activeView === 'khatabook'
+              ? 'Khata Book & Business Credit'
+              : activeView === 'invoice'
+              ? 'GST Invoicing Software & Billing'
+              : currentCategory.title.replace('GST Calculator for ', '')
+          }
+        />
 
         {activeView === 'khatabook' ? (
           /* DEDICATED KHATA BOOK & WHATSAPP LEDGER VIEW */
@@ -176,13 +174,11 @@ export default function App() {
               categoryTitle={currentCategory.title}
             />
 
-            {/* Strategic High-CPC In-Feed Ad Placement Slot */}
-            <section aria-label="In-Feed Financial Offer">
-              <AdSlot
-                type="in-feed"
-                categoryName={currentCategory.title.replace('GST Calculator for ', '')}
-              />
-            </section>
+            {/* Google AdSense In-Feed Slot (Hidden until filled) */}
+            <AdSlot
+              type="in-feed"
+              categoryName={currentCategory.title.replace('GST Calculator for ', '')}
+            />
 
             {/* Bottom Internal Linking Grid for Fast Google Crawling & Link Equity */}
             <RelatedCalculators

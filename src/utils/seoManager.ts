@@ -178,8 +178,8 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     description:
       'Read the Privacy Policy for FastUtility (viralclipai.in). Your photos and details are processed locally in your browser and are never saved on our servers.',
     keywords: 'fastutility privacy policy, viralclipai.in privacy policy, browser-side processing, adsense privacy',
-    canonicalPath: '/privacy',
-    displayPath: 'viralclipai.in/privacy',
+    canonicalPath: '/privacy-policy',
+    displayPath: 'viralclipai.in/privacy-policy',
   },
   terms: {
     title: 'Terms & Conditions | FastUtility',
@@ -218,6 +218,7 @@ const PATH_TO_ROUTE_MAP: Record<string, PageRoute> = {
   '/blogs': 'blogs',
   '/about': 'about',
   '/contact': 'contact',
+  '/privacy-policy': 'privacy',
   '/privacy': 'privacy',
   '/terms': 'terms',
   '/refund-policy': 'refundPolicy',

@@ -145,8 +145,8 @@ export default function LegalModals({ activeModal, onClose }: LegalModalsProps) 
                 </p>
               </div>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 font-medium text-slate-700">
-                <p>📧 ईमेल: support@onlineagecalculator.app</p>
-                <p>🌐 वेबसाइट: Online Age Calculator (Umar Kaise Nikale)</p>
+                <p>📧 ईमेल: kamarpathan0786@gmail.com</p>
+                <p>🌐 वेबसाइट: FastUtility (https://viralclipai.in)</p>
                 <p>⏰ प्रतिक्रिया समय: 24-48 कार्य घंटे</p>
               </div>
             </>

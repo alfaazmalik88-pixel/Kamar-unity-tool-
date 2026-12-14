@@ -18,6 +18,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+.adsense-slot-wrapper {
+  display: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.adsense-slot-wrapper:has(ins.adsbygoogle[data-ad-status="filled"]) {
+  display: block;
+  margin: 1.5rem auto;
+}
+
+.adsense-slot-wrapper ins.adsbygoogle[data-ad-status="filled"] {
+  display: block !important;
+}
+
 @media print {
   .no-print {
     display: none !important;

@@ -29,7 +29,7 @@ const SUPPORT_EMAIL = 'kamarpathan0786@gmail.com';
 const TRUST_NAV_LINKS: { id: LegalPageRoute; label: string; path: string }[] = [
   { id: 'about', label: 'About Us', path: '/about' },
   { id: 'contact', label: 'Contact Us', path: '/contact' },
-  { id: 'privacy', label: 'Privacy Policy', path: '/privacy' },
+  { id: 'privacy', label: 'Privacy Policy', path: '/privacy-policy' },
   { id: 'terms', label: 'Terms & Conditions', path: '/terms' },
   { id: 'refundPolicy', label: 'Refund & Cancellation Policy', path: '/refund-policy' },
 ];
@@ -95,10 +95,13 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
           {TRUST_NAV_LINKS.map((item) => {
             const isActive = item.id === page;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
+                href={item.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.id);
+                }}
                 className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap border ${
                   isActive
                     ? 'bg-[#0B192C] text-white border-[#0B192C] shadow-xs'
@@ -106,7 +109,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -340,13 +343,19 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
 
                 <section className="space-y-2">
                   <h2 className="text-base font-extrabold text-slate-900">
-                    4. Google AdSense, Cookies &amp; Analytics
+                    4. Google AdSense, Third-Party Advertising &amp; Cookies
                   </h2>
                   <p>
-                    <strong>viralclipai.in</strong> may display contextual advertisements served by
-                    Google AdSense and third-party ad partners. Google uses cookies (including the
-                    DoubleClick / Google Ads cookie) to serve relevant ads based on visits to this
-                    and other websites. Users can opt out of personalized advertising anytime via{' '}
+                    <strong>FastUtility (https://viralclipai.in)</strong> uses{' '}
+                    <strong>Google AdSense</strong> and approved third-party advertising partners
+                    to keep our utility tools free. Third-party vendors, including Google, use
+                    cookies (such as Google advertising and DoubleClick cookies) to serve ads based
+                    on a user&apos;s prior visits to this website or other websites on the internet.
+                  </p>
+                  <p>
+                    Google&apos;s use of advertising cookies enables it and its partners to serve
+                    ads to our visitors based on their browsing activity. You may opt out of
+                    personalized advertising at any time by visiting{' '}
                     <a
                       href="https://adssettings.google.com"
                       target="_blank"
@@ -354,8 +363,17 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                       className="text-sky-700 underline font-semibold"
                     >
                       Google Ads Settings
+                    </a>{' '}
+                    or opt out of third-party vendor cookies for personalized advertising via{' '}
+                    <a
+                      href="https://www.aboutads.info/choices/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-700 underline font-semibold"
+                    >
+                      www.aboutads.info
                     </a>
-                    .
+                    . You can also manage or disable cookies directly in your browser settings.
                   </p>
                 </section>
 

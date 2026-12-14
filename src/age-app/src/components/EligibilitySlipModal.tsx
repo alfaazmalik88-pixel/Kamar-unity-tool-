@@ -453,25 +453,6 @@ Verified by: Sarkari Age Calculator (सरकारी एज कैलकु�
               </span>
             </div>
           </div>
-
-          {/* Clean Sponsored Study Material / Mock Test Ad Block (Zero Irritation, Extra Revenue) */}
-          <div className="no-print bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2.5 text-amber-900">
-              <Sparkles className="w-5 h-5 text-amber-600 shrink-0" />
-              <div>
-                <span className="font-bold block text-slate-900">
-                  📚 {examTitle} फ्री मॉक टेस्ट एवं पिछले 10 साल के पेपर
-                </span>
-                <span className="text-[11px] text-slate-600">
-                  फॉर्म भरने से पहले अपनी तैयारी जांचें • Sponsored Study Kit
-                </span>
-              </div>
-            </div>
-            <span className="shrink-0 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-xs transition cursor-pointer flex items-center gap-1 shadow-xs">
-              <span>मॉक टेस्ट दें</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </span>
-          </div>
         </div>
 
         {/* Modal Bottom Actions (Hidden in Print) */}
