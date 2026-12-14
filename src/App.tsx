@@ -523,7 +523,7 @@ export default function App() {
   ].filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-[#EEF2F6] text-slate-900 flex flex-col font-sans selection:bg-sky-600/20 selection:text-sky-900">
+    <div className="min-h-screen overflow-x-hidden bg-[#EEF2F6] text-slate-900 flex flex-col font-sans selection:bg-sky-600/20 selection:text-sky-900">
       {/* Payment Success Toast */}
       {paymentSuccessMsg && (
         <div className="fixed top-20 right-4 z-50 max-w-md">
@@ -540,19 +540,19 @@ export default function App() {
       {/* ==================================================================== */}
       {/* TOP NAVIGATION BAR (FASTUTILITY BY VIRALCLIPAI.IN)                   */}
       {/* ==================================================================== */}
-      <header className="sticky top-0 z-40 h-16 bg-[#0B192C] border-b border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6 no-print shadow-md">
+      <header className="sticky top-0 z-40 h-16 bg-[#0B192C] border-b border-slate-800 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-6 no-print shadow-md">
         {/* Zone 1: Brand Wordmark + Subtle by ViralClipAI.in Badge */}
         <button
           onClick={() => {
             setActiveHomeCategory('all');
             setActivePage('home');
           }}
-          className="text-left inline-flex items-baseline gap-2 group whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-left inline-flex items-baseline gap-1.5 sm:gap-2 group whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-sky-300 transition-colors">
+          <span className="text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-sky-300 transition-colors">
             Fast<span className="text-orange-500">Utility</span>
           </span>
-          <span className="text-[11px] font-semibold text-sky-300/90 bg-[#162B48] border border-sky-500/30 px-2 py-0.5 rounded-md">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-sky-300/90 bg-[#162B48] border border-sky-500/30 px-1.5 sm:px-2 py-0.5 rounded-md">
             by ViralClipAI.in
           </span>
         </button>
@@ -598,11 +598,11 @@ export default function App() {
         </nav>
 
         {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {activePage !== 'home' ? (
             <button
               onClick={() => setActivePage('home')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Tools (14)</span>
@@ -613,7 +613,7 @@ export default function App() {
                 setSelectedBlogToolFilter('all');
                 setActivePage('blogs');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-orange-600 hover:bg-orange-500 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-orange-600 hover:bg-orange-500 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>{ALL_BLOG_LIST.length} Guides</span>
@@ -621,6 +621,55 @@ export default function App() {
           )}
         </div>
       </header>
+
+      {/* Mobile Secondary Quick Nav Strip */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="md:hidden bg-[#0F2138] border-b border-slate-800 px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-300 overflow-x-auto no-print"
+      >
+        <div className="flex items-center gap-3.5 whitespace-nowrap">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              setActiveHomeCategory('all');
+              setActivePage('home');
+            }}
+            className={activePage === 'home' ? 'text-sky-400 font-bold' : 'hover:text-white'}
+          >
+            All Tools (14)
+          </a>
+          <a
+            href="/about"
+            onClick={(e) => {
+              e.preventDefault();
+              setActivePage('about');
+            }}
+            className={activePage === 'about' ? 'text-sky-400 font-bold' : 'hover:text-white'}
+          >
+            About
+          </a>
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              setActivePage('contact');
+            }}
+            className={activePage === 'contact' ? 'text-sky-400 font-bold' : 'hover:text-white'}
+          >
+            Contact
+          </a>
+        </div>
+        <a
+          href="https://viralclipai.pro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-orange-400 hover:text-orange-300 inline-flex items-center gap-0.5 whitespace-nowrap shrink-0"
+        >
+          <span>ViralClipAI.pro</span>
+          <ArrowUpRight className="w-3 h-3" />
+        </a>
+      </nav>
 
       {/* Contextual Sub-Bar With Domain Path On Every Active Tool Page */}
       {activePage !== 'home' &&

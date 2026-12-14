@@ -688,6 +688,8 @@ export default function CvMaker({ onBack }: CvMakerProps) {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('fresher');
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
   const [previewScale, setPreviewScale] = useState<number>(1);
+  const [sheetHeight, setSheetHeight] = useState<number>(1123);
+  const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
   const previewContainerRef = useRef<HTMLDivElement>(null);
   const scaleWrapperRef = useRef<HTMLDivElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
@@ -705,11 +707,23 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           setPreviewScale(1);
         }
       }
+      if (sheetRef.current) {
+        setSheetHeight(Math.max(1123, sheetRef.current.scrollHeight || 1123));
+      }
     };
     updateScale();
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateScale);
+      if (previewContainerRef.current) ro.observe(previewContainerRef.current);
+      if (sheetRef.current) ro.observe(sheetRef.current);
+    }
     window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
-  }, []);
+    return () => {
+      window.removeEventListener('resize', updateScale);
+      ro?.disconnect();
+    };
+  }, [selectedTemplateId, mobileTab]);
 
   const [fullName, setFullName] = useState('Rahul Kumar');
   const [jobTitle, setJobTitle] = useState(CATEGORY_PRESETS[0].jobTitle);
@@ -2658,18 +2672,46 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         </button>
       </div>
 
+      {/* Mobile Sticky View Switcher (Edit Resume vs Live A4 Preview & PDF) */}
+      <div className="lg:hidden sticky top-16 z-30 no-print max-w-[1360px] mx-auto mb-3">
+        <div className="grid grid-cols-2 gap-1.5 bg-slate-900/95 backdrop-blur-md p-1.5 rounded-xl border border-sky-500/60 shadow-lg">
+          <button
+            type="button"
+            onClick={() => setMobileTab('edit')}
+            className={`py-2.5 px-3 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+              mobileTab === 'edit'
+                ? 'bg-sky-500 text-slate-950 shadow-xs'
+                : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+            }`}
+          >
+            ✏️ Edit Details
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('preview')}
+            className={`py-2.5 px-3 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+              mobileTab === 'preview'
+                ? 'bg-sky-500 text-slate-950 shadow-xs'
+                : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+            }`}
+          >
+            👁️ Live Preview &amp; PDF
+          </button>
+        </div>
+      </div>
+
       {/* Main Split Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-[410px_1fr] gap-5 max-w-[1360px] mx-auto items-start">
         {/* LEFT EASY FORM */}
         <div
-          className="no-print"
+          className={`no-print lg:max-h-[90vh] lg:overflow-y-auto ${
+            mobileTab === 'preview' ? 'hidden lg:block' : 'block'
+          }`}
           style={{
             backgroundColor: '#ffffff',
             borderRadius: '14px',
-            padding: '18px',
+            padding: '16px',
             boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
-            maxHeight: '90vh',
-            overflowY: 'auto',
           }}
         >
           {/* STEP 1: 1-CLICK CATEGORY SELECTOR */}
@@ -2909,7 +2951,11 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         </div>
 
         {/* RIGHT PREVIEW PANE */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+        <div
+          className={`flex-col items-center w-full ${
+            mobileTab === 'edit' ? 'hidden lg:flex' : 'flex'
+          }`}
+        >
           {/* Unified Preview Control Bar */}
           <div
             className="no-print"
@@ -3133,94 +3179,97 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             </div>
           </div>
 
-          {/* Uncut Exact A4 Resume Sheet (794px x 1123px) with Responsive Fit */}
+          {/* Uncut Exact A4 Resume Sheet (794px x 1123px) with Exact Mobile Fit & Zero Overflow */}
           <div
             ref={previewContainerRef}
-            style={{
-              width: '100%',
-              maxWidth: '794px',
-              height: `${Math.ceil(1123 * previewScale)}px`,
-              overflow: 'hidden',
-              display: 'flex',
-              justifyContent: 'center',
-            }}
+            className="a4-preview-outer w-full max-w-[794px] overflow-hidden flex justify-center"
             onContextMenu={(e) => e.preventDefault()}
             onCopy={(e) => e.preventDefault()}
             onCut={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
           >
             <div
-              ref={scaleWrapperRef}
               style={{
-                width: '794px',
-                minWidth: '794px',
-                transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
-                transformOrigin: 'top center',
+                width: `${Math.floor(794 * previewScale)}px`,
+                height: `${Math.ceil(Math.max(1123, sheetHeight) * previewScale)}px`,
+                overflow: 'hidden',
+                position: 'relative',
               }}
             >
               <div
-                ref={sheetRef}
-                className="resume-sheet"
-                onContextMenu={(e) => e.preventDefault()}
-                onCopy={(e) => e.preventDefault()}
-                onCut={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
+                ref={scaleWrapperRef}
+                className="a4-preview-scaler"
                 style={{
                   width: '794px',
                   minWidth: '794px',
-                  minHeight: '1123px',
-                  backgroundColor: '#ffffff',
-                  boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
-                  borderRadius: '4px',
-                  overflow: 'hidden',
-                  position: 'relative',
-                  boxSizing: 'border-box',
-                  userSelect: 'none',
-                  WebkitUserSelect: 'none',
+                  transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
+                  transformOrigin: 'top left',
                 }}
               >
-                {renderUniqueDesignerTemplate()}
-                {!activeMeta.isFree && (
-                  <div
-                    ref={watermarkRef}
-                    data-watermark="true"
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      zIndex: 35,
-                      pointerEvents: 'none',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'space-around',
-                      padding: '70px 0',
-                      backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    }}
-                  >
-                    {[0, 1, 2].map((idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          transform: 'rotate(-32deg)',
-                          fontSize: '32px',
-                          fontWeight: 900,
-                          letterSpacing: '5px',
-                          color: 'rgba(15, 23, 42, 0.18)',
-                          textTransform: 'uppercase',
-                          border: '4px dashed rgba(15, 23, 42, 0.24)',
-                          padding: '12px 36px',
-                          borderRadius: '12px',
-                          textAlign: 'center',
-                          whiteSpace: 'nowrap',
-                          backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                          boxShadow: '0 4px 15px rgba(0,0,0,0.06)',
-                        }}
-                      >
-                        PREVIEW ONLY • UNLOCK FOR ₹19
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <div
+                  ref={sheetRef}
+                  className="resume-sheet a4-print-sheet"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onCopy={(e) => e.preventDefault()}
+                  onCut={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
+                  style={{
+                    width: '794px',
+                    minWidth: '794px',
+                    minHeight: '1123px',
+                    backgroundColor: '#ffffff',
+                    boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
+                    borderRadius: '4px',
+                    overflow: 'hidden',
+                    position: 'relative',
+                    boxSizing: 'border-box',
+                    userSelect: 'none',
+                    WebkitUserSelect: 'none',
+                  }}
+                >
+                  {renderUniqueDesignerTemplate()}
+                  {!activeMeta.isFree && (
+                    <div
+                      ref={watermarkRef}
+                      data-watermark="true"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        zIndex: 35,
+                        pointerEvents: 'none',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'space-around',
+                        padding: '70px 0',
+                        backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                      }}
+                    >
+                      {[0, 1, 2].map((idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            transform: 'rotate(-32deg)',
+                            fontSize: '32px',
+                            fontWeight: 900,
+                            letterSpacing: '5px',
+                            color: 'rgba(15, 23, 42, 0.18)',
+                            textTransform: 'uppercase',
+                            border: '4px dashed rgba(15, 23, 42, 0.24)',
+                            padding: '12px 36px',
+                            borderRadius: '12px',
+                            textAlign: 'center',
+                            whiteSpace: 'nowrap',
+                            backgroundColor: 'rgba(255, 255, 255, 0.45)',
+                            boxShadow: '0 4px 15px rgba(0,0,0,0.06)',
+                          }}
+                        >
+                          PREVIEW ONLY • UNLOCK FOR ₹19
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

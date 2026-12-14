@@ -11,6 +11,26 @@ export interface HighResPdfOptions {
 }
 
 /**
+ * Parses a hex color (#rgb or #rrggbb) into RGB tuple for jsPDF fill.
+ */
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = (hex || '#ffffff').replace('#', '').trim();
+  if (clean.length === 3) {
+    const r = parseInt(clean[0] + clean[0], 16);
+    const g = parseInt(clean[1] + clean[1], 16);
+    const b = parseInt(clean[2] + clean[2], 16);
+    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) return [r, g, b];
+  }
+  if (clean.length === 6) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) return [r, g, b];
+  }
+  return [255, 255, 255];
+}
+
+/**
  * Converts direct text nodes to uppercase when computed style has text-transform: uppercase,
  * then sets textTransform = 'none' so html2canvas measures exact uppercase glyph widths
  * without clipping or overlapping characters.
@@ -63,8 +83,8 @@ function normalizeClonedDomForCrispText(root: HTMLElement) {
 }
 
 /**
- * Renders an HTML sheet into an Ultra-HD (350+ DPI) Lossless PNG and embeds it into an A4 (or 80mm) PDF.
- * Eliminates letter-spacing distortion, uppercase clipping, mobile scale blurriness, and JPEG text artifacts.
+ * Renders an HTML sheet into a crisp Lossless PNG and embeds it onto EXACTLY ONE A4 page
+ * (or continuous 80mm thermal slip) with zero 2nd-page spillover on mobile and desktop.
  */
 export async function exportHighResolutionPdf({
   element,
@@ -97,8 +117,10 @@ export async function exportHighResolutionPdf({
   clonedSheet.style.width = `${targetWidthPx}px`;
   clonedSheet.style.minWidth = `${targetWidthPx}px`;
   clonedSheet.style.maxWidth = `${targetWidthPx}px`;
+  clonedSheet.style.height = 'auto';
   clonedSheet.style.margin = '0';
   clonedSheet.style.boxShadow = 'none';
+  clonedSheet.style.borderRadius = '0';
 
   offscreenHost.appendChild(clonedSheet);
   document.body.appendChild(offscreenHost);
@@ -107,11 +129,23 @@ export async function exportHighResolutionPdf({
     // Normalize typography & SVG dimensions once mounted in DOM
     normalizeClonedDomForCrispText(clonedSheet);
 
-    // Allow browser 1 frame to settle exact glyph metrics
-    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    // Allow browser 2 frames to settle exact glyph & layout metrics
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(undefined))));
 
-    // 3.5x scale on 794px = 2779px width (~335 DPI print quality)
-    const renderScale = isThermal80mm ? 3.5 : 3.5;
+    const measuredHeight = Math.ceil(
+      Math.max(
+        clonedSheet.scrollHeight,
+        clonedSheet.offsetHeight,
+        isThermal80mm ? 300 : 1123
+      )
+    );
+
+    // Use mobile-safe high resolution to prevent mobile Safari/Chrome canvas OOM failures
+    // (Mobile: 2.25x = ~1786px wide, crisp print quality; Desktop: 3x = ~2382px wide, ~290 DPI)
+    const isMobileDevice =
+      typeof window !== 'undefined' &&
+      (window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    const renderScale = isThermal80mm ? (isMobileDevice ? 2.5 : 3) : isMobileDevice ? 2.25 : 3;
 
     const canvas = await html2canvas(clonedSheet, {
       scale: renderScale,
@@ -119,14 +153,16 @@ export async function exportHighResolutionPdf({
       allowTaint: true,
       backgroundColor,
       width: targetWidthPx,
+      height: measuredHeight,
       windowWidth: targetWidthPx,
+      windowHeight: measuredHeight,
       scrollX: 0,
       scrollY: 0,
       logging: false,
     });
 
-    // Use Lossless PNG so text, thin table lines, and royal borders have zero JPEG blur/artifacts
     const imgData = canvas.toDataURL('image/png');
+    const safeFileName = fileName.endsWith('.pdf') ? fileName : `${fileName}.pdf`;
 
     if (isThermal80mm) {
       const pdfW = 80;
@@ -138,10 +174,11 @@ export async function exportHighResolutionPdf({
         compress: true,
       });
       pdf.addImage(imgData, 'PNG', 0, 0, pdfW, (canvas.height * pdfW) / canvas.width, undefined, 'FAST');
-      pdf.save(fileName.endsWith('.pdf') ? fileName : `${fileName}.pdf`);
+      pdf.save(safeFileName);
       return;
     }
 
+    // Strict Single-Page A4 PDF (210mm x 297mm) — Zero Page 2 Spillover Guaranteed
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
@@ -149,23 +186,33 @@ export async function exportHighResolutionPdf({
       compress: true,
     });
 
-    const pdfW = 210;
-    const pdfH = (canvas.height * pdfW) / canvas.width;
+    const pageW = 210;
+    const pageH = 297;
+
+    // Paint full A4 canvas with sheet background color so aspect-fit scaling has zero white gaps
+    const [r, g, b] = hexToRgb(backgroundColor);
+    pdf.setFillColor(r, g, b);
+    pdf.rect(0, 0, pageW, pageH, 'F');
+
+    const rawPdfH = (canvas.height * pageW) / canvas.width;
 
     if (fitSinglePageA4) {
-      if (pdfH <= 297) {
-        pdf.addImage(imgData, 'PNG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+      if (rawPdfH <= pageH) {
+        // Fits naturally within 297mm height
+        pdf.addImage(imgData, 'PNG', 0, 0, pageW, rawPdfH, undefined, 'FAST');
       } else {
-        const fitRatio = 296 / pdfH;
-        const scaledW = pdfW * fitRatio;
-        const xOffset = (pdfW - scaledW) / 2;
-        pdf.addImage(imgData, 'PNG', xOffset, 0.5, scaledW, 296, undefined, 'FAST');
+        // Proportionally shrink to fit 100% on Page 1 with zero overflow to Page 2
+        const fitRatio = pageH / rawPdfH;
+        const drawW = pageW * fitRatio;
+        const drawH = pageH;
+        const xOffset = (pageW - drawW) / 2;
+        pdf.addImage(imgData, 'PNG', xOffset, 0, drawW, drawH, undefined, 'FAST');
       }
     } else {
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+      pdf.addImage(imgData, 'PNG', 0, 0, pageW, Math.min(rawPdfH, pageH), undefined, 'FAST');
     }
 
-    pdf.save(fileName.endsWith('.pdf') ? fileName : `${fileName}.pdf`);
+    pdf.save(safeFileName);
   } finally {
     if (offscreenHost.parentNode) {
       offscreenHost.parentNode.removeChild(offscreenHost);

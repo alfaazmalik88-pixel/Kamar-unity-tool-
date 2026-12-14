@@ -20,88 +20,88 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     description:
       'FastUtility (viralclipai.in) by ViralClipAI: 14 fast browser-native tools — Photo & Signature Resizer (20KB-50KB), DOP Maker, Shaadi Bio-Data PDF, Resume Builder, GST Invoice, UPI QR & Creator Tools.',
     keywords:
-      'fastutility, viralclipai.in, sarkari exam tools, photo resizer 20kb 50kb, signature resizer 10kb 20kb, name date on photo dop maker, upi qr code generator, cash memo maker, age calculator, cv maker, gst invoice, shaadi biodata maker',
+      'fastutility, viralclipai.in, sarkari exam tools 2027, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, gst invoice 2027, shaadi biodata maker 2027',
     canonicalPath: '/',
     displayPath: 'viralclipai.in',
   },
   resizer: {
-    title: 'Photo & Signature Resizer (20KB–50KB & 10KB–20KB) | FastUtility',
+    title: 'Photo & Signature Resizer (20KB–50KB & 10KB–20KB) 2027 | FastUtility',
     description:
-      'Passport photo ko 20KB se 50KB (3.5x4.5cm) aur signature ko 10KB se 20KB me exact resize karein on FastUtility (viralclipai.in). SSC, UPSC, IBPS, Railway aur State PSC forms ke liye 100% browser-based JPG compressor.',
+      'Passport photo ko 20KB se 50KB (3.5x4.5cm) aur signature ko 10KB se 20KB me exact resize karein on FastUtility (viralclipai.in). SSC, UPSC, IBPS, Railway aur State PSC 2027 exam forms ke liye 100% browser-based JPG compressor.',
     keywords:
-      'fastutility photo resizer, viralclipai.in photo resizer, photo resizer 20kb to 50kb, signature resizer 10kb to 20kb, ssc photo compressor, upsc photo size reducer',
+      'fastutility photo resizer, viralclipai.in photo resizer, photo resizer 20kb to 50kb 2027, signature resizer 10kb to 20kb 2027, ssc photo compressor 2027, upsc photo size reducer 2027',
     canonicalPath: '/photo-signature-resizer',
     displayPath: 'viralclipai.in/photo-signature-resizer',
   },
   dop: {
-    title: 'Name & Date on Photo Maker (DOP) for SSC & UPSC | FastUtility',
+    title: 'Name & Date on Photo Maker (DOP) for SSC & UPSC 2027 | FastUtility',
     description:
-      'Passport photo ke niche white strip par Candidate Full Name aur Date of Photo (DD-MM-YYYY) likhein on FastUtility (viralclipai.in). SSC CGL, CHSL, GD, MTS aur UPSC exam forms ke liye under 50KB JPG.',
+      'Passport photo ke niche white strip par Candidate Full Name aur Date of Photo (DD-MM-YYYY) likhein on FastUtility (viralclipai.in). SSC CGL, CHSL, GD, MTS aur UPSC 2027 exam forms ke liye under 50KB JPG.',
     keywords:
-      'fastutility dop maker, viralclipai.in dop maker, name and date on photo maker, dop photo maker online, ssc photo with date generator',
+      'fastutility dop maker, viralclipai.in dop maker, name and date on photo maker 2027, dop photo maker online 2027, ssc photo with date generator 2027',
     canonicalPath: '/name-date-on-photo-dop',
     displayPath: 'viralclipai.in/name-date-on-photo-dop',
   },
   qr: {
-    title: 'UPI QR Code Generator (No Expiry) — Shop, URL & Text | FastUtility',
+    title: 'UPI QR Code Generator (No Expiry) — Shop, URL & Text 2027 | FastUtility',
     description:
-      'Dukan aur vyapar ke liye GPay, PhonePe, Paytm aur BHIM compatible UPI Payment QR Code, Website URL QR aur Plain Text QR code banayein on FastUtility (viralclipai.in). Free PNG & Vector SVG.',
+      'Dukan aur vyapar ke liye GPay, PhonePe, Paytm aur BHIM compatible UPI Payment QR Code, Website URL QR aur Plain Text QR code banayein on FastUtility (viralclipai.in). Free PNG & Vector SVG 2027.',
     keywords:
-      'fastutility qr generator, viralclipai.in qr generator, upi qr code generator, custom amount upi qr maker, shop qr standee generator',
+      'fastutility qr generator, viralclipai.in qr generator, upi qr code generator 2027, custom amount upi qr maker 2027, shop qr standee generator 2027',
     canonicalPath: '/upi-qr-code-generator',
     displayPath: 'viralclipai.in/upi-qr-code-generator',
   },
   cashmemo: {
-    title: 'Cash Memo & Non-GST Retail Receipt Maker (A4 & 80mm POS) | FastUtility',
+    title: 'Cash Memo & Non-GST Retail Receipt Maker (A4 & 80mm POS) 2027 | FastUtility',
     description:
-      'Chote vyapari aur dukan ke liye instant Non-GST Cash Memo aur Estimate Bill banayein on FastUtility (viralclipai.in). Auto item total, discount, Rupees in Words, A4/Thermal print & WhatsApp share.',
+      'Chote vyapari aur dukan ke liye instant Non-GST Cash Memo aur Estimate Bill banayein on FastUtility (viralclipai.in). Auto item total, discount, Rupees in Words, 1-page A4/Thermal PDF & WhatsApp share 2027.',
     keywords:
-      'fastutility cash memo, viralclipai.in cash memo, cash memo maker online, non gst bill generator, kacha bill format pdf, 80mm thermal receipt maker',
+      'fastutility cash memo, viralclipai.in cash memo, cash memo maker online 2027, non gst bill generator 2027, kacha bill format pdf 2027, 80mm thermal receipt maker 2027',
     canonicalPath: '/cash-memo-receipt-maker',
     displayPath: 'viralclipai.in/cash-memo-receipt-maker',
   },
   age: {
-    title: 'Sarkari Exam Age Calculator & Cutoff Eligibility Checker | FastUtility',
+    title: 'Sarkari Exam Age Calculator & Cutoff Eligibility Checker 2027 | FastUtility',
     description:
-      'UPSC, SSC, IBPS, Railway, Police aur Army bharti notification cutoff date par apni exact umra (Saal, Mahina, Din) calculate karein on FastUtility (viralclipai.in) aur free verification slip print karein.',
+      'UPSC, SSC, IBPS, Railway, Police aur Army bharti 2027 notification cutoff date par apni exact umra (Saal, Mahina, Din) calculate karein on FastUtility (viralclipai.in) aur free verification slip print karein.',
     keywords:
-      'fastutility age calculator, viralclipai.in age calculator, sarkari exam age calculator, age cutoff eligibility checker, upsc age calculator, ssc age limit calculator',
+      'fastutility age calculator, viralclipai.in age calculator, sarkari exam age calculator 2027, age cutoff eligibility checker 2027, upsc age calculator 2027, ssc age limit calculator 2027',
     canonicalPath: '/sarkari-age-calculator',
     displayPath: 'viralclipai.in/sarkari-age-calculator',
   },
   photopdf: {
-    title: 'Photo Book PDF Maker — Merge Multiple Photos to A4 PDF | FastUtility',
+    title: 'Photo Book PDF Maker — Merge Multiple Photos to A4 PDF 2027 | FastUtility',
     description:
-      'Multiple photos, marksheets, Aadhar card aur documents ko ek clean printable A4 PDF booklet me combine karein on FastUtility (viralclipai.in). Custom sequence, caption, B&W filter & 100% free download.',
+      'Multiple photos, marksheets, Aadhar card aur documents ko ek clean printable A4 PDF booklet me combine karein on FastUtility (viralclipai.in). Custom sequence, caption, B&W filter & 100% free download 2027.',
     keywords:
-      'fastutility photo pdf, viralclipai.in photo pdf, photo to pdf maker online, combine multiple photos into one pdf, free jpg to pdf',
+      'fastutility photo pdf, viralclipai.in photo pdf, photo to pdf maker online 2027, combine multiple photos into one pdf 2027, free jpg to pdf 2027',
     canonicalPath: '/photo-book-pdf-maker',
     displayPath: 'viralclipai.in/photo-book-pdf-maker',
   },
   cv: {
-    title: 'Professional CV & ATS Resume Builder Online PDF | FastUtility',
+    title: 'Professional CV & ATS Resume Builder Online PDF 2027 | FastUtility',
     description:
-      'Fresher aur experienced job seekers ke liye ATS-friendly 1-page resume banayein on FastUtility (viralclipai.in). Free clean Black & White laser format aur executive corporate color themes.',
+      'Fresher aur experienced job seekers ke liye ATS-friendly 1-page A4 resume banayein on FastUtility (viralclipai.in). Free clean Black & White laser format aur executive corporate color themes 2027.',
     keywords:
-      'fastutility cv maker, viralclipai.in resume builder, ats friendly resume maker India, free black and white cv pdf, fresher resume format download',
+      'fastutility cv maker, viralclipai.in resume builder, ats friendly resume maker india 2027, free black and white cv pdf 2027, fresher resume format download 2027',
     canonicalPath: '/professional-cv-maker',
     displayPath: 'viralclipai.in/professional-cv-maker',
   },
   gst: {
-    title: 'GST Tax Calculator & A4 GST Invoice Generator PDF | FastUtility',
+    title: 'GST Tax Calculator & A4 GST Invoice Generator PDF 2027 | FastUtility',
     description:
-      '5%, 12%, 18% aur 28% GST slabs par Inclusive aur Exclusive tax calculate karein on FastUtility (viralclipai.in). Automatic CGST/SGST/IGST split, HSN lookup aur A4 GST Tax Invoice PDF.',
+      '5%, 12%, 18% aur 28% GST slabs par Inclusive aur Exclusive tax calculate karein on FastUtility (viralclipai.in). Automatic CGST/SGST/IGST split, HSN lookup aur 1-page A4 GST Tax Invoice PDF 2027.',
     keywords:
-      'fastutility gst calculator, viralclipai.in gst invoice, gst calculator India, cgst sgst igst invoice maker, hsn code tax bill pdf',
+      'fastutility gst calculator, viralclipai.in gst invoice, gst calculator india 2027, cgst sgst igst invoice maker 2027, hsn code tax bill pdf 2027',
     canonicalPath: '/gst-calculator-invoice',
     displayPath: 'viralclipai.in/gst-calculator-invoice',
   },
   biodata: {
-    title: 'Free Shaadi Bio-Data Maker Online PDF | FastUtility',
+    title: 'Free Shaadi Bio-Data Maker Online PDF 2027 | FastUtility',
     description:
-      'Shadi aur rishte ke liye royal Hindu (Shree Ganeshay Namah), Islamic (Bismillah) aur Modern matrimonial bio-data banayein with Kundali, Gotra & HD A4 PDF on FastUtility (viralclipai.in).',
+      'Shadi aur rishte ke liye royal Hindu (Shree Ganeshay Namah), Islamic (Bismillah) aur Modern matrimonial bio-data banayein with Kundali, Gotra & 1-page HD A4 PDF on FastUtility (viralclipai.in) 2027.',
     keywords:
-      'fastutility biodata maker, viralclipai.in shaadi biodata, marriage biodata maker online, shadi biodata format pdf, hindu matrimonial biodata with kundali, islamic nikah biodata format',
+      'fastutility biodata maker, viralclipai.in shaadi biodata, marriage biodata maker online 2027, shadi biodata format pdf 2027, hindu matrimonial biodata with kundali 2027, islamic nikah biodata format 2027',
     canonicalPath: '/marriage-biodata-maker',
     displayPath: 'viralclipai.in/marriage-biodata-maker',
   },
@@ -141,19 +141,19 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     displayPath: CREATOR_TOOLS_SEO_DATA.stylishFont.displayPath,
   },
   blogs: {
-    title: '45 Sarkari Exam & Business Hinglish Guides | FastUtility',
+    title: '45 Sarkari Exam & Business Hinglish Guides 2027 | FastUtility',
     description:
-      'FastUtility (viralclipai.in) Knowledge Base: Read 45 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Railway photo/signature specs, DOP rules, UPI QR codes, Cash Memos, GST billing, CV & Biodata.',
+      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 45 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Railway photo/signature specs, DOP rules, UPI QR codes, Cash Memos, GST billing, CV & Biodata.',
     keywords:
-      'fastutility blogs, viralclipai.in blogs, sarkari exam photo size guide, ssc dop rules hinglish, upi qr code guide, gst invoice rules India, shadi biodata tips',
+      'fastutility blogs 2027, viralclipai.in blogs 2027, sarkari exam photo size guide 2027, ssc dop rules hinglish 2027, upi qr code guide 2027, gst invoice rules india 2027, shadi biodata tips 2027',
     canonicalPath: '/blogs',
     displayPath: 'viralclipai.in/blogs',
   },
   blogPost: {
-    title: 'Official Sarkari Exam & Business Document Guide | FastUtility',
+    title: 'Official Sarkari Exam & Business Document Guide 2027 | FastUtility',
     description:
-      'Step-by-step Hinglish guide with official portal dimensions, KB size limits, and instant browser-based formatting tools on FastUtility (viralclipai.in).',
-    keywords: 'fastutility blog, viralclipai.in blog, sarkari exam guide, document specifications',
+      'Step-by-step Hinglish guide 2027 with official portal dimensions, KB size limits, and instant browser-based formatting tools on FastUtility (viralclipai.in).',
+    keywords: 'fastutility blog 2027, viralclipai.in blog 2027, sarkari exam guide 2027, document specifications 2027',
     canonicalPath: '/blogs',
     displayPath: 'viralclipai.in/blog',
   },
@@ -192,7 +192,7 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   refundPolicy: {
     title: 'Refund & Cancellation Policy (Razorpay PDF Downloads) | FastUtility',
     description:
-      'Refund and Cancellation Policy for FastUtility (viralclipai.in) explaining instant digital PDF delivery for ₹19/₹29 Razorpay downloads and full refund eligibility.',
+      'Refund and Cancellation Policy for FastUtility (viralclipai.in) explaining instant digital PDF delivery for ₹19/₹49 Razorpay downloads and full refund eligibility.',
     keywords: 'fastutility refund policy, viralclipai.in refund policy, razorpay refund policy, digital pdf cancellation',
     canonicalPath: '/refund-policy',
     displayPath: 'viralclipai.in/refund-policy',
@@ -346,7 +346,7 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
   if (activeBlog) {
     const blogTitle = `${activeBlog.title} | FastUtility`;
     const blogDesc = activeBlog.excerpt;
-    const blogKeywords = `fastutility, viralclipai.in, ${activeBlog.targetExamOrUseCase}, ${activeBlog.category}, ${activeBlog.toolName}, ${activeBlog.requiredSpecs.dimensions}, ${activeBlog.requiredSpecs.fileSize}`;
+    const blogKeywords = `fastutility 2027, viralclipai.in, ${activeBlog.targetExamOrUseCase} 2027, ${activeBlog.category}, ${activeBlog.toolName}, ${activeBlog.requiredSpecs.dimensions}, ${activeBlog.requiredSpecs.fileSize}`;
     const canonicalUrl = `${PRIMARY_ORIGIN}/blog/${activeBlog.slug}`;
     const toolPath = PAGE_META_MAP[activeBlog.toolId]?.canonicalPath || '/';
 

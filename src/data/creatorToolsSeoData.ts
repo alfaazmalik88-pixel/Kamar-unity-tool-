@@ -114,7 +114,7 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     description:
       'Calculate exact voiceover speaking time for Hindi, Hinglish, and English Instagram Reels & YouTube Shorts scripts. Live word count, character count, 110/135/160 WPM speed toggle, and 30s/60s/90s progress bars.',
     keywords:
-      'reels script timer, youtube shorts voiceover calculator, script to time calculator hinglish, 60 second reel word count, speaking time calculator 135 wpm, viralclipai.in creator tools',
+      'reels script timer 2027, youtube shorts voiceover calculator 2027, script to time calculator hinglish, 60 second reel word count, speaking time calculator 135 wpm, viralclipai.in creator tools 2027',
     h1: 'Reels & Shorts Script Timer (Voiceover Duration Calculator)',
     subtitle:
       'Paste your Hindi, Hinglish, or English script to see exact speaking duration at Slow, Normal, or Fast pace with live 30s, 60s, and 90s progress targets.',
@@ -155,7 +155,7 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     description:
       'Fix collapsed Instagram paragraphs instantly. Convert normal line breaks into Instagram-safe invisible spacing characters with live 2,200 caption & 150 bio character counters and 1-click copy.',
     keywords:
-      'instagram caption line break formatter, instagram bio line break generator, invisible space for instagram captions, fix instagram paragraph spacing, instagram character counter 2200, viralclipai.in',
+      'instagram caption line break formatter 2027, instagram bio line break generator 2027, invisible space for instagram captions, fix instagram paragraph spacing, instagram character counter 2200, viralclipai.in',
     h1: 'Instagram Caption & Bio Line-Break Formatter',
     subtitle:
       'Write clean multi-paragraph captions or bios with normal Enter key breaks and convert them into Instagram-safe invisible spacing so paragraphs never collapse.',
@@ -196,7 +196,7 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     description:
       'Generate 30 stylish Unicode fonts for Instagram Bio, Reels captions, BGMI & Free Fire with 1-tap Instagram aesthetic styles and BGMI Pro Name Frames. 100% free browser tool.',
     keywords:
-      'instagram stylish font generator, bgmi name generator, instagram bio font style, 30 unicode fonts copy paste, small caps instagram bio, bgmi pro name symbols, aesthetic instagram bio styles, viralclipai.in',
+      'instagram stylish font generator 2027, bgmi name generator 2027, instagram bio font style 2027, 30 unicode fonts copy paste, small caps instagram bio, bgmi pro name symbols 2027, aesthetic instagram bio styles 2027, viralclipai.in',
     h1: 'Instagram & BGMI Stylish Font Generator',
     subtitle:
       'Convert any Instagram bio, username, or BGMI gaming tag into 30 clean Unicode fonts with 1-tap Instagram Bio styles, BGMI Pro Name Frames, and instant 1-tap Copy.',

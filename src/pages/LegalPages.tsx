@@ -506,14 +506,14 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
 
                 <section className="space-y-2">
                   <h2 className="text-base font-extrabold text-slate-900">
-                    1. Instant Digital PDF Delivery (₹19 / ₹29 Razorpay Downloads)
+                    1. Instant Digital PDF Delivery (₹19 / ₹49 Razorpay Downloads)
                   </h2>
                   <p>
                     <strong>FastUtility (viralclipai.in)</strong> provides instant digital document
                     generation. Before making any payment, you can view a complete live preview of
                     your document (Shaadi Bio-Data, Resume/CV, or GST Tax Invoice) for free. When
-                    you pay a one-time fee (such as <strong>₹19 / ₹29</strong> or selected premium
-                    template tiers via <strong>Razorpay UPI / Card Checkout</strong>), your
+                    you pay a one-time fee (such as <strong>₹19</strong> for Resume/GST Bill or{' '}
+                    <strong>₹49</strong> for Shaadi Bio-Data via <strong>Razorpay UPI / Card Checkout</strong>), your
                     high-resolution, watermark-free PDF is unlocked and delivered{' '}
                     <strong>immediately inside your browser</strong>.
                   </p>

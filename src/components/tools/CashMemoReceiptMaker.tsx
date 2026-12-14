@@ -608,13 +608,13 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
           {/* Right Column: Live Printable Preview (A4 or Thermal) */}
           <div className="lg:col-span-6 flex flex-col items-center">
             {/* Live Document Preview Card */}
-            <div className="w-full flex justify-center overflow-x-auto p-4 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner">
+            <div className="w-full flex justify-center overflow-x-auto p-2.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner">
               <div
                 ref={printAreaRef}
-                className={`bg-white text-slate-900 shadow-2xl transition-all ${
+                className={`bg-white text-slate-900 shadow-2xl transition-all a4-print-sheet ${
                   layoutMode === 'thermal'
-                    ? 'w-[320px] p-5 font-mono text-[11px] border border-slate-300'
-                    : 'w-[440px] sm:w-[480px] p-6 text-xs border border-slate-300 rounded-lg'
+                    ? 'w-full max-w-[320px] p-4 sm:p-5 font-mono text-[11px] border border-slate-300'
+                    : 'w-full max-w-[480px] p-4 sm:p-6 text-xs border border-slate-300 rounded-lg'
                 }`}
               >
                 {/* Header */}

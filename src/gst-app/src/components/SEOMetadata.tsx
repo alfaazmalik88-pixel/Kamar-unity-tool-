@@ -108,7 +108,7 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       metaDescription =
         'FastUtility (viralclipai.in): Free online udhar khata book and credit debit ledger for shopkeepers. Track customer balances, add/edit goods, send 1-click WhatsApp reminders with 100% offline privacy.';
       metaKeywords =
-        'fastutility khata book, viralclipai.in khata book, online udhar khata free, WhatsApp khata reminder tool, free credit debit book for shopkeeper';
+        'fastutility khata book 2027, viralclipai.in khata book, online udhar khata free 2027, WhatsApp khata reminder tool 2027, free credit debit book for shopkeeper';
       canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
       appName = 'FastUtility Online Udhar Khata Book';
       appDescription =
@@ -121,7 +121,7 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       metaDescription =
         'FastUtility (viralclipai.in): Online GST invoice generator for small shops. Create professional A4 PDF bills with CGST, SGST, IGST tax breakdown or make bills without GST number.';
       metaKeywords =
-        'fastutility gst invoice, viralclipai.in gst invoice, free GST invoice generator online, CGST SGST bill format PDF, online GST bill maker';
+        'fastutility gst invoice 2027, viralclipai.in gst invoice, free GST invoice generator online 2027, CGST SGST bill format PDF 2027, online GST bill maker 2027';
       canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
       appName = 'FastUtility GST Invoice Generator';
       appDescription =
@@ -133,7 +133,7 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       const hsnList = category.hsnCodeList.slice(0, 4).map(h => `HSN ${h.code}`).join(', ');
       pageTitle = `${category.title} – Online Vyapar & GST Calculator | FastUtility`;
       metaDescription = category.metaDescription;
-      metaKeywords = `fastutility, viralclipai.in, ${category.title.toLowerCase()}, ${category.slug.replace(/-/g, ' ')}, ${hsnList}, ${category.defaultGSTRate}% GST calculator`;
+      metaKeywords = `fastutility 2027, viralclipai.in, ${category.title.toLowerCase()} 2027, ${category.slug.replace(/-/g, ' ')}, ${hsnList}, ${category.defaultGSTRate}% GST calculator 2027`;
       canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
       appName = `FastUtility – ${category.title}`;
       appDescription = category.metaDescription;

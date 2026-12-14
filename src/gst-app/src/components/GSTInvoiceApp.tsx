@@ -149,6 +149,8 @@ export function GSTInvoiceApp() {
   const activeTheme = GST_BILL_THEMES.find(t => t.id === selectedThemeId) || GST_BILL_THEMES[0];
   const isThemeUnlocked = activeTheme.isFree || unlockedThemes.includes(activeTheme.id);
 
+  const [sheetHeight, setSheetHeight] = useState<number>(1123);
+
   useEffect(() => {
     const updateScale = () => {
       if (previewContainerRef.current) {
@@ -159,11 +161,23 @@ export function GSTInvoiceApp() {
           setPreviewScale(1);
         }
       }
+      if (invoiceSheetRef.current) {
+        setSheetHeight(Math.max(1123, invoiceSheetRef.current.scrollHeight || 1123));
+      }
     };
     updateScale();
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateScale);
+      if (previewContainerRef.current) ro.observe(previewContainerRef.current);
+      if (invoiceSheetRef.current) ro.observe(invoiceSheetRef.current);
+    }
     window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
-  }, []);
+    return () => {
+      window.removeEventListener('resize', updateScale);
+      ro?.disconnect();
+    };
+  }, [selectedThemeId, items.length]);
 
   // Show inline notification toast
   const showToast = (text: string, type: 'success' | 'error' | 'info' = 'success') => {
@@ -411,19 +425,23 @@ export function GSTInvoiceApp() {
         ];
       });
 
+      const isCompact = tableRows.length > 7;
       autoTable(doc, {
-        startY: customerGstin ? 70 : 66,
-        margin: { left: 10, right: 10 },
+        startY: customerGstin ? 69 : 65,
+        margin: { left: 10, right: 10, bottom: 60 },
         head: [['#', 'Item Description', 'HSN', 'Qty', 'Rate', 'GST', 'Total Amount']],
         body: tableRows,
         theme: 'grid',
         headStyles: { 
           fillColor: [30, 41, 59], 
           textColor: [255, 255, 255],
-          fontSize: 8.5,
+          fontSize: isCompact ? 7.5 : 8.5,
           halign: 'left'
         },
-        styles: { fontSize: 8.5, cellPadding: 3 },
+        styles: {
+          fontSize: isCompact ? 7.5 : 8.5,
+          cellPadding: isCompact ? 1.8 : 2.8,
+        },
         columnStyles: {
           0: { halign: 'center', cellWidth: 10 },
           3: { halign: 'center', cellWidth: 15 },
@@ -433,8 +451,10 @@ export function GSTInvoiceApp() {
         }
       });
 
-      // 7. Totals & Tax Split
-      const finalY = (doc as any).lastAutoTable?.finalY ? (doc as any).lastAutoTable.finalY + 6 : 140;
+      // 7. Totals & Tax Split (clamped so it stays cleanly on Page 1 above footer)
+      const rawFinalY = (doc as any).lastAutoTable?.finalY ? (doc as any).lastAutoTable.finalY + 6 : 140;
+      const bottomBoxY = pageHeight - 32;
+      const finalY = Math.min(rawFinalY, bottomBoxY - 24);
       const cgst = totalTax / 2;
       const sgst = totalTax / 2;
 
@@ -443,10 +463,10 @@ export function GSTInvoiceApp() {
       doc.text(`Taxable Amount:`, 135, finalY);
       doc.text(`Rs. ${subtotal.toFixed(2)}`, pageWidth - 14, finalY, { align: 'right' });
 
-      doc.text(`CGST (2.5%):`, 135, finalY + 5);
+      doc.text(`CGST:`, 135, finalY + 5);
       doc.text(`Rs. ${cgst.toFixed(2)}`, pageWidth - 14, finalY + 5, { align: 'right' });
 
-      doc.text(`SGST (2.5%):`, 135, finalY + 10);
+      doc.text(`SGST:`, 135, finalY + 10);
       doc.text(`Rs. ${sgst.toFixed(2)}`, pageWidth - 14, finalY + 10, { align: 'right' });
 
       doc.setDrawColor(210, 215, 220);
@@ -459,7 +479,6 @@ export function GSTInvoiceApp() {
       doc.text(`Rs. ${grandTotal.toFixed(2)}`, pageWidth - 14, finalY + 18, { align: 'right' });
 
       // 8. Bottom Fixed Footer & Authorized Signatory
-      const bottomBoxY = pageHeight - 34;
       doc.setDrawColor(226, 232, 240);
       doc.line(8, bottomBoxY, pageWidth - 8, bottomBoxY);
 
@@ -469,14 +488,14 @@ export function GSTInvoiceApp() {
       doc.setTextColor(100, 116, 139);
       doc.text('Terms & Conditions:', 12, bottomBoxY + 5);
       doc.text('1. Goods once sold will not be taken back or exchanged.', 12, bottomBoxY + 9);
-      doc.text('2. This is a computer generated invoice created via BillVyapar.in', 12, bottomBoxY + 13);
+      doc.text('2. Computer generated invoice created via FastUtility (viralclipai.in)', 12, bottomBoxY + 13);
 
       // Authorized Signatory Block
       doc.setFontSize(8.5);
       doc.setTextColor(30, 41, 59);
       doc.text(`For ${businessName || 'Business'}:`, pageWidth - 65, bottomBoxY + 6);
       doc.setFont('helvetica', 'bold');
-      doc.text('Authorized Signatory', pageWidth - 65, bottomBoxY + 22);
+      doc.text('Authorized Signatory', pageWidth - 65, bottomBoxY + 20);
 
       doc.save(`${invoiceNumber || 'bill'}.pdf`);
     } catch (error) {
@@ -1232,8 +1251,8 @@ export function GSTInvoiceApp() {
               />
             </div>
 
-            {/* 20 Quick Theme Buttons (1 B&W + 👑 2..20) */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '5px' }}>
+            {/* 20 Quick Theme Buttons (1 B&W + 👑 2..20) — Responsive 5 cols on mobile, 10 on desktop */}
+            <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
               {GST_BILL_THEMES.map(tpl => {
                 const active = tpl.id === selectedThemeId;
                 return (
@@ -1242,7 +1261,7 @@ export function GSTInvoiceApp() {
                     type="button"
                     onClick={() => setSelectedThemeId(tpl.id)}
                     style={{
-                      padding: '4px 2px',
+                      padding: '5px 2px',
                       borderRadius: '6px',
                       fontSize: '10.5px',
                       fontWeight: 800,
@@ -1261,52 +1280,55 @@ export function GSTInvoiceApp() {
             </div>
           </div>
 
-          {/* Live A4 GST Tax Invoice Sheet (794px x 1123px) with Responsive Mobile Fit & Watermark */}
+          {/* Live A4 GST Tax Invoice Sheet (794px x 1123px) with Exact Mobile Fit & Zero Overflow */}
           <div
             ref={previewContainerRef}
-            style={{
-              width: '100%',
-              maxWidth: '794px',
-              height: `${Math.ceil(1123 * previewScale)}px`,
-              overflow: 'hidden',
-              display: 'flex',
-              justifyContent: 'center',
-            }}
+            className="a4-preview-outer w-full max-w-[794px] overflow-hidden flex justify-center"
             onContextMenu={e => e.preventDefault()}
             onCopy={e => e.preventDefault()}
             onCut={e => e.preventDefault()}
             onDragStart={e => e.preventDefault()}
           >
             <div
-              ref={scaleWrapperRef}
               style={{
-                width: '794px',
-                minWidth: '794px',
-                transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
-                transformOrigin: 'top center',
+                width: `${Math.floor(794 * previewScale)}px`,
+                height: `${Math.ceil(sheetHeight * previewScale)}px`,
+                overflow: 'hidden',
+                position: 'relative',
               }}
             >
               <div
-                ref={invoiceSheetRef}
-                onContextMenu={e => e.preventDefault()}
-                onCopy={e => e.preventDefault()}
-                onCut={e => e.preventDefault()}
-                onDragStart={e => e.preventDefault()}
+                ref={scaleWrapperRef}
+                className="a4-preview-scaler"
                 style={{
-                  position: 'relative',
                   width: '794px',
                   minWidth: '794px',
-                  minHeight: '1123px',
-                  backgroundColor: activeTheme.bgColor,
-                  boxShadow: '0 4px 30px rgba(0,0,0,0.35)',
-                  borderRadius: '4px',
-                  padding: '24px',
-                  boxSizing: 'border-box',
-                  overflow: 'hidden',
-                  userSelect: 'none',
-                  WebkitUserSelect: 'none',
+                  transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
+                  transformOrigin: 'top left',
                 }}
               >
+                <div
+                  ref={invoiceSheetRef}
+                  className="a4-print-sheet"
+                  onContextMenu={e => e.preventDefault()}
+                  onCopy={e => e.preventDefault()}
+                  onCut={e => e.preventDefault()}
+                  onDragStart={e => e.preventDefault()}
+                  style={{
+                    position: 'relative',
+                    width: '794px',
+                    minWidth: '794px',
+                    minHeight: '1123px',
+                    backgroundColor: activeTheme.bgColor,
+                    boxShadow: '0 4px 30px rgba(0,0,0,0.35)',
+                    borderRadius: '4px',
+                    padding: '24px',
+                    boxSizing: 'border-box',
+                    overflow: 'hidden',
+                    userSelect: 'none',
+                    WebkitUserSelect: 'none',
+                  }}
+                >
                 {/* Semi-Transparent Diagonal Watermark Overlay */}
                 <div
                   ref={watermarkRef}
@@ -1539,6 +1561,7 @@ export function GSTInvoiceApp() {
               </div>
             </div>
           </div>
+        </div>
         </div>
 
         {/* --- SAVED INVOICES RECORD SECTION (Offline Storage - Cloud-Free) --- */}

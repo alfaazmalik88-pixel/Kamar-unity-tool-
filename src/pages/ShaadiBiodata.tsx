@@ -586,6 +586,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
   const [previewScale, setPreviewScale] = useState<number>(1);
   const [sheetHeight, setSheetHeight] = useState<number>(1123);
+  const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
   const [photoStyleOverride, setPhotoStyleOverride] = useState<string>('auto');
   const [emblemOverride, setEmblemOverride] = useState<string>('auto');
 
@@ -606,13 +607,22 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         }
       }
       if (sheetRef.current) {
-        setSheetHeight(sheetRef.current.scrollHeight || 1123);
+        setSheetHeight(Math.max(1123, sheetRef.current.scrollHeight || 1123));
       }
     };
     updateScaleAndHeight();
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateScaleAndHeight);
+      if (previewContainerRef.current) ro.observe(previewContainerRef.current);
+      if (sheetRef.current) ro.observe(sheetRef.current);
+    }
     window.addEventListener('resize', updateScaleAndHeight);
-    return () => window.removeEventListener('resize', updateScaleAndHeight);
-  }, [selectedTemplateId]);
+    return () => {
+      window.removeEventListener('resize', updateScaleAndHeight);
+      ro?.disconnect();
+    };
+  }, [selectedTemplateId, mobileTab, photoStyleOverride, emblemOverride]);
 
   // Marriage Biodata Fields (Pure English)
   const [topHeaderInvocation, setTopHeaderInvocation] = useState('|| Shree Ganeshaya Namah ||');
@@ -2568,18 +2578,46 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         </button>
       </div>
 
+      {/* Mobile Sticky View Switcher (Edit Details vs Live A4 Preview & PDF) */}
+      <div className="lg:hidden sticky top-16 z-30 no-print max-w-[1360px] mx-auto mb-3">
+        <div className="grid grid-cols-2 gap-1.5 bg-slate-900/95 backdrop-blur-md p-1.5 rounded-xl border border-amber-500/60 shadow-lg">
+          <button
+            type="button"
+            onClick={() => setMobileTab('edit')}
+            className={`py-2.5 px-3 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+              mobileTab === 'edit'
+                ? 'bg-amber-500 text-slate-950 shadow-xs'
+                : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+            }`}
+          >
+            ✏️ Edit Details
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('preview')}
+            className={`py-2.5 px-3 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+              mobileTab === 'preview'
+                ? 'bg-amber-500 text-slate-950 shadow-xs'
+                : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+            }`}
+          >
+            👁️ Live Preview &amp; PDF
+          </button>
+        </div>
+      </div>
+
       {/* Main Split Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-[410px_1fr] gap-5 max-w-[1360px] mx-auto items-start">
         {/* Left Form */}
         <div
-          className="no-print"
+          className={`no-print lg:max-h-[90vh] lg:overflow-y-auto ${
+            mobileTab === 'preview' ? 'hidden lg:block' : 'block'
+          }`}
           style={{
             backgroundColor: '#ffffff',
             borderRadius: '14px',
-            padding: '18px',
+            padding: '16px',
             boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
-            maxHeight: '90vh',
-            overflowY: 'auto',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
@@ -2743,7 +2781,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         </div>
 
         {/* Right Preview Pane */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+        <div
+          className={`flex-col items-center w-full ${
+            mobileTab === 'edit' ? 'hidden lg:flex' : 'flex'
+          }`}
+        >
           {/* Unified Preview Control Bar with Both Royal (1–20) & Old Classic (21–40) Themes */}
           <div
             className="no-print"
@@ -2944,8 +2986,8 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               />
             </div>
 
-            {/* 20 Quick Theme Pills for Active Tab */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '5px', marginBottom: '10px' }}>
+            {/* 20 Quick Theme Pills for Active Tab — Responsive 5 cols on mobile, 10 on desktop */}
+            <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5 mb-2.5">
               {filteredTemplates.map((tpl, index) => {
                 const active = tpl.id === selectedTemplateId;
                 const displayNum = index + 1;
@@ -3070,89 +3112,94 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             </div>
           </div>
 
-          {/* Uncut Exact A4 Sheet (794px x 1123px) with Responsive Fit, Diagonal Watermark & Copy/Context-Menu Protection */}
+          {/* Uncut Exact A4 Sheet (794px x 1123px) with Exact Mobile Fit & Zero Horizontal Overflow */}
           <div
             ref={previewContainerRef}
-            style={{
-              width: '100%',
-              maxWidth: '794px',
-              height: `${Math.ceil(Math.max(1123, sheetHeight) * previewScale)}px`,
-              display: 'flex',
-              justifyContent: 'center',
-            }}
+            className="a4-preview-outer w-full max-w-[794px] overflow-hidden flex justify-center"
             onContextMenu={(e) => e.preventDefault()}
             onCopy={(e) => e.preventDefault()}
             onCut={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
           >
             <div
-              ref={scaleWrapperRef}
               style={{
-                width: '794px',
-                minWidth: '794px',
-                transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
-                transformOrigin: 'top center',
+                width: `${Math.floor(794 * previewScale)}px`,
+                height: `${Math.ceil(Math.max(1123, sheetHeight) * previewScale)}px`,
+                overflow: 'hidden',
+                position: 'relative',
               }}
             >
               <div
-                ref={sheetRef}
-                onContextMenu={(e) => e.preventDefault()}
-                onCopy={(e) => e.preventDefault()}
-                onCut={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
+                ref={scaleWrapperRef}
+                className="a4-preview-scaler"
                 style={{
-                  position: 'relative',
                   width: '794px',
                   minWidth: '794px',
-                  minHeight: '1123px',
-                  backgroundColor: activeTemplate.bgColor,
-                  boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
-                  borderRadius: '4px',
-                  boxSizing: 'border-box',
-                  userSelect: 'none',
-                  WebkitUserSelect: 'none',
+                  transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
+                  transformOrigin: 'top left',
                 }}
               >
-                {/* Diagonal Semi-Transparent Preview Watermark Overlay */}
                 <div
-                  ref={watermarkRef}
-                  data-watermark="true"
+                  ref={sheetRef}
+                  className="a4-print-sheet"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onCopy={(e) => e.preventDefault()}
+                  onCut={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
                   style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 30,
-                    pointerEvents: 'none',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'space-around',
-                    overflow: 'hidden',
+                    position: 'relative',
+                    width: '794px',
+                    minWidth: '794px',
+                    minHeight: '1123px',
+                    backgroundColor: activeTemplate.bgColor,
+                    boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
+                    borderRadius: '4px',
+                    boxSizing: 'border-box',
                     userSelect: 'none',
                     WebkitUserSelect: 'none',
                   }}
                 >
-                  {[0, 1, 2].map((idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        transform: 'rotate(-35deg)',
-                        color: 'rgba(180, 83, 9, 0.16)',
-                        fontFamily: "'Cinzel', Georgia, serif",
-                        fontSize: '34px',
-                        fontWeight: 900,
-                        letterSpacing: '3px',
-                        whiteSpace: 'nowrap',
-                        textTransform: 'uppercase',
-                        pointerEvents: 'none',
-                        textAlign: 'center',
-                      }}
-                    >
-                      ROYAL PREVIEW ONLY • UNLOCK FOR ₹49
-                    </div>
-                  ))}
-                </div>
+                  {/* Diagonal Semi-Transparent Preview Watermark Overlay */}
+                  <div
+                    ref={watermarkRef}
+                    data-watermark="true"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      zIndex: 30,
+                      pointerEvents: 'none',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'space-around',
+                      overflow: 'hidden',
+                      userSelect: 'none',
+                      WebkitUserSelect: 'none',
+                    }}
+                  >
+                    {[0, 1, 2].map((idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          transform: 'rotate(-35deg)',
+                          color: 'rgba(180, 83, 9, 0.16)',
+                          fontFamily: "'Cinzel', Georgia, serif",
+                          fontSize: '34px',
+                          fontWeight: 900,
+                          letterSpacing: '3px',
+                          whiteSpace: 'nowrap',
+                          textTransform: 'uppercase',
+                          pointerEvents: 'none',
+                          textAlign: 'center',
+                        }}
+                      >
+                        ROYAL PREVIEW ONLY • UNLOCK FOR ₹49
+                      </div>
+                    ))}
+                  </div>
 
-                {renderBiodataSheetContent()}
+                  {renderBiodataSheetContent()}
+                </div>
               </div>
             </div>
           </div>
