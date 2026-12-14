@@ -1,0 +1,6 @@
+{
+  "name": "Utility Hub — Age, GST & CV Tools",
+  "description": "Multi-page utility hub featuring an Age Calculator, GST Calculator, and Professional CV Maker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

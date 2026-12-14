@@ -1,0 +1,495 @@
+[
+  {
+    "slug": "gold-jewellery",
+    "title": "GST Calculator for Gold & Diamond Jewellery",
+    "metaDescription": "Calculate GST on gold jewellery, bullion, diamonds, and making charges with 3% GST rate, intra-state CGST/SGST split, and official HSN codes.",
+    "categoryGroup": "Precious Metals & Luxury Goods",
+    "defaultGSTRate": 3,
+    "availableRates": [3, 1.5, 0.25, 5],
+    "hsnCodeList": [
+      { "code": "7113", "description": "Articles of jewellery and parts thereof of precious metal or metal clad with precious metal (Gold, Silver, Platinum)", "rate": 3 },
+      { "code": "7108", "description": "Gold (including gold plated with platinum) unwrought or in semi-manufactured forms, gold bars, or powder", "rate": 3 },
+      { "code": "7102", "description": "Diamonds, cut and polished (non-industrial / jewellery grade)", "rate": 1.5 },
+      { "code": "7106", "description": "Silver (including silver plated with gold or platinum) unwrought or semi-manufactured", "rate": 3 },
+      { "code": "998892", "description": "Job work services in relation to cut and polished diamonds and jewellery making charges (if billed independently)", "rate": 5 }
+    ],
+    "examples": ["22 Karat Hallmarked Gold Necklace", "18K Diamond Solitaire Engagement Ring", "999 Fine Gold Bullion Bar (10g)", "Silver Puja Articles & Utensils", "Custom Jewellery Making & Polishing Charges"],
+    "taxNotes": "Gold and precious jewellery attract 3% GST on both the metal value and making charges when invoiced together as a single composite supply. If making charges are billed separately by a registered independent job-worker, job work attracts 5% GST. Jewelers purchasing old jewellery from unregistered retail individuals can utilize the Margin Scheme under Rule 32(5) of CGST Rules to pay 3% GST only on the value addition/margin.",
+    "faqs": [
+      {
+        "question": "What is the GST rate on gold jewellery in India?",
+        "answer": "The GST rate on gold jewellery is 3%. When buying gold jewellery, GST of 3% is charged on the combined total value of gold plus the making charges if billed as a bundled invoice."
+      },
+      {
+        "question": "Is GST charged on making charges separately?",
+        "answer": "If the jeweler provides a consolidated invoice, 3% GST applies to both the gold value and the making charges. If an independent artisan or job-worker bills the making charges separately to the jeweler, it is taxed at 5% GST."
+      },
+      {
+        "question": "Is GST applicable when selling old gold back to a jeweler?",
+        "answer": "No. Sale of personal used gold jewellery by an individual consumer to a jeweler is not a business supply and does not attract GST for the individual. If the jeweler sells it after refurbishment, they pay GST only on their gross margin under Rule 32(5)."
+      },
+      {
+        "question": "How is CGST and SGST divided for intra-state gold sales?",
+        "answer": "For sales within the same state (Intra-State), the 3% GST is split equally into 1.5% CGST (Central GST) and 1.5% SGST (State GST). For sales across state lines (Inter-State), 3% IGST is charged."
+      }
+    ]
+  },
+  {
+    "slug": "smartphones-electronics",
+    "title": "GST Calculator for Smartphones, Laptops & Consumer Electronics",
+    "metaDescription": "Instant GST calculation for smartphones, computers, laptops, and IT hardware at 18% GST with HSN 8517 and 8471 code lookups and B2B ITC breakdown.",
+    "categoryGroup": "Technology & Consumer Electronics",
+    "defaultGSTRate": 18,
+    "availableRates": [18, 28, 12],
+    "hsnCodeList": [
+      { "code": "8517", "description": "Telephone sets, including smartphones and other apparatus for the transmission or reception of voice/data", "rate": 18 },
+      { "code": "8471", "description": "Automatic data processing machines (Laptops, Desktops, Servers, Micro-computers) and units thereof", "rate": 18 },
+      { "code": "8528", "description": "Monitors and projectors, television receivers (Monitors <= 32 inches at 18%, Televisions > 32 inches at 28%)", "rate": 18 },
+      { "code": "8504", "description": "Electrical transformers, static converters (Power adapters, USB chargers, UPS systems)", "rate": 18 },
+      { "code": "8518", "description": "Microphones, loudspeakers, headphones, earphones, and audio-frequency electric amplifiers", "rate": 18 }
+    ],
+    "examples": ["5G Flagship Smartphones", "Business Laptops & Workstations", "Computer Monitors & Graphic Tablets", "Fast GaN Mobile Chargers & Power Banks", "Bluetooth ANC Headphones & TWS"],
+    "taxNotes": "Smartphones and computing hardware are subject to 18% standard GST. Registered businesses purchasing electronics for official business operations can claim 100% Input Tax Credit (ITC) against their GST output liabilities provided a valid GSTIN is quoted on the tax invoice and GSTR-2B reconciliation is satisfied.",
+    "faqs": [
+      {
+        "question": "What is the GST rate on smartphones in India?",
+        "answer": "The GST rate on mobile phones and smartphones is 18% under HSN Code 8517. It was revised upward from 12% by the GST Council to eliminate inverted duty structures."
+      },
+      {
+        "question": "Can businesses claim Input Tax Credit (ITC) on laptops and phones?",
+        "answer": "Yes. If laptops, computers, or mobile devices are purchased for genuine business purposes by a GST-registered enterprise, 100% of the 18% GST paid can be claimed as Input Tax Credit."
+      },
+      {
+        "question": "What is the difference between GST on monitors vs smart TVs?",
+        "answer": "Computer monitors and smart LED TVs up to 32 inches are taxed at 18% GST, whereas luxury televisions exceeding 32 inches attract 28% GST under HSN 8528."
+      }
+    ]
+  },
+  {
+    "slug": "textiles-apparel",
+    "title": "GST Calculator for Textiles, Garments & Readymade Clothing",
+    "metaDescription": "Calculate GST for apparel and garments with dynamic 5% and 12% price thresholds, fabric HSN codes, and inverted duty refund rules.",
+    "categoryGroup": "Apparel, Fashion & Textiles",
+    "defaultGSTRate": 5,
+    "availableRates": [5, 12, 0],
+    "hsnCodeList": [
+      { "code": "6101-6217", "description": "Articles of apparel and clothing accessories with sale value NOT exceeding ₹1,000 per piece", "rate": 5 },
+      { "code": "6101-6217", "description": "Articles of apparel and clothing accessories with sale value EXCEEDING ₹1,000 per piece", "rate": 12 },
+      { "code": "5208", "description": "Woven fabrics of cotton, containing 85% or more by weight of cotton", "rate": 5 },
+      { "code": "5407", "description": "Woven fabrics of synthetic filament yarn (Polyester, Nylon, Rayon blends)", "rate": 12 },
+      { "code": "5007", "description": "Woven fabrics of silk or silk waste", "rate": 5 }
+    ],
+    "examples": ["Cotton Casual Shirts (< ₹1,000)", "Designer Silk Sarees (> ₹1,000)", "Denim Jeans & Trousers", "Pure Cotton Fabric Bales", "Winter Jackets & Blazers"],
+    "taxNotes": "Apparel operates under a dual-tier price slab: Readymade garments and clothing accessories with an individual sale value up to ₹1,000 are taxed at 5% GST. Items priced above ₹1,000 per piece attract 12% GST. Textile manufacturers who face inverted duty structures (e.g. higher tax on synthetic yarn vs fabric) can apply for inverted duty refunds under Section 54(3).",
+    "faqs": [
+      {
+        "question": "How is GST determined on readymade garments?",
+        "answer": "GST on clothing is determined by the per-piece transaction value. Garments priced up to ₹1,000 attract 5% GST (2.5% CGST + 2.5% SGST), while garments priced above ₹1,000 attract 12% GST (6% CGST + 6% SGST)."
+      },
+      {
+        "question": "Does GST apply to cotton cloth and raw fabrics?",
+        "answer": "Yes, cotton yarn and woven cotton fabrics attract 5% GST. Natural raw cotton (unginned) purchased directly from agriculturists is subject to Reverse Charge Mechanism (RCM) by registered ginners."
+      },
+      {
+        "question": "Can garment retailers claim ITC on shop rent and packaging?",
+        "answer": "Yes, registered apparel retailers can claim full ITC on store rent (18%), logistics, and packaging materials to offset their 5% or 12% output GST liability."
+      }
+    ]
+  },
+  {
+    "slug": "freelancer-it-services",
+    "title": "GST Calculator for Freelancers, Software Developers & IT Consultants",
+    "metaDescription": "Calculate 18% GST for software engineers, digital creators, consultants, and agencies under SAC 9983 with LUT zero-rated export guides.",
+    "categoryGroup": "Information Technology & Professional Services",
+    "defaultGSTRate": 18,
+    "availableRates": [18, 0],
+    "hsnCodeList": [
+      { "code": "998311", "description": "Information technology (IT) consulting and support services", "rate": 18 },
+      { "code": "998314", "description": "Information technology (IT) design and development services for applications and software", "rate": 18 },
+      { "code": "998315", "description": "Hosting and information technology (IT) infrastructure provisioning services", "rate": 18 },
+      { "code": "998361", "description": "Advertising, digital marketing, SEO, and paid performance marketing services", "rate": 18 },
+      { "code": "998391", "description": "Specialty design services (UI/UX, graphic design, branding)", "rate": 18 }
+    ],
+    "examples": ["Full-Stack SaaS Application Development", "Monthly SEO & Digital Marketing Retainer", "UI/UX Mobile App Prototyping", "Cloud DevOps & AWS Infrastructure Maintenance", "Technical Architecture Advisory"],
+    "taxNotes": "IT and freelance professional services are taxed at 18% GST (9% CGST + 9% SGST for intra-state, or 18% IGST for inter-state). Mandatory GST registration is required when aggregate annual turnover exceeds ₹20 Lakhs (₹10 Lakhs in Special Category states). However, export of services to overseas clients qualifies as Zero-Rated Supply under Letter of Undertaking (LUT), meaning 0% GST applies and unutilized ITC can be refunded.",
+    "faqs": [
+      {
+        "question": "What is the GST turnover limit for freelancers and software developers in India?",
+        "answer": "The aggregate turnover threshold for mandatory GST registration for service providers is ₹20 Lakhs per financial year (₹10 Lakhs for North-Eastern and special category states)."
+      },
+      {
+        "question": "Do I have to pay 18% GST on client invoices from US, Europe, or foreign countries?",
+        "answer": "No. When you provide services to an overseas client and receive payment in convertible foreign currency (via Wire/SWIFT/Stripe/PayPal with FIRC/BRC), it qualifies as an export of service. By filing a Letter of Undertaking (LUT) in Form GST RFD-11, you can bill at 0% GST."
+      },
+      {
+        "question": "Can IT freelancers claim ITC on laptops, internet, and co-working rent?",
+        "answer": "Yes! Registered freelancers can claim 100% ITC on business expenses including laptop purchases (18%), monitor/gadgets, internet bills, software subscriptions (SaaS), and co-working space invoices."
+      }
+    ]
+  },
+  {
+    "slug": "restaurants-catering",
+    "title": "GST Calculator for Restaurants, Cafes, Cloud Kitchens & Catering",
+    "metaDescription": "Calculate 5% restaurant GST and 18% luxury/banquet catering GST with SAC 9963 codes and Swiggy/Zomato Section 9(5) e-commerce rules.",
+    "categoryGroup": "Food, Beverage & Hospitality",
+    "defaultGSTRate": 5,
+    "availableRates": [5, 18],
+    "hsnCodeList": [
+      { "code": "996331", "description": "Services provided by restaurants, cafes, food trucks, and takeaway joints (without ITC)", "rate": 5 },
+      { "code": "996332", "description": "Outdoor catering services, marriage banquets, and event food supply", "rate": 5 },
+      { "code": "996333", "description": "Restaurant services located in hotels having declared daily room tariff of ₹7,500 or more (with ITC)", "rate": 18 },
+      { "code": "996337", "description": "Cloud kitchen food preparation and online delivery services", "rate": 5 }
+    ],
+    "examples": ["Dine-in Family Restaurant Dinner", "Swiggy / Zomato Online Food Delivery Order", "Corporate Banquet & Wedding Outdoor Catering", "Artisan Coffee Cafe & Bakery", "Cloud Kitchen Biryani Delivery"],
+    "taxNotes": "Standalone restaurants, cafes, and cloud kitchens are taxed at 5% GST without Input Tax Credit (ITC). They cannot claim ITC on raw ingredients, kitchen equipment, or commercial rent. Under Section 9(5) of the CGST Act, e-commerce operators like Zomato and Swiggy are legally mandated to collect and remit this 5% GST directly to the government. Only restaurants located within high-end luxury hotels charging room tariffs of ₹7,500/night or above levy 18% GST with full ITC access.",
+    "faqs": [
+      {
+        "question": "Why is restaurant GST 5% without ITC?",
+        "answer": "The GST Council simplified restaurant taxation by introducing a flat 5% concessional GST rate (2.5% CGST + 2.5% SGST) for all standalone eateries, but revoked Input Tax Credit (ITC) eligibility on input supplies."
+      },
+      {
+        "question": "Is GST charged on restaurant service charges?",
+        "answer": "Yes. If a restaurant adds an optional or mandatory service charge to the food bill, GST is computed on the cumulative bill total including that service charge."
+      },
+      {
+        "question": "Who pays GST on Swiggy and Zomato orders?",
+        "answer": "Under Section 9(5) of the CGST Act, food delivery platforms collect the 5% GST from the customer on the food portion and deposit it directly with the GST department, regardless of whether the restaurant is registered."
+      }
+    ]
+  },
+  {
+    "slug": "real-estate-construction",
+    "title": "GST Calculator for Real Estate, Under-Construction Flats & Building Works",
+    "metaDescription": "Calculate 1% affordable housing and 5% residential property GST with land abatement deductions, SAC 9954 codes, and CC/OC exemption guidelines.",
+    "categoryGroup": "Real Estate, Infrastructure & Housing",
+    "defaultGSTRate": 5,
+    "availableRates": [5, 1, 18, 0],
+    "hsnCodeList": [
+      { "code": "995411", "description": "Construction of residential apartments other than affordable housing (effective rate after 1/3rd land deduction)", "rate": 5 },
+      { "code": "995412", "description": "Construction of affordable residential apartments (value <= ₹45 Lakhs and carpet area <= 60/90 sqm)", "rate": 1 },
+      { "code": "995421", "description": "Construction of commercial properties, offices, and retail complexes (with full ITC)", "rate": 18 },
+      { "code": "995461", "description": "Works contract services for civil engineering and infrastructure projects", "rate": 18 },
+      { "code": "Schedule III", "description": "Sale of ready-to-move-in completed property after issuance of Completion Certificate (CC) or First Occupancy", "rate": 0 }
+    ],
+    "examples": ["3BHK Premium Under-Construction Flat (₹1.2 Crore)", "Affordable Housing Apartment under PMAY (₹38 Lakhs)", "Commercial IT Park Office Floor", "Civil Construction Works Contract", "Ready-to-Move Penthouse with OC/CC (Exempt)"],
+    "taxNotes": "Under-construction residential flats are taxed at an effective rate of 5% (for standard housing) or 1% (for affordable housing up to ₹45 Lakhs), both without ITC. The statutory rate is 7.5% and 1.5% respectively, but a mandatory 1/3rd deduction for deemed undivided land share brings the effective rate down to 5% and 1%. Ready-to-move flats with Completion Certificate (CC) or Occupancy Certificate (OC) attract ZERO GST under Schedule III.",
+    "faqs": [
+      {
+        "question": "Is GST applicable on ready-to-move flats with Completion Certificate?",
+        "answer": "No. Under Schedule III of the CGST Act, the sale of land and completed buildings where the full consideration is received after the issuance of a Completion Certificate (CC) or Occupancy Certificate (OC) is strictly exempt from GST."
+      },
+      {
+        "question": "What is the GST rate on affordable housing projects?",
+        "answer": "Affordable residential units (costing up to ₹45 Lakhs and having carpet area up to 60 sq.m in metros or 90 sq.m in non-metros) attract an effective GST rate of 1% without Input Tax Credit."
+      },
+      {
+        "question": "Why is there a 1/3rd deduction for land in property GST?",
+        "answer": "Because the transfer of land is outside the scope of GST. By statute, 33.33% of the total flat sale value is deemed to be the cost of land, meaning GST is calculated on only two-thirds of the invoice value."
+      }
+    ]
+  },
+  {
+    "slug": "automobile-spare-parts",
+    "title": "GST Calculator for Automobile Spare Parts, Tyres & Motor Accessories",
+    "metaDescription": "Calculate 28% and 18% GST on car/bike spare parts, radial tyres, and auto components with HSN 8708 and 4011 lookups and garage ITC rules.",
+    "categoryGroup": "Automotive & Mechanical Engineering",
+    "defaultGSTRate": 28,
+    "availableRates": [28, 18],
+    "hsnCodeList": [
+      { "code": "8708", "description": "Parts and accessories of motor vehicles (chassis, brakes, gear boxes, drive axles, clutches, steering)", "rate": 28 },
+      { "code": "4011", "description": "New pneumatic tyres of rubber used on motor cars, buses, and commercial trucks", "rate": 28 },
+      { "code": "8507", "description": "Electric accumulators, including lead-acid starter storage batteries for automobiles", "rate": 28 },
+      { "code": "8421", "description": "Centrifuges and filtering or purifying machinery (Engine oil filters, air filters, fuel filters)", "rate": 18 },
+      { "code": "998729", "description": "Maintenance and repair services of commercial and private motor vehicles", "rate": 18 }
+    ],
+    "examples": ["Ceramic Disc Brake Pads & Calipers", "Automotive 12V 65Ah Lead-Acid Battery", "17-inch All-Terrain Tubeless Radial Tyres", "Synthetic Engine Oil Filter & Fuel Strainer", "Complete Manual Gearbox Transmission Assembly"],
+    "taxNotes": "The automotive aftermarket is predominantly in the 28% peak GST bracket for critical structural parts, pneumatic rubber tyres, and lead-acid batteries. Select consumable filters, spark plugs, and garage mechanical labor services are taxed at 18%. Registered fleet operators and logistics companies can claim ITC on vehicle maintenance components for business transit vehicles.",
+    "faqs": [
+      {
+        "question": "Why is GST on automobile spare parts 28%?",
+        "answer": "Under the Indian GST framework, motor vehicle parts and luxury items were classified under the peak 28% slab to maintain revenue parity with pre-GST excise and state VAT burdens."
+      },
+      {
+        "question": "What is the GST rate on auto garage labor charges?",
+        "answer": "Mechanical repair labor, servicing, wheel alignment, and maintenance charges billed by garages and service centers carry 18% GST under SAC 998729."
+      },
+      {
+        "question": "Can fleet owners claim ITC on tyre and spare part purchases?",
+        "answer": "Yes. If a registered business operates commercial goods transport vehicles, passenger transport fleets, or driving schools, they are entitled to full Input Tax Credit on tyres, spares, and repairs under Section 17(5)."
+      }
+    ]
+  },
+  {
+    "slug": "pharmaceuticals-medicines",
+    "title": "GST Calculator for Pharmaceuticals, Life-Saving Drugs & Medical Devices",
+    "metaDescription": "Calculate 5% and 12% GST on pharmaceuticals, life-saving medicines, and diagnostic devices with HSN 3004 codes and hospital billing rules.",
+    "categoryGroup": "Healthcare, Pharma & Medical Science",
+    "defaultGSTRate": 12,
+    "availableRates": [12, 5, 18, 0],
+    "hsnCodeList": [
+      { "code": "3004", "description": "Medicaments consisting of mixed or unmixed products for therapeutic or prophylactic uses (Allopathic branded drugs)", "rate": 12 },
+      { "code": "3002", "description": "Human blood, antisera, vaccines, toxins, and immunological products for human medicine", "rate": 5 },
+      { "code": "9018", "description": "Instruments and appliances used in medical, surgical, dental or veterinary sciences", "rate": 12 },
+      { "code": "3003", "description": "Medicaments containing ayurvedic, unani, siddha, or homoeopathic systems", "rate": 12 },
+      { "code": "2106", "description": "Dietary food supplements, whey protein, and vitamin tonics without therapeutic classification", "rate": 18 },
+      { "code": "999312", "description": "Medical and health care services provided by clinical establishments and certified medical practitioners", "rate": 0 }
+    ],
+    "examples": ["Broad-Spectrum Antibiotics & Paracetamol", "COVID-19 & Pediatric Vaccines (5%)", "Cardiac Stents & Orthopedic Implants", "Branded Ayurvedic Health Syrups", "Diagnostic Digital Ultrasound Machines"],
+    "taxNotes": "Standard allopathic medicines and hospital surgical devices carry 12% GST. Specified life-saving formulations, critical vaccines, and insulin preparations are concessional at 5%. Healthcare diagnosis and inpatient treatments provided by licensed doctors and hospitals remain 0% exempt under SAC 999312. Non-therapeutic nutraceuticals and fitness supplements are taxed at 18%.",
+    "faqs": [
+      {
+        "question": "What is the GST on prescription medicines in India?",
+        "answer": "Standard prescription drugs, antibiotics, and packaged allopathic medications are taxed at 12% GST (6% CGST + 6% SGST). Life-saving drugs such as insulin and vaccines attract a reduced 5% GST."
+      },
+      {
+        "question": "Is doctor consultation and hospital stay subject to GST?",
+        "answer": "Healthcare services by clinical establishments and doctors are exempt from GST. However, hospital rooms (excluding ICU/CCU) with rent exceeding ₹5,000 per day attract 5% GST without ITC."
+      },
+      {
+        "question": "Can pharma distributors claim refund on inverted duty structures?",
+        "answer": "Yes, pharma manufacturers who purchase raw active pharmaceutical ingredients (APIs) taxed at 18% and produce finished formulations taxed at 12% can claim inverted duty refunds under Section 54(3)."
+      }
+    ]
+  },
+  {
+    "slug": "hotel-stay-hospitality",
+    "title": "GST Calculator for Hotel Stays, Room Tariffs & Luxury Resorts",
+    "metaDescription": "Calculate 12% budget and 18% luxury hotel GST based on the ₹7,500 room tariff threshold with SAC 9963 codes and corporate B2B ITC rules.",
+    "categoryGroup": "Hospitality & Tourism",
+    "defaultGSTRate": 12,
+    "availableRates": [12, 18],
+    "hsnCodeList": [
+      { "code": "996311", "description": "Hotel accommodation where declared or transaction room tariff is ₹7,500 per day/unit or LESS", "rate": 12 },
+      { "code": "996312", "description": "Hotel accommodation where declared or transaction room tariff is GREATER THAN ₹7,500 per day/unit", "rate": 18 },
+      { "code": "996333", "description": "Food and beverage services served within hotels having room tariffs >= ₹7,500/night", "rate": 18 }
+    ],
+    "examples": ["Executive Business Hotel Room (₹4,200/night)", "5-Star Luxury Heritage Resort Suite (₹14,500/night)", "Boutique Beach Villa (₹6,500/night)", "Corporate Hotel Stay with Breakfast Included"],
+    "taxNotes": "Hotel accommodation GST is strictly governed by the ₹7,500 nightly tariff threshold: Rooms priced up to ₹7,500 per day attract 12% GST. Any room priced above ₹7,500 per night attracts 18% GST. Corporate business travelers can claim ITC on hotel bills provided the enterprise has a valid GST registration in the destination state where the hotel is located (CGST + SGST place of supply rules).",
+    "faqs": [
+      {
+        "question": "What is the GST rate on hotel room bookings in India?",
+        "answer": "Hotel rooms with daily room tariffs up to ₹7,500 per night attract 12% GST. Rooms priced above ₹7,500 per night attract 18% GST."
+      },
+      {
+        "question": "Can companies claim GST ITC on corporate hotel stays?",
+        "answer": "Yes, if the employee provides the company's GSTIN. However, because hotel services are legally anchored to the location of the immovable property (place of supply), a company can only claim CGST+SGST if it possesses a GST registration in that specific state."
+      },
+      {
+        "question": "Is GST calculated on the rack rate or the discounted booking price?",
+        "answer": "GST is charged on the actual transaction value (the final discounted amount paid by the guest), not on the published rack rate."
+      }
+    ]
+  },
+  {
+    "slug": "solar-renewable-equipment",
+    "title": "GST Calculator for Solar Panels, Inverters & Renewable Energy Projects",
+    "metaDescription": "Calculate GST for solar power projects with the 70:30 EPC composite split rule, HSN 8419/8541 codes, and effective 13.8% project tax calculator.",
+    "categoryGroup": "Renewable Energy & Clean Tech",
+    "defaultGSTRate": 12,
+    "availableRates": [12, 18, 5],
+    "hsnCodeList": [
+      { "code": "8419", "description": "Solar water heaters and collectors, solar thermal systems", "rate": 12 },
+      { "code": "8541", "description": "Solar photovoltaic cells, whether or not assembled in modules or made up into panels", "rate": 12 },
+      { "code": "8504", "description": "Solar on-grid / off-grid power inverters and maximum power point trackers (MPPT)", "rate": 18 },
+      { "code": "9954", "description": "Composite supply of setting up Solar Power Generating Plant (70% Goods @ 12% + 30% Services @ 18%)", "rate": 13.8 }
+    ],
+    "examples": ["540W Monocrystalline PERC Solar PV Panels", "10kW Three-Phase Hybrid Solar Inverter", "Complete 5kW Rooftop Solar Turnkey EPC Installation", "Solar Water Heating System (200 LPD)"],
+    "taxNotes": "Standalone solar cells and photovoltaic modules attract 12% GST. When a solar developer delivers an Engineering, Procurement, and Construction (EPC) turnkey project, CBIC rules mandate a composite deemed ratio: 70% of gross contract value is treated as supply of goods (12% GST) and 30% is treated as supply of engineering/civil services (18% GST), resulting in an effective tax rate of 13.8%.",
+    "faqs": [
+      {
+        "question": "What is the GST rate on solar panels in India?",
+        "answer": "Solar photovoltaic panels and modules carry 12% GST under HSN Code 8541 (increased from 5% in October 2021)."
+      },
+      {
+        "question": "How is GST calculated on turnkey rooftop solar EPC contracts?",
+        "answer": "Turnkey rooftop solar contracts follow the 70:30 composite formula: 70% of the invoice is billed as goods at 12% GST, and 30% is billed as erection/commissioning services at 18% GST. The combined effective tax rate is 13.8%."
+      },
+      {
+        "question": "Can commercial factories claim ITC on rooftop solar installations?",
+        "answer": "Yes! Commercial and industrial units setting up captive solar plants can claim 100% ITC on solar equipment and EPC bills, substantially shortening the system's capital payback period."
+      }
+    ]
+  },
+  {
+    "slug": "agricultural-farm-machinery",
+    "title": "GST Calculator for Agricultural Machinery, Tractors & Farming Implements",
+    "metaDescription": "Calculate 12% GST on tractors, combine harvesters, micro-irrigation kits, and explore 0% manual farm tool exemptions under HSN 8432 and 8701.",
+    "categoryGroup": "Agriculture, Heavy Machinery & Irrigation",
+    "defaultGSTRate": 12,
+    "availableRates": [12, 18, 0],
+    "hsnCodeList": [
+      { "code": "8701", "description": "Tractors (other than road tractors for semi-trailers) used for agricultural purposes", "rate": 12 },
+      { "code": "8432", "description": "Agricultural, horticultural or forestry machinery for soil preparation or cultivation (Ploughs, seed drills, rotavators)", "rate": 12 },
+      { "code": "8433", "description": "Harvesting or threshing machinery, including straw or fodder balers; combine harvesters", "rate": 12 },
+      { "code": "8424", "description": "Mechanical appliances for projecting, dispersing or spraying liquids (Drip irrigation systems, micro-sprinklers)", "rate": 12 },
+      { "code": "8201", "description": "Hand tools including spades, shovels, mattocks, picks, axes, sickles, scythes, and timber wedges", "rate": 0 }
+    ],
+    "examples": ["50HP 4WD Agricultural Tractor", "Rotary Tiller (Rotavator) Cultivator Attachment", "Self-Propelled Multi-Crop Combine Harvester", "Precision Drip Irrigation System (1 Acre)", "Manual Forged Agricultural Hand Tools (Exempt)"],
+    "taxNotes": "To stimulate farm mechanization, power-driven agricultural implements, tractors, combine harvesters, and precision micro-irrigation systems are taxed at the concessional rate of 12% GST. Traditional manual hand tools such as sickles, spades, and pickaxes are 0% exempt. Farm equipment dealers can claim ITC on factory procurements.",
+    "faqs": [
+      {
+        "question": "What is the GST on agricultural tractors in India?",
+        "answer": "Agricultural tractors fall under HSN Code 8701 and attract 12% GST. Standard tractor tyres also qualify for the 12% agricultural concession."
+      },
+      {
+        "question": "Are farm hand tools exempt from GST?",
+        "answer": "Yes, manual agricultural hand tools like sickles, spades, hoes, and axes under HSN 8201 are fully exempt (0% GST) to protect smallholder farmers."
+      },
+      {
+        "question": "Is GST charged on drip irrigation equipment?",
+        "answer": "Micro-irrigation systems, including drippers, lateral pipes, and mist sprinklers under HSN 8424, carry a reduced 12% GST."
+      }
+    ]
+  },
+  {
+    "slug": "logistics-goods-transport-gta",
+    "title": "GST Calculator for Logistics, Freight Forwarding & Goods Transport Agency",
+    "metaDescription": "Calculate 5% RCM vs 12% Forward Charge GST on freight forwarding, GTA trucking, and container transport under SAC 9965 with ITC implications.",
+    "categoryGroup": "Logistics, Supply Chain & Transport",
+    "defaultGSTRate": 5,
+    "availableRates": [5, 12, 18, 0],
+    "hsnCodeList": [
+      { "code": "996511", "description": "Road transport services of goods by Goods Transport Agency (GTA) under Reverse Charge Mechanism (RCM)", "rate": 5 },
+      { "code": "996512", "description": "Road transport services of goods by GTA opting for Forward Charge Mechanism (FCM with full ITC)", "rate": 12 },
+      { "code": "996719", "description": "Cargo handling, warehousing, container freight station (CFS), and freight forwarding coordination", "rate": 18 },
+      { "code": "996513", "description": "Transport of goods by rail or inland waterways (excluding specified agricultural commodities)", "rate": 5 }
+    ],
+    "examples": ["Inter-State Full Truckload (FTL) Freight (RCM)", "GTA Logistics Fleet under Forward Charge (12% with ITC)", "Temperature-Controlled Pharmaceutical Cold Storage", "Container Freight Station (CFS) Demurrage & Handling", "Warehousing of Agricultural Produce (Exempt)"],
+    "taxNotes": "Goods Transport Agencies (GTA) have two taxation paths: (1) 5% GST under Reverse Charge Mechanism (RCM) where the recipient pays the GST directly and the GTA gets zero ITC; or (2) Forward Charge Mechanism (FCM) where the GTA charges 5% without ITC or 12% with full ITC. General warehousing, freight forwarding agency markups, and express courier services attract standard 18% GST.",
+    "faqs": [
+      {
+        "question": "Who pays GST under the GTA Reverse Charge Mechanism (RCM)?",
+        "answer": "Under RCM for Goods Transport Agencies (GTA), the recipient of the transportation service (the registered factory, society, company, or GST-registered firm) is legally liable to deposit the 5% GST directly with the government."
+      },
+      {
+        "question": "Can a GTA choose to charge 12% GST instead of 5%?",
+        "answer": "Yes. A GTA can submit a statutory declaration at the beginning of the financial year opting for Forward Charge at 12% GST, which entitles them to claim full Input Tax Credit (ITC) on trucks, tyres, fuels, and overheads."
+      },
+      {
+        "question": "Is warehousing of grains, milk, and pulses exempt from GST?",
+        "answer": "Yes, storage and warehousing services for raw agricultural produce (unprocessed food grains, pulses, fresh fruits, vegetables, and milk) are exempt from GST."
+      }
+    ]
+  },
+  {
+    "slug": "legal-consulting-services",
+    "title": "GST Calculator for Legal Services, Advocates & Corporate Law Firms",
+    "metaDescription": "Calculate 18% legal service GST under Reverse Charge Mechanism (RCM) for business clients, advocate exemptions, and SAC 9982 compliance rules.",
+    "categoryGroup": "Legal, Corporate Governance & Compliance",
+    "defaultGSTRate": 18,
+    "availableRates": [18, 0],
+    "hsnCodeList": [
+      { "code": "998211", "description": "Legal advisory, representation, and defense services provided by advocates or senior advocates", "rate": 18 },
+      { "code": "998212", "description": "Legal documentation, drafting of contracts, agreements, and legal certifications", "rate": 18 },
+      { "code": "998213", "description": "Arbitration, conciliation, and mediation tribunal legal proceedings", "rate": 18 }
+    ],
+    "examples": ["Corporate M&A Due Diligence Advisory", "High Court / NCLT Litigation Retainer", "Commercial IP Patent & Trademark Filings", "Contract Drafting & Shareholders Agreement", "Legal Advice to Individual Citizens (Exempt)"],
+    "taxNotes": "Legal services provided by individual advocates, senior advocates, or law firms to business entities are subject to mandatory Reverse Charge Mechanism (RCM) at 18% GST. The advocate does NOT charge GST on their bill; instead, the recipient corporate entity pays the 18% GST directly under RCM and avails Input Tax Credit. Legal services provided to non-business individuals are 100% exempt.",
+    "faqs": [
+      {
+        "question": "Do advocates charge GST on their bills to clients?",
+        "answer": "No. When an advocate or law firm bills a business entity whose turnover exceeds the GST registration limit, the business recipient must pay 18% GST under the Reverse Charge Mechanism (RCM)."
+      },
+      {
+        "question": "Are legal services to private individuals exempt?",
+        "answer": "Yes. Legal services rendered to individuals or non-business entities are completely exempt from GST under Notification No. 12/2017-Central Tax (Rate)."
+      },
+      {
+        "question": "Can the business entity claim ITC on RCM legal fees paid?",
+        "answer": "Yes. Once the corporate entity pays the 18% GST via cash ledger under RCM, it can claim that entire tax amount back as Input Tax Credit (ITC) in the same tax period."
+      }
+    ]
+  },
+  {
+    "slug": "chartered-accountancy-tax-audit",
+    "title": "GST Calculator for CA Services, Tax Audit & Financial Advisory",
+    "metaDescription": "Calculate 18% GST on CA audit fees, statutory tax audits, GSTR filing, and corporate valuation under SAC 998222 with client B2B ITC claims.",
+    "categoryGroup": "Accounting, Taxation & Financial Assurance",
+    "defaultGSTRate": 18,
+    "availableRates": [18],
+    "hsnCodeList": [
+      { "code": "998222", "description": "Statutory audit, tax audit under Income Tax Act, and accounting assurance services", "rate": 18 },
+      { "code": "998221", "description": "Bookkeeping, financial statement preparation, and payroll processing services", "rate": 18 },
+      { "code": "998224", "description": "Direct tax, indirect tax (GST), transfer pricing, and dispute representation services", "rate": 18 },
+      { "code": "998223", "description": "Corporate valuation, forensic auditing, and internal controls review", "rate": 18 }
+    ],
+    "examples": ["Tax Audit u/s 44AB of the Income Tax Act", "Annual GST Audit & Reconciliation (GSTR-9/9C)", "Monthly Cloud Bookkeeping & CFO Retainer", "Business Valuation Report for Equity Fundraising", "Company Incorporation & RoC Filings"],
+    "taxNotes": "Chartered Accountancy, cost accounting, company secretarial services, and financial assurance are taxed at 18% GST under Forward Charge Mechanism. Corporate and MSME clients can claim 100% Input Tax Credit against their business output GST liability, as professional accounting directly furthers business trade.",
+    "faqs": [
+      {
+        "question": "What is the GST rate on Chartered Accountant audit fees?",
+        "answer": "The GST rate on CA audit fees, tax filings, and financial consultancy is 18% (9% CGST + 9% SGST for intra-state, 18% IGST for inter-state) under SAC 998222."
+      },
+      {
+        "question": "Can businesses claim ITC on CA consultation invoices?",
+        "answer": "Yes! Accounting and tax compliance expenses are considered legitimate business inputs, and 100% of the 18% GST paid to Chartered Accountants can be claimed as ITC."
+      },
+      {
+        "question": "Is CA service subject to Reverse Charge (RCM)?",
+        "answer": "No. Unlike advocates, CA services operate strictly under Forward Charge Mechanism (FCM), meaning the CA firm issues the tax invoice and collects and deposits the GST."
+      }
+    ]
+  },
+  {
+    "slug": "electric-vehicles-ev-batteries",
+    "title": "GST Calculator for Electric Vehicles (EV), EV Charging & Batteries",
+    "metaDescription": "Calculate 5% concessional GST on EV cars, scooters, public EV charging, and 18% lithium battery packs with HSN 870380 and 850440 codes.",
+    "categoryGroup": "Clean Mobility & EV Technology",
+    "defaultGSTRate": 5,
+    "availableRates": [5, 18],
+    "hsnCodeList": [
+      { "code": "870380", "description": "Electrically operated vehicles (Electric cars, two-wheelers, three-wheelers, and electric buses)", "rate": 5 },
+      { "code": "850440", "description": "Public and commercial EV charging stations, DC fast chargers, and wallbox units", "rate": 5 },
+      { "code": "850760", "description": "Lithium-ion cells and standalone replacement battery packs", "rate": 18 },
+      { "code": "998714", "description": "Electric vehicle battery swapping and energy-as-a-service subscription platforms", "rate": 18 }
+    ],
+    "examples": ["Electric 2-Wheeler Commuter Scooter (₹1.15 Lakhs)", "Electric SUV Family Car (₹18.5 Lakhs)", "60kW DC Dual-Gun Fast EV Charger", "Replacement 48V 30Ah Lithium-ion Battery Pack (18%)", "Monthly Battery Swapping Subscription Service"],
+    "taxNotes": "To accelerate zero-emission transportation, the GST Council established a 5% concessional GST rate for all electric vehicles (EVs) with zero compensation cess. Dedicated public EV chargers also enjoy 5% GST. However, standalone replacement lithium battery packs sold independently attract 18% GST. Commercial EV fleet operators (e-commerce delivery, electric cabs) can claim full 5% ITC.",
+    "faqs": [
+      {
+        "question": "What is the GST rate on electric cars and two-wheelers?",
+        "answer": "All electric vehicles (EVs), whether electric scooters, e-autos, or electric cars, attract a concessional GST rate of only 5% with 0% compensation cess."
+      },
+      {
+        "question": "Why is the GST on standalone EV batteries 18%?",
+        "answer": "While an EV sold with an integrated battery is taxed at 5%, batteries sold separately as spare parts or replacements fall under HSN 8507 at 18% GST."
+      },
+      {
+        "question": "What is the GST on public EV charging stations?",
+        "answer": "Public EV charging stations and chargers sold as equipment are taxed at 5% GST under HSN 8504."
+      }
+    ]
+  },
+  {
+    "slug": "packaged-fmcg-groceries",
+    "title": "GST Calculator for Packaged FMCG, Groceries & Branded Foods",
+    "metaDescription": "Calculate 5%, 12%, and 18% GST on packaged food products, dairy, namkeen snacks, and household toiletries with HSN lookups and unbranded exemptions.",
+    "categoryGroup": "FMCG, Food Processing & Retail",
+    "defaultGSTRate": 12,
+    "availableRates": [12, 5, 18, 0],
+    "hsnCodeList": [
+      { "code": "0402", "description": "Milk products, butter, dairy spreads, and clarified butter (Desi Ghee)", "rate": 12 },
+      { "code": "2106", "description": "Namkeen, bhujia, mixture, chabena, and packaged savoury snack preparations", "rate": 12 },
+      { "code": "1905", "description": "Pastries, cakes, biscuits, cookies, and other bakers' wares", "rate": 18 },
+      { "code": "1006", "description": "Rice, wheat, and pulses when pre-packaged and labelled (in packages <= 25 kg)", "rate": 5 },
+      { "code": "3401", "description": "Soap, organic surface-active products and preparations for washing skin", "rate": 18 },
+      { "code": "0401", "description": "Fresh milk and pasteurised milk not containing added sugar (unpackaged/loose)", "rate": 0 }
+    ],
+    "examples": ["Desi Cow Ghee (1kg Jar)", "Pre-packaged & Labelled Basmati Rice (5kg Bag - 5%)", "Branded Chocolate Cookies & Biscuits (18%)", "Packaged Potato Wafers & Bhujia Namkeen (12%)", "Handmade Bathing Soap & Liquid Detergent (18%)"],
+    "taxNotes": "Pre-packaged and labelled essential groceries (rice, wheat flour, paneer, curd) packaged in quantities up to 25kg attract 5% GST. If sold loose or in bulk packages exceeding 25kg, they remain 0% exempt. Dairy ghee and processed namkeen snacks are taxed at 12%, while premium confectionery, biscuits, and household soaps attract standard 18% GST.",
+    "faqs": [
+      {
+        "question": "Are food grains and rice exempt from GST?",
+        "answer": "Food grains, pulses, and flours sold loose or unbranded in non-retail quantities (or packaging > 25 kg) are 0% exempt. However, pre-packaged and labelled food items in packages up to 25 kg attract 5% GST."
+      },
+      {
+        "question": "What is the GST rate on Desi Ghee and Butter?",
+        "answer": "Ghee, butter, and dairy spreads fall under HSN 0402/0405 and are taxed at 12% GST (6% CGST + 6% SGST)."
+      },
+      {
+        "question": "Can grocery supermarkets claim ITC on FMCG items?",
+        "answer": "Yes, registered grocery stores and supermarkets can avail seamless Input Tax Credit on all packaged FMCG goods purchased from FMCG distributors."
+      }
+    ]
+  }
+]
