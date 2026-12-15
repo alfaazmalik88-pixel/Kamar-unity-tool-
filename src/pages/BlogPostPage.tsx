@@ -147,10 +147,10 @@ export const BLOG_TOOL_THEMES: Record<
     badgeBg: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
   },
   gst: {
-    name: 'GST Invoice Generator',
-    shortName: 'GST Billing',
+    name: 'GST Bill Maker & Invoice',
+    shortName: 'GST Bill Maker',
     spec: 'CGST/SGST/IGST',
-    path: 'viralclipai.in/gst-calculator-invoice',
+    path: 'viralclipai.in/gst-bill-maker',
     topBar: 'bg-blue-700',
     btnStyle: 'bg-blue-700 hover:bg-blue-800 text-white',
     accentText: 'text-blue-700',

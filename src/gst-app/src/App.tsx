@@ -21,14 +21,21 @@ import { KhataBookApp } from './components/KhataBookApp';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  // Extract initial slug from URL hash or query params
+  // Extract initial view/slug from pathname, URL hash, or query params
   const getInitialState = () => {
     try {
+      const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
       const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
       if (hash === 'khata' || hash === 'khatabook') {
         return { view: 'khatabook' as const, slug: defaultCategory.slug };
       }
-      if (hash === 'invoice' || hash === 'bill') {
+      if (
+        path === '/gst-bill-maker' ||
+        path === '/gst-invoice-maker' ||
+        path === '/gst-bill' ||
+        hash === 'invoice' ||
+        hash === 'bill'
+      ) {
         return { view: 'invoice' as const, slug: defaultCategory.slug };
       }
       if (hash && getCategoryBySlug(hash)) {
@@ -39,10 +46,13 @@ export default function App() {
       if (catParam && getCategoryBySlug(catParam)) {
         return { view: 'calculator' as const, slug: catParam };
       }
+      if (path === '/gst-calculator-invoice') {
+        return { view: 'calculator' as const, slug: defaultCategory.slug };
+      }
     } catch {
       // ignore
     }
-    return { view: 'calculator' as const, slug: defaultCategory.slug };
+    return { view: 'invoice' as const, slug: defaultCategory.slug };
   };
 
   const initial = getInitialState();
@@ -53,17 +63,27 @@ export default function App() {
 
   const currentCategory: GSTCategory = getCategoryBySlug(currentSlug) || defaultCategory;
 
-  // Handle browser back/forward and hash changes
+  // Handle browser back/forward, pathname, and hash changes
   useEffect(() => {
     const handleUrlChange = () => {
+      const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
       const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
       if (hash === 'khata' || hash === 'khatabook') {
         setActiveView('khatabook');
         return;
       }
-      if (hash === 'invoice' || hash === 'bill') {
+      if (
+        path === '/gst-bill-maker' ||
+        path === '/gst-invoice-maker' ||
+        path === '/gst-bill' ||
+        hash === 'invoice' ||
+        hash === 'bill'
+      ) {
         setActiveView('invoice');
         return;
+      }
+      if (path === '/gst-calculator-invoice') {
+        setActiveView('calculator');
       }
       if (hash && getCategoryBySlug(hash)) {
         setActiveView('calculator');
@@ -80,13 +100,28 @@ export default function App() {
     };
   }, []);
 
+  const handleChangeView = useCallback((view: 'calculator' | 'invoice' | 'khatabook') => {
+    setActiveView(view);
+    try {
+      if (view === 'invoice') {
+        window.history.pushState(null, '', '/gst-bill-maker');
+      } else if (view === 'calculator') {
+        window.history.pushState(null, '', '/gst-calculator-invoice');
+      } else if (view === 'khatabook') {
+        window.history.pushState(null, '', '/gst-bill-maker#khata');
+      }
+    } catch {
+      // ignore history errors
+    }
+  }, []);
+
   // Navigate to a new category slug and sync URL
   const handleSelectCategory = useCallback((slug: string) => {
     setActiveView('calculator');
     setCurrentSlug(slug);
     setSelectedHSN(undefined);
     try {
-      window.location.hash = `#/${slug}`;
+      window.history.pushState(null, '', `/gst-calculator-invoice#/${slug}`);
     } catch {
       // ignore
     }
@@ -111,7 +146,7 @@ export default function App() {
         onSelectCategory={handleSelectCategory}
         onOpenSearch={() => setIsSearchOpen(true)}
         activeView={activeView}
-        onChangeView={view => setActiveView(view)}
+        onChangeView={handleChangeView}
       />
 
       {/* Main Content Area */}

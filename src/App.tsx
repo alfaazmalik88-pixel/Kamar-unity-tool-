@@ -228,9 +228,9 @@ export const ALL_10_TOOLS: ToolCardDef[] = [
   {
     id: 'gst',
     index: '07',
-    name: 'GST Calculator & Tax Invoice',
-    shortName: 'GST Invoice & Calc',
-    urlSlug: 'viralclipai.in/gst-calculator-invoice',
+    name: 'GST Bill Maker & Tax Calculator',
+    shortName: 'GST Bill Maker',
+    urlSlug: 'viralclipai.in/gst-bill-maker',
     categoryGroup: 'business',
     categoryLabel: 'Tax & Accounting',
     badge: 'Free Calc · ₹19 Bill',

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Official Sitemap for FastUtility (viralclipai.in) — A ViralClipAI Utility Hub
+# Official Sitemap for FastUtility (https://viralclipai.in)
 Sitemap: https://viralclipai.in/sitemap.xml

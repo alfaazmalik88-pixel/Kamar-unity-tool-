@@ -68,10 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
             <button
               type="button"
-              onClick={() => {
-                onChangeView('calculator');
-                window.location.hash = `#/${currentCategory.slug}`;
-              }}
+              onClick={() => onChangeView('calculator')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                 activeView === 'calculator'
                   ? 'bg-white text-emerald-700 shadow-xs'
@@ -84,10 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={() => {
-                onChangeView('invoice');
-                window.location.hash = '#/invoice';
-              }}
+              onClick={() => onChangeView('invoice')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                 activeView === 'invoice'
                   ? 'bg-blue-600 text-white shadow-xs'
@@ -103,10 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={() => {
-                onChangeView('khatabook');
-                window.location.hash = '#/khata';
-              }}
+              onClick={() => onChangeView('khatabook')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                 activeView === 'khatabook'
                   ? 'bg-emerald-600 text-white shadow-xs'
@@ -232,10 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="sm:hidden pb-2.5 pt-1 flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => {
-              onChangeView('calculator');
-              window.location.hash = `#/${currentCategory.slug}`;
-            }}
+            onClick={() => onChangeView('calculator')}
             className={`flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${
               activeView === 'calculator'
                 ? 'bg-emerald-600 text-white shadow-xs'
@@ -248,10 +236,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              onChangeView('invoice');
-              window.location.hash = '#/invoice';
-            }}
+            onClick={() => onChangeView('invoice')}
             className={`flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${
               activeView === 'invoice'
                 ? 'bg-blue-600 text-white shadow-xs'
@@ -264,10 +249,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              onChangeView('khatabook');
-              window.location.hash = '#/khata';
-            }}
+            onClick={() => onChangeView('khatabook')}
             className={`flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${
               activeView === 'khatabook'
                 ? 'bg-emerald-600 text-white shadow-xs'

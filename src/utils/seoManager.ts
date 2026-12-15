@@ -16,11 +16,11 @@ export interface PageMetaConfig {
 
 export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   home: {
-    title: 'Free Sarkari Exam, PDF, Creator & Business Tools | FastUtility',
+    title: 'FastUtility – Free GST Bill Maker, Sarkari Exam & PDF Tools 2027',
     description:
-      'FastUtility (viralclipai.in) by ViralClipAI: 14 fast browser-native tools — Photo & Signature Resizer (20KB-50KB), DOP Maker, Shaadi Bio-Data PDF, Resume Builder, GST Invoice, UPI QR & Creator Tools.',
+      'FastUtility offers 14 fast browser-native tools for 2027: GST Bill Maker PDF, Passport Photo & Signature Resizer (20KB-50KB), Shaadi Bio-Data PDF, ATS Resume Builder, UPI QR & Cash Memo Maker.',
     keywords:
-      'fastutility, viralclipai.in, sarkari exam tools 2027, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, gst invoice 2027, shaadi biodata maker 2027',
+      'fastutility, gst bill maker online 2027, gst invoice generator pdf 2027, sarkari exam tools 2027, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
     canonicalPath: '/',
     displayPath: 'viralclipai.in',
   },
@@ -88,13 +88,13 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     displayPath: 'viralclipai.in/professional-cv-maker',
   },
   gst: {
-    title: 'GST Tax Calculator & A4 GST Invoice Generator PDF 2027 | FastUtility',
+    title: 'GST Bill Maker Online PDF – Free GST Tax Invoice Generator 2027 | FastUtility',
     description:
-      '5%, 12%, 18% aur 28% GST slabs par Inclusive aur Exclusive tax calculate karein on FastUtility (viralclipai.in). Automatic CGST/SGST/IGST split, HSN lookup aur 1-page A4 GST Tax Invoice PDF 2027.',
+      'Create professional A4 GST Tax Invoice & Bill PDF online with automatic CGST, SGST & IGST calculation, HSN codes, and 20 business bill themes on FastUtility. No login required.',
     keywords:
-      'fastutility gst calculator, viralclipai.in gst invoice, gst calculator india 2027, cgst sgst igst invoice maker 2027, hsn code tax bill pdf 2027',
-    canonicalPath: '/gst-calculator-invoice',
-    displayPath: 'viralclipai.in/gst-calculator-invoice',
+      'gst bill maker online 2027, gst invoice generator pdf 2027, free gst bill format a4 2027, cgst sgst igst tax invoice maker, fastutility gst bill maker, hsn code gst calculator 2027',
+    canonicalPath: '/gst-bill-maker',
+    displayPath: 'viralclipai.in/gst-bill-maker',
   },
   biodata: {
     title: 'Free Shaadi Bio-Data Maker Online PDF 2027 | FastUtility',
@@ -158,10 +158,10 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     displayPath: 'viralclipai.in/blog',
   },
   about: {
-    title: 'About Us — Privacy-First Utility Hub by ViralClipAI | FastUtility',
+    title: 'About Us – Privacy-First Browser Utility Hub | FastUtility',
     description:
-      'Learn about FastUtility (viralclipai.in), a ViralClipAI utility hub offering 14 fast, 100% browser-native tools for Sarkari exams, PDF documents, business billing, and social creators.',
-    keywords: 'about fastutility, viralclipai.in about, viralclipai utility hub, client-side tools india',
+      'Learn about FastUtility, offering 14 fast, 100% browser-native tools for GST billing, Sarkari exams, PDF documents, and social creators with complete client-side privacy.',
+    keywords: 'about fastutility, browser utility hub india, client-side tools india, gst bill maker india',
     canonicalPath: '/about',
     displayPath: 'viralclipai.in/about',
   },
@@ -208,6 +208,9 @@ const PATH_TO_ROUTE_MAP: Record<string, PageRoute> = {
   '/sarkari-age-calculator': 'age',
   '/photo-book-pdf-maker': 'photopdf',
   '/professional-cv-maker': 'cv',
+  '/gst-bill-maker': 'gst',
+  '/gst-invoice-maker': 'gst',
+  '/gst-bill': 'gst',
   '/gst-calculator-invoice': 'gst',
   '/marriage-biodata-maker': 'biodata',
   '/tools/reels-safe-zone-checker': 'reelsSafeZone',
@@ -254,6 +257,8 @@ export function syncBrowserUrl(page: PageRoute, blogSlug?: string | null, replac
   let targetPath = '/';
   if (page === 'blogPost' && blogSlug) {
     targetPath = `/blog/${blogSlug}`;
+  } else if (page === 'gst' && window.location.pathname === '/gst-calculator-invoice') {
+    targetPath = '/gst-calculator-invoice';
   } else if (PAGE_META_MAP[page]) {
     targetPath = PAGE_META_MAP[page].canonicalPath;
   }
@@ -372,12 +377,12 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
         datePublished: activeBlog.date,
         author: {
           '@type': 'Organization',
-          name: `${BRAND_NAME} (by ViralClipAI)`,
+          name: BRAND_NAME,
           url: PRIMARY_ORIGIN,
         },
         publisher: {
           '@type': 'Organization',
-          name: `${BRAND_NAME} (by ViralClipAI)`,
+          name: BRAND_NAME,
           url: PRIMARY_ORIGIN,
         },
         mainEntityOfPage: canonicalUrl,
@@ -438,7 +443,7 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: BRAND_NAME,
-      alternateName: 'FastUtility (viralclipai.in) — A ViralClipAI Utility Hub',
+      alternateName: 'FastUtility Online Tools',
       url: PRIMARY_ORIGIN,
     },
     {

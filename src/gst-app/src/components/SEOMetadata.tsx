@@ -9,7 +9,7 @@ interface SEOMetadataProps {
 export const CALCULATOR_FAQS = [
   {
     q: 'Kya is online vyapar calculator par hisab karte samay mera data kisi server par save hota hai?',
-    a: 'Nahi, BillVyapar Online Calculator 100% client-side browser me execute hota hai. Aapka koi bhi personal rate, profit-loss margin ya dukandar hisab server par save nahi hota. Aapka commercial data poori tarah se private rehta hai.',
+    a: 'Nahi, FastUtility Online Calculator 100% client-side browser me execute hota hai. Aapka koi bhi personal rate, profit-loss margin ya dukandar hisab server par save nahi hota. Aapka commercial data poori tarah se private rehta hai.',
   },
   {
     q: 'Retail profit margin aur markup percentage calculator kaise kaam karta hai?',
@@ -104,36 +104,36 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
 
     if (activeView === 'khatabook') {
       // PAGE 3: KHATA BOOK
-      pageTitle = 'Online Udhar Khata Book & WhatsApp Reminder Tool | FastUtility';
+      pageTitle = 'Online Udhar Khata Book & WhatsApp Reminder Tool 2027 | FastUtility';
       metaDescription =
-        'FastUtility (viralclipai.in): Free online udhar khata book and credit debit ledger for shopkeepers. Track customer balances, add/edit goods, send 1-click WhatsApp reminders with 100% offline privacy.';
+        'Free online udhar khata book and credit debit ledger for Indian shopkeepers on FastUtility. Track customer balances, add goods, and send 1-click WhatsApp payment reminders with 100% browser privacy.';
       metaKeywords =
-        'fastutility khata book 2027, viralclipai.in khata book, online udhar khata free 2027, WhatsApp khata reminder tool 2027, free credit debit book for shopkeeper';
-      canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
+        'fastutility khata book 2027, online udhar khata free 2027, whatsapp khata reminder tool 2027, free credit debit book for shopkeeper';
+      canonicalUrl = `${baseOrigin}/gst-bill-maker`;
       appName = 'FastUtility Online Udhar Khata Book';
       appDescription =
         'Free digital credit debit bahi khata with 1-click WhatsApp reminders, itemized goods management, and 100% offline device storage.';
       faqsList = KHATA_BOOK_FAQS;
       breadcrumbName = 'Udhar Khata Book';
     } else if (activeView === 'invoice') {
-      // PAGE 2: GST INVOICE
-      pageTitle = 'Free GST Invoice Generator Online – A4 Tax Bill Maker PDF | FastUtility';
+      // PAGE 2: GST BILL MAKER (/gst-bill-maker)
+      pageTitle = 'GST Bill Maker Online PDF – Free GST Tax Invoice Generator 2027 | FastUtility';
       metaDescription =
-        'FastUtility (viralclipai.in): Online GST invoice generator for small shops. Create professional A4 PDF bills with CGST, SGST, IGST tax breakdown or make bills without GST number.';
+        'Create professional A4 GST Tax Invoice & Bill PDF online with automatic CGST, SGST & IGST calculation, HSN codes, and 20 business bill themes on FastUtility. No login required.';
       metaKeywords =
-        'fastutility gst invoice 2027, viralclipai.in gst invoice, free GST invoice generator online 2027, CGST SGST bill format PDF 2027, online GST bill maker 2027';
-      canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
-      appName = 'FastUtility GST Invoice Generator';
+        'gst bill maker online 2027, gst invoice generator pdf 2027, free gst bill format a4 2027, cgst sgst igst tax invoice maker, fastutility gst bill maker';
+      canonicalUrl = `${baseOrigin}/gst-bill-maker`;
+      appName = 'FastUtility GST Bill Maker';
       appDescription =
-        'Instant professional A4 GST invoice and bill generator with auto tax splitting, offline save, and instant PDF download.';
+        'Instant professional A4 GST Bill Maker & Tax Invoice PDF generator with auto CGST/SGST/IGST splitting, offline save, and 20 business themes.';
       faqsList = GST_INVOICE_FAQS;
-      breadcrumbName = 'GST Invoice Generator';
+      breadcrumbName = 'GST Bill Maker';
     } else {
       // PAGE 1: CALCULATOR
       const hsnList = category.hsnCodeList.slice(0, 4).map(h => `HSN ${h.code}`).join(', ');
-      pageTitle = `${category.title} – Online Vyapar & GST Calculator | FastUtility`;
+      pageTitle = `${category.title} – Online Vyapar & GST Calculator 2027 | FastUtility`;
       metaDescription = category.metaDescription;
-      metaKeywords = `fastutility 2027, viralclipai.in, ${category.title.toLowerCase()} 2027, ${category.slug.replace(/-/g, ' ')}, ${hsnList}, ${category.defaultGSTRate}% GST calculator 2027`;
+      metaKeywords = `fastutility 2027, ${category.title.toLowerCase()} 2027, ${category.slug.replace(/-/g, ' ')}, ${hsnList}, ${category.defaultGSTRate}% gst calculator 2027`;
       canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
       appName = `FastUtility – ${category.title}`;
       appDescription = category.metaDescription;
