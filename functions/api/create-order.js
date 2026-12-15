@@ -1,9 +1,11 @@
 /**
  * Cloudflare Pages Function: POST /api/create-order
  * Creates a real Razorpay Order in INR using Cloudflare environment variables:
- *   - context.env.RAZORPAY_KEY_ID
- *   - context.env.RAZORPAY_KEY_SECRET
+ *   - context.env.RAZORPAY_KEY_ID (defaults to live public key if omitted)
+ *   - context.env.RAZORPAY_KEY_SECRET (required server secret)
  */
+
+const DEFAULT_PUBLIC_KEY_ID = 'rzp_live_Tj8CE1d1m32qDU';
 
 const ALLOWED_ORIGINS = new Set([
   'https://viralclipai.in',
@@ -14,15 +16,27 @@ const ALLOWED_ORIGINS = new Set([
 
 function getCorsHeaders(request) {
   const origin = request.headers.get('Origin') || '';
+  let requestOrigin = '';
+  try {
+    requestOrigin = new URL(request.url).origin;
+  } catch {
+    requestOrigin = '';
+  }
+
   const headers = {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     Vary: 'Origin',
   };
 
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
+  if (
+    origin &&
+    (ALLOWED_ORIGINS.has(origin) ||
+      origin === requestOrigin ||
+      /^https:\/\/[a-z0-9-]+\.pages\.dev$/i.test(origin))
+  ) {
     headers['Access-Control-Allow-Origin'] = origin;
-    headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+    headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS';
     headers['Access-Control-Allow-Headers'] = 'Content-Type';
   }
 
@@ -58,15 +72,26 @@ export async function onRequestOptions(context) {
   });
 }
 
+export async function onRequestGet(context) {
+  const { request, env } = context;
+  const hasSecret =
+    typeof env?.RAZORPAY_KEY_SECRET === 'string' && env.RAZORPAY_KEY_SECRET.trim().length > 0;
+  return jsonResponse({ ok: true, configured: hasSecret }, 200, request);
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const keyId = typeof env?.RAZORPAY_KEY_ID === 'string' ? env.RAZORPAY_KEY_ID.trim() : '';
-  const keySecret = typeof env?.RAZORPAY_KEY_SECRET === 'string' ? env.RAZORPAY_KEY_SECRET.trim() : '';
+  const keyId =
+    typeof env?.RAZORPAY_KEY_ID === 'string' && env.RAZORPAY_KEY_ID.trim().length > 0
+      ? env.RAZORPAY_KEY_ID.trim()
+      : DEFAULT_PUBLIC_KEY_ID;
+  const keySecret =
+    typeof env?.RAZORPAY_KEY_SECRET === 'string' ? env.RAZORPAY_KEY_SECRET.trim() : '';
 
-  if (!keyId || !keySecret) {
+  if (!keySecret) {
     return jsonResponse(
-      { error: 'Payment gateway is not configured on the server.' },
+      { error: 'Payment gateway secret is not configured on the server.' },
       500,
       request
     );
@@ -80,7 +105,12 @@ export async function onRequestPost(context) {
   }
 
   const rawAmount = Number(payload?.amount);
-  if (!Number.isFinite(rawAmount) || !Number.isInteger(rawAmount) || rawAmount < 1 || rawAmount > 50000) {
+  if (
+    !Number.isFinite(rawAmount) ||
+    !Number.isInteger(rawAmount) ||
+    rawAmount < 1 ||
+    rawAmount > 50000
+  ) {
     return jsonResponse(
       { error: 'Invalid amount. Amount must be a valid whole INR value.' },
       400,
@@ -127,6 +157,7 @@ export async function onRequestPost(context) {
       {
         order_id: razorpayData.id,
         id: razorpayData.id,
+        key_id: keyId,
         amount: razorpayData.amount,
         currency: razorpayData.currency || 'INR',
         receipt: razorpayData.receipt || receipt,

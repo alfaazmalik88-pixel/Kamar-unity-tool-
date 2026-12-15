@@ -644,6 +644,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
   const [bloodGroup, setBloodGroup] = useState('B+');
   const [religion, setReligion] = useState('Hindu');
   const [caste, setCaste] = useState('Rajput / Kshatriya');
+  const [gotraLabel, setGotraLabel] = useState<string>('Gotra');
   const [gotra, setGotra] = useState('Bharadwaj');
   const [manglik, setManglik] = useState('No (Non-Manglik)');
   const [diet, setDiet] = useState('Vegetarian');
@@ -726,7 +727,6 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
     } catch {
       window.print();
     } finally {
-      setUnlockedTemplates([]);
       setIsGeneratingPdf(false);
     }
   };
@@ -749,9 +749,10 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
         setUnlockedTemplates([selectedTemplateId]);
+        setMobileTab('preview');
         setTimeout(() => {
           downloadRoyalPDF();
-        }, 120);
+        }, 250);
       },
       onDismiss: () => {
         setIsProcessingPayment(false);
@@ -775,6 +776,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
     setReligion('');
     setCaste('');
     setGotra('');
+    setManglik('');
     setEducation('');
     setOccupation('');
     setCompanyName('');
@@ -792,6 +794,110 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
     setPhotoDataUrl('');
   };
 
+  const GROOM_SAMPLE = {
+    fullName: 'Kunwar Aarav Singhania',
+    height: '5 ft 10 in (178 cm)',
+    weight: '70 kg',
+    partnerExpectations:
+      'Seeking a well-educated, graceful, and cultured life partner who respects royal family traditions along with progressive modern values.',
+  };
+
+  const BRIDE_SAMPLE = {
+    fullName: 'Ananya Singhania',
+    height: '5 ft 4 in (163 cm)',
+    weight: '54 kg',
+    partnerExpectations:
+      'Seeking a well-educated, caring, and settled life partner from a cultured family who values mutual respect, family traditions, and modern outlook.',
+  };
+
+  const handleGenderChange = (nextGender: 'Male' | 'Female') => {
+    setGender(nextGender);
+    const target = nextGender === 'Female' ? BRIDE_SAMPLE : GROOM_SAMPLE;
+
+    if (fullName === GROOM_SAMPLE.fullName || fullName === BRIDE_SAMPLE.fullName) {
+      setFullName(target.fullName);
+    }
+    if (height === GROOM_SAMPLE.height || height === BRIDE_SAMPLE.height) {
+      setHeight(target.height);
+    }
+    if (weight === GROOM_SAMPLE.weight || weight === BRIDE_SAMPLE.weight) {
+      setWeight(target.weight);
+    }
+    if (
+      partnerExpectations === GROOM_SAMPLE.partnerExpectations ||
+      partnerExpectations === BRIDE_SAMPLE.partnerExpectations
+    ) {
+      setPartnerExpectations(target.partnerExpectations);
+    }
+  };
+
+  const applyCommunityPreset = (preset: 'hindu' | 'muslim' | 'christian' | 'sikh' | 'jain') => {
+    if (preset === 'hindu') {
+      setTopHeaderInvocation('|| Shree Ganeshaya Namah ||');
+      setEmblemOverride('ganesh');
+      setReligion('Hindu');
+      setGotraLabel('Gotra');
+      setCaste('Rajput / Kshatriya');
+      setGotra('Bharadwaj');
+      setManglik('No (Non-Manglik)');
+    } else if (preset === 'muslim') {
+      setTopHeaderInvocation('Bismillah-ir-Rahman-ir-Rahim');
+      setEmblemOverride('crescent');
+      setReligion('Muslim (Islam)');
+      setGotraLabel('Maslak / Sect');
+      setCaste('Sunni');
+      setGotra('Hanafi');
+      setManglik('');
+    } else if (preset === 'christian') {
+      setTopHeaderInvocation('With the Blessings of Almighty God');
+      setEmblemOverride('crown');
+      setReligion('Christian');
+      setGotraLabel('Denomination / Church');
+      setCaste('Roman Catholic');
+      setGotra('Roman Catholic');
+      setManglik('');
+    } else if (preset === 'sikh') {
+      setTopHeaderInvocation('|| Ik Onkar Satnam ||');
+      setEmblemOverride('ekonkar');
+      setReligion('Sikh');
+      setGotraLabel('Gotra');
+      setCaste('Jat Sikh');
+      setGotra('Sandhu');
+      setManglik('');
+    } else if (preset === 'jain') {
+      setTopHeaderInvocation('|| Jai Jinendra ||');
+      setEmblemOverride('om');
+      setReligion('Jain');
+      setGotraLabel('Gotra');
+      setCaste('Digambar Jain');
+      setGotra('Garg');
+      setManglik('No (Non-Manglik)');
+    }
+  };
+
+  const religionLower = religion.toLowerCase();
+  const casteSuggestions =
+    religionLower.includes('muslim') || religionLower.includes('islam')
+      ? ['Sunni', 'Sheikh', 'Syed', 'Pathan', 'Ansari', 'Qureshi']
+      : religionLower.includes('christian') || religionLower.includes('catholic') || religionLower.includes('protestant')
+      ? ['Roman Catholic', 'Syrian Christian', 'Protestant', 'CSI', 'Pentecostal']
+      : religionLower.includes('sikh')
+      ? ['Jat Sikh', 'Khatri', 'Arora', 'Ramgarhia']
+      : religionLower.includes('jain')
+      ? ['Digambar', 'Shwetambar', 'Agarwal', 'Oswal']
+      : ['Rajput', 'Brahmin', 'Agarwal', 'Kayastha', 'Yadav', 'Kurmi'];
+
+  const gotraSuggestions =
+    gotraLabel === 'Maslak / Sect'
+      ? ['Sunni', 'Shia', 'Hanafi', 'Deobandi', 'Barelvi', 'Ahle Hadith']
+      : gotraLabel === 'Denomination / Church'
+      ? ['Roman Catholic', 'Protestant', 'CSI', 'Pentecostal', 'Orthodox']
+      : gotraLabel === 'Sub-Caste / Community'
+      ? ['General', 'Syed', 'Sheikh', 'Catholic', 'Rajput']
+      : ['Bharadwaj', 'Kashyap', 'Vashishtha', 'Garg', 'Gautam', 'Shandilya'];
+
+  const showGotraField = gotraLabel !== 'hide' && gotra.trim().length > 0;
+
   const personalRows = [
     { label: 'Full Name', value: fullName },
     { label: 'Gender', value: gender },
@@ -801,8 +907,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
     { label: 'Height & Weight', value: [height, weight].filter(Boolean).join(' / ') },
     { label: 'Complexion', value: complexion },
     { label: 'Blood Group', value: bloodGroup },
-    { label: 'Religion / Caste', value: [religion, caste].filter(Boolean).join(' — ') },
-    { label: 'Gotra', value: gotra },
+    {
+      label: caste.trim() ? 'Religion / Caste' : 'Religion',
+      value: [religion, caste].filter((v) => v.trim()).join(' — '),
+    },
+    { label: gotraLabel, value: showGotraField ? gotra : '' },
     { label: 'Manglik Status', value: manglik },
     { label: 'Diet & Lifestyle', value: diet },
     { label: 'Hobbies & Interests', value: hobbies },
@@ -1753,8 +1862,12 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               <div><strong>Time:</strong> {birthTime}</div>
               <div><strong>Place:</strong> {birthPlace}</div>
               <div><strong>Height:</strong> {height}</div>
-              <div><strong>Gotra:</strong> {gotra}</div>
-              <div><strong>Manglik:</strong> {manglik}</div>
+              {showGotraField && (
+                <div><strong>{gotraLabel}:</strong> {gotra}</div>
+              )}
+              {manglik.trim() && (
+                <div><strong>Manglik:</strong> {manglik}</div>
+              )}
             </div>
 
             <div
@@ -1955,8 +2068,12 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 ❖ Key Highlights
               </div>
               <div>❖ {height}</div>
-              <div>❖ {religion}, {caste}</div>
-              <div>❖ Gotra: {gotra}</div>
+              {[religion, caste].filter(Boolean).length > 0 && (
+                <div>❖ {[religion, caste].filter(Boolean).join(', ')}</div>
+              )}
+              {showGotraField && (
+                <div>❖ {gotraLabel}: {gotra}</div>
+              )}
               <div>❖ {annualIncome}</div>
             </div>
 
@@ -2025,9 +2142,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 <span style={{ backgroundColor: 'rgba(253,230,138,0.18)', border: '1px solid #fde68a', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, color: '#fde68a' }}>
                   ❖ Height: {height}
                 </span>
-                <span style={{ backgroundColor: 'rgba(253,230,138,0.18)', border: '1px solid #fde68a', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, color: '#fde68a' }}>
-                  ❖ {religion} ({caste})
-                </span>
+                {(religion.trim() || caste.trim()) && (
+                  <span style={{ backgroundColor: 'rgba(253,230,138,0.18)', border: '1px solid #fde68a', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, color: '#fde68a' }}>
+                    ❖ {religion.trim() && caste.trim() ? `${religion} (${caste})` : religion.trim() || caste.trim()}
+                  </span>
+                )}
               </div>
             </div>
             {renderRoyalPhotoBox(135, 168, 'jharokha', '#fde68a', '#fbbf24')}
@@ -2164,8 +2283,12 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', fontSize: '11px' }}>
                   <div><strong>❖ DOB:</strong> {dob}</div>
                   <div><strong>❖ Height:</strong> {height}</div>
-                  <div><strong>❖ Community:</strong> {religion}, {caste}</div>
-                  <div><strong>❖ Gotra:</strong> {gotra}</div>
+                  {[religion, caste].filter(Boolean).length > 0 && (
+                    <div><strong>❖ Community:</strong> {[religion, caste].filter(Boolean).join(', ')}</div>
+                  )}
+                  {showGotraField && (
+                    <div><strong>❖ {gotraLabel}:</strong> {gotra}</div>
+                  )}
                 </div>
               </div>
               {renderRoyalPhotoBox(116, 142, 'jharokha', primaryColor, secondaryColor)}
@@ -2473,6 +2596,10 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 onClick={() => {
                   if (!isProcessingPayment) {
                     setShowPaymentModal(false);
+                    if (paymentReceipt) {
+                      setPaymentReceipt(null);
+                      setUnlockedTemplates([]);
+                    }
                   }
                 }}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
@@ -2517,9 +2644,29 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 </div>
                 <button
                   type="button"
+                  disabled={isGeneratingPdf}
+                  onClick={downloadRoyalPDF}
+                  style={{
+                    width: '100%',
+                    padding: '11px',
+                    backgroundColor: '#16a34a',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '10px',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    cursor: isGeneratingPdf ? 'not-allowed' : 'pointer',
+                    opacity: isGeneratingPdf ? 0.7 : 1,
+                  }}
+                >
+                  {isGeneratingPdf ? 'Preparing PDF...' : 'Download Clean Biodata PDF Again'}
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     setShowPaymentModal(false);
                     setPaymentReceipt(null);
+                    setUnlockedTemplates([]);
                   }}
                   style={{
                     width: '100%',
@@ -2758,19 +2905,112 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             </button>
           </div>
 
+          {/* 1-Tap Religion & Community Quick Setup */}
+          <div
+            style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '10px',
+              padding: '8px 10px',
+              marginBottom: '10px',
+            }}
+          >
+            <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#334155', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+              1-Tap Community Setup (Heading, Symbol &amp; Fields):
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+              {[
+                { id: 'hindu' as const, label: 'Hindu', match: religionLower.includes('hindu') },
+                { id: 'muslim' as const, label: 'Muslim', match: religionLower.includes('muslim') || religionLower.includes('islam') },
+                { id: 'christian' as const, label: 'Christian', match: religionLower.includes('christian') || religionLower.includes('catholic') },
+                { id: 'sikh' as const, label: 'Sikh', match: religionLower.includes('sikh') },
+                { id: 'jain' as const, label: 'Jain', match: religionLower.includes('jain') },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => applyCommunityPreset(item.id)}
+                  style={{
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    border: item.match ? '1.5px solid #991b1b' : '1px solid #cbd5e1',
+                    backgroundColor: item.match ? '#991b1b' : '#ffffff',
+                    color: item.match ? '#ffffff' : '#334155',
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Auspicious Heading</label>
               <input type="text" value={topHeaderInvocation} onChange={(e) => setTopHeaderInvocation(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '4px' }}>
+                {[
+                  { label: 'Shree Ganesh', val: '|| Shree Ganeshaya Namah ||' },
+                  { label: 'Bismillah', val: 'Bismillah-ir-Rahman-ir-Rahim' },
+                  { label: 'God Blessings', val: 'With the Blessings of Almighty God' },
+                  { label: 'Ik Onkar', val: '|| Ik Onkar Satnam ||' },
+                  { label: 'Jai Jinendra', val: '|| Jai Jinendra ||' },
+                  { label: 'Hide', val: '' },
+                ].map((opt) => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => setTopHeaderInvocation(opt.val)}
+                    style={{
+                      padding: '2px 7px',
+                      fontSize: '10px',
+                      fontWeight: 600,
+                      borderRadius: '5px',
+                      border: '1px solid #e2e8f0',
+                      backgroundColor: topHeaderInvocation === opt.val ? '#fef3c7' : '#f8fafc',
+                      color: topHeaderInvocation === opt.val ? '#92400e' : '#475569',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 0.8fr', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 0.9fr', gap: '8px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Full Name</label>
                 <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12.5px', fontWeight: 600 }} />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Gender</label>
-                <input type="text" value={gender} onChange={(e) => setGender(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
+                  {(['Male', 'Female'] as const).map((option) => {
+                    const isSelected = gender.toLowerCase() === option.toLowerCase();
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => handleGenderChange(option)}
+                        style={{
+                          padding: '6px 4px',
+                          borderRadius: '6px',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          border: isSelected ? '1.5px solid #991b1b' : '1px solid #cbd5e1',
+                          backgroundColor: isSelected ? '#991b1b' : '#ffffff',
+                          color: isSelected ? '#ffffff' : '#334155',
+                        }}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -2800,19 +3040,195 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Religion</label>
-                <input type="text" value={religion} onChange={(e) => setReligion(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+                <input
+                  type="text"
+                  value={religion}
+                  placeholder="Hindu / Muslim / Christian / Sikh"
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setReligion(val);
+                    const lower = val.toLowerCase();
+                    if (gotraLabel !== 'hide') {
+                      if (lower.includes('muslim') || lower.includes('islam')) {
+                        setGotraLabel('Maslak / Sect');
+                      } else if (
+                        lower.includes('christian') ||
+                        lower.includes('catholic') ||
+                        lower.includes('protestant')
+                      ) {
+                        setGotraLabel('Denomination / Church');
+                      } else if (lower.includes('hindu') || lower.includes('jain') || lower.includes('sikh')) {
+                        setGotraLabel('Gotra');
+                      }
+                    }
+                  }}
+                  style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }}
+                />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Caste / Community</label>
-                <input type="text" value={caste} onChange={(e) => setCaste(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+                <input type="text" value={caste} placeholder="e.g. Sunni / Catholic / Rajput" onChange={(e) => setCaste(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px', marginTop: '4px' }}>
+                  {casteSuggestions.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setCaste(item)}
+                      style={{
+                        padding: '1.5px 6px',
+                        fontSize: '10px',
+                        fontWeight: 600,
+                        borderRadius: '4px',
+                        border: '1px solid #e2e8f0',
+                        backgroundColor: caste === item ? '#fef3c7' : '#f8fafc',
+                        color: caste === item ? '#92400e' : '#475569',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setCaste('')}
+                    style={{
+                      padding: '1.5px 6px',
+                      fontSize: '10px',
+                      fontWeight: 600,
+                      borderRadius: '4px',
+                      border: '1px solid #fecaca',
+                      backgroundColor: '#fef2f2',
+                      color: '#b91c1c',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Clear / Hide
+                  </button>
+                </div>
               </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Gotra</label>
-                <input type="text" value={gotra} onChange={(e) => setGotra(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+              <div style={{ gridColumn: '1 / -1' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px', marginBottom: '2px' }}>
+                  <label style={{ fontSize: '11px', fontWeight: 700, color: '#475569' }}>
+                    {gotraLabel === 'hide' ? 'Gotra / Sect (Hidden)' : gotraLabel}
+                  </label>
+                  <select
+                    aria-label="Choose Gotra, Maslak/Sect, or Denomination label"
+                    value={gotraLabel}
+                    onChange={(e) => setGotraLabel(e.target.value)}
+                    style={{
+                      fontSize: '10.5px',
+                      fontWeight: 700,
+                      color: '#0f172a',
+                      backgroundColor: '#f1f5f9',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '5px',
+                      padding: '2px 6px',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <option value="Gotra">Gotra (Hindu)</option>
+                    <option value="Maslak / Sect">Maslak / Sect (Muslim)</option>
+                    <option value="Denomination / Church">Denomination (Christian)</option>
+                    <option value="Sub-Caste / Community">Sub-Caste / Community</option>
+                    <option value="hide">Hide Field</option>
+                  </select>
+                </div>
+                {gotraLabel !== 'hide' && (
+                  <>
+                    <input
+                      type="text"
+                      value={gotra}
+                      placeholder={
+                        gotraLabel === 'Maslak / Sect'
+                          ? 'e.g. Sunni / Shia / Hanafi (or leave blank)'
+                          : gotraLabel === 'Denomination / Church'
+                          ? 'e.g. Roman Catholic / CSI / Protestant'
+                          : gotraLabel === 'Sub-Caste / Community'
+                          ? 'Optional (leave blank to hide)'
+                          : 'e.g. Bharadwaj (leave blank to hide)'
+                      }
+                      onChange={(e) => setGotra(e.target.value)}
+                      style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }}
+                    />
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '4px' }}>
+                      {gotraSuggestions.map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => setGotra(item)}
+                          style={{
+                            padding: '2px 7px',
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            borderRadius: '5px',
+                            border: '1px solid #e2e8f0',
+                            backgroundColor: gotra === item ? '#fef3c7' : '#f8fafc',
+                            color: gotra === item ? '#92400e' : '#475569',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {item}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setGotra('')}
+                        style={{
+                          padding: '2px 7px',
+                          fontSize: '10px',
+                          fontWeight: 600,
+                          borderRadius: '5px',
+                          border: '1px solid #fecaca',
+                          backgroundColor: '#fef2f2',
+                          color: '#b91c1c',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Clear / Hide
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Manglik Status</label>
-                <input type="text" value={manglik} onChange={(e) => setManglik(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+              <div style={{ gridColumn: '1 / -1' }}>
+                <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '2px' }}>Manglik Status (Optional)</label>
+                <input type="text" value={manglik} placeholder="Leave blank to hide" onChange={(e) => setManglik(e.target.value)} style={{ width: '100%', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '12px' }} />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '4px' }}>
+                  {[
+                    { label: 'Non-Manglik', val: 'No (Non-Manglik)' },
+                    { label: 'Anshik Manglik', val: 'Anshik Manglik' },
+                    { label: 'Manglik', val: 'Yes (Manglik)' },
+                    { label: 'Hide / Clear', val: '' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => setManglik(opt.val)}
+                      style={{
+                        padding: '2px 7px',
+                        fontSize: '10px',
+                        fontWeight: 600,
+                        borderRadius: '5px',
+                        border: opt.val === '' ? '1px solid #fecaca' : '1px solid #e2e8f0',
+                        backgroundColor:
+                          opt.val === ''
+                            ? '#fef2f2'
+                            : manglik === opt.val
+                            ? '#fef3c7'
+                            : '#f8fafc',
+                        color:
+                          opt.val === ''
+                            ? '#b91c1c'
+                            : manglik === opt.val
+                            ? '#92400e'
+                            : '#475569',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

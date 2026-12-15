@@ -532,7 +532,6 @@ export function GSTInvoiceApp() {
     } catch {
       generatePDF();
     } finally {
-      setUnlockedThemes([]);
       setIsGenerating(false);
     }
   };
@@ -1130,9 +1129,18 @@ export function GSTInvoiceApp() {
                   </div>
                   <button
                     type="button"
+                    disabled={isGenerating}
+                    onClick={downloadRoyalPDF}
+                    className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-extrabold text-xs rounded-xl cursor-pointer transition"
+                  >
+                    {isGenerating ? 'Preparing PDF...' : 'Download Clean GST PDF Again'}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => {
                       setShowUnlockModal(false);
                       setPaymentReceipt(null);
+                      setUnlockedThemes([]);
                     }}
                     className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl cursor-pointer transition"
                   >

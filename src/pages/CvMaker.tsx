@@ -909,7 +909,6 @@ export default function CvMaker({ onBack }: CvMakerProps) {
     } catch {
       window.print();
     } finally {
-      setUnlockedTemplates([1]);
       setIsGeneratingPdf(false);
     }
   };
@@ -935,12 +934,13 @@ export default function CvMaker({ onBack }: CvMakerProps) {
       onSuccess: (receipt) => {
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
+        setMobileTab('preview');
         setUnlockedTemplates((prev) =>
           prev.includes(selectedTemplateId) ? prev : [...prev, selectedTemplateId]
         );
         setTimeout(() => {
           executePdfDownload();
-        }, 120);
+        }, 250);
       },
       onDismiss: () => {
         setIsProcessingPayment(false);
@@ -2611,9 +2611,28 @@ export default function CvMaker({ onBack }: CvMakerProps) {
                 </div>
                 <button
                   type="button"
+                  disabled={isGeneratingPdf}
+                  onClick={executePdfDownload}
+                  style={{
+                    width: '100%',
+                    padding: '11px',
+                    backgroundColor: '#16a34a',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '10px',
+                    fontSize: '13px',
+                    fontWeight: 800,
+                    cursor: isGeneratingPdf ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  {isGeneratingPdf ? 'Preparing PDF...' : 'Download Clean Resume PDF Again'}
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     setShowPaymentModal(false);
                     setPaymentReceipt(null);
+                    setUnlockedTemplates([1]);
                   }}
                   style={{
                     width: '100%',

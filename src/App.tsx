@@ -541,19 +541,26 @@ export default function App() {
       {/* TOP NAVIGATION BAR (FASTUTILITY BY VIRALCLIPAI.IN)                   */}
       {/* ==================================================================== */}
       <header className="sticky top-0 z-40 h-16 bg-[#0B192C] border-b border-slate-800 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-6 no-print shadow-md">
-        {/* Zone 1: Brand Wordmark + Subtle by ViralClipAI.in Badge */}
+        {/* Zone 1: Brand Logo + Wordmark + Subtle by ViralClipAI.in Badge */}
         <button
           onClick={() => {
             setActiveHomeCategory('all');
             setActivePage('home');
           }}
-          className="text-left inline-flex items-baseline gap-1.5 sm:gap-2 group whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-left inline-flex items-center gap-2 sm:gap-2.5 group whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <span className="text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-sky-300 transition-colors">
-            Fast<span className="text-orange-500">Utility</span>
-          </span>
-          <span className="text-[10px] sm:text-[11px] font-semibold text-sky-300/90 bg-[#162B48] border border-sky-500/30 px-1.5 sm:px-2 py-0.5 rounded-md">
-            by ViralClipAI.in
+          <img
+            src="/logo-mark.png"
+            alt="FastUtility Logo"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover border border-sky-500/30 shadow-sm shrink-0"
+          />
+          <span className="inline-flex items-baseline gap-1.5 sm:gap-2">
+            <span className="text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-sky-300 transition-colors">
+              Fast<span className="text-orange-500">Utility</span>
+            </span>
+            <span className="text-[10px] sm:text-[11px] font-semibold text-sky-300/90 bg-[#162B48] border border-sky-500/30 px-1.5 sm:px-2 py-0.5 rounded-md">
+              by ViralClipAI.in
+            </span>
           </span>
         </button>
 
@@ -1224,11 +1231,18 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Col 1: Brand Info */}
             <div className="space-y-3">
-              <div className="flex items-baseline gap-2">
-                <span className="font-extrabold text-white text-base">
-                  Fast<span className="text-orange-500">Utility</span>
-                </span>
-                <span className="text-[11px] font-semibold text-sky-300">by ViralClipAI.in</span>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/logo-mark.png"
+                  alt="FastUtility Logo"
+                  className="w-9 h-9 rounded-lg object-cover border border-sky-500/30 shrink-0"
+                />
+                <div className="flex items-baseline gap-2">
+                  <span className="font-extrabold text-white text-base">
+                    Fast<span className="text-orange-500">Utility</span>
+                  </span>
+                  <span className="text-[11px] font-semibold text-sky-300">by ViralClipAI.in</span>
+                </div>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Complete browser-based utility suite at <strong className="text-white">https://viralclipai.in</strong> featuring 14 standalone document &amp; creator tools and {ALL_BLOG_LIST.length} dedicated Hinglish guides.
