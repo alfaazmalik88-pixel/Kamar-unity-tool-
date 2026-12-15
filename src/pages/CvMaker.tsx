@@ -17,6 +17,10 @@ import {
 import SeoSection from '../components/common/SeoSection';
 import { CV_SEO_DATA } from '../data/toolSeoData';
 import { exportHighResolutionPdf } from '../utils/pdfExportEngine';
+import {
+  startRazorpayCheckout,
+  type RazorpayPaymentReceipt,
+} from '../utils/razorpayCheckout';
 
 interface CvMakerProps {
   onBack: () => void;
@@ -685,6 +689,9 @@ export default function CvMaker({ onBack }: CvMakerProps) {
   const [selectedTemplateId, setSelectedTemplateId] = useState<number>(1);
   const [unlockedTemplates, setUnlockedTemplates] = useState<number[]>([1]);
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState<boolean>(false);
+  const [paymentError, setPaymentError] = useState<string>('');
+  const [paymentReceipt, setPaymentReceipt] = useState<RazorpayPaymentReceipt | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('fresher');
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
   const [previewScale, setPreviewScale] = useState<number>(1);
@@ -909,17 +916,40 @@ export default function CvMaker({ onBack }: CvMakerProps) {
 
   const handleDownloadClick = () => {
     if (!activeMeta.isFree) {
+      setPaymentError('');
+      setPaymentReceipt(null);
       setShowPaymentModal(true);
       return;
     }
     executePdfDownload();
   };
 
-  const handleConfirmPayment = () => {
-    setShowPaymentModal(false);
-    setTimeout(() => {
-      executePdfDownload();
-    }, 120);
+  const handleConfirmPayment = async () => {
+    setPaymentError('');
+    setIsProcessingPayment(true);
+
+    await startRazorpayCheckout({
+      amountInr: 19,
+      productName: `Resume / CV PDF — ${activeMeta.name}`,
+      description: 'Designer ATS Resume Watermark-Free High-Resolution PDF',
+      onSuccess: (receipt) => {
+        setIsProcessingPayment(false);
+        setPaymentReceipt(receipt);
+        setUnlockedTemplates((prev) =>
+          prev.includes(selectedTemplateId) ? prev : [...prev, selectedTemplateId]
+        );
+        setTimeout(() => {
+          executePdfDownload();
+        }, 120);
+      },
+      onDismiss: () => {
+        setIsProcessingPayment(false);
+      },
+      onError: (message) => {
+        setIsProcessingPayment(false);
+        setPaymentError(message);
+      },
+    });
   };
 
   const renderPhotoCircle = (sizePx: number, borderColor: string, bgColor: string, textColor = '#ffffff') => (
@@ -2501,7 +2531,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         style={{ display: 'none' }}
       />
 
-      {/* Payment Modal for ₹19 Premium Colorful Templates */}
+      {/* Razorpay Standard Checkout Modal for ₹19 Premium Colorful Templates */}
       {showPaymentModal && (
         <div
           style={{
@@ -2529,75 +2559,159 @@ export default function CvMaker({ onBack }: CvMakerProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Sparkles className="w-5 h-5 text-amber-500" />
                 <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
-                  Unlock CV Template — ₹19 (Paid)
+                  {paymentReceipt ? 'Payment Successful!' : 'Unlock CV Template — ₹19 (Paid)'}
                 </h3>
               </div>
               <button
                 type="button"
-                onClick={() => setShowPaymentModal(false)}
+                onClick={() => {
+                  if (!isProcessingPayment) {
+                    setShowPaymentModal(false);
+                  }
+                }}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div
-              style={{
-                backgroundColor: '#fffbeb',
-                border: '1px solid #fde68a',
-                borderRadius: '10px',
-                padding: '12px',
-                marginBottom: '16px',
-                fontSize: '12.5px',
-                color: '#78350f',
-              }}
-            >
-              <strong>Selected Template:</strong> {activeMeta.name} — {activeMeta.subtitle}
-              <div style={{ marginTop: '6px' }}>
-                • <strong>Design 1 (Simple B&amp;W ATS)</strong> is <strong>100% FREE (₹0)</strong>.
-                <br />• All 19 Colorful Designer Templates are <strong>₹19 Only</strong>.
+            {paymentReceipt ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div
+                  style={{
+                    backgroundColor: '#ecfdf5',
+                    border: '1px solid #6ee7b7',
+                    borderRadius: '12px',
+                    padding: '14px',
+                    fontSize: '12.5px',
+                    color: '#065f46',
+                  }}
+                >
+                  <div style={{ fontWeight: 800, fontSize: '14px', marginBottom: '6px' }}>
+                    ✓ Payment Verified — Clean Resume PDF Download Started
+                  </div>
+                  <div>
+                    <strong>Payment ID:</strong>{' '}
+                    <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>
+                      {paymentReceipt.paymentId}
+                    </span>
+                  </div>
+                  {paymentReceipt.orderId && (
+                    <div>
+                      <strong>Order ID:</strong>{' '}
+                      <span style={{ fontFamily: 'monospace' }}>{paymentReceipt.orderId}</span>
+                    </div>
+                  )}
+                  <div>
+                    <strong>Amount Paid:</strong> ₹{paymentReceipt.amountInr} INR
+                  </div>
+                  <div>
+                    <strong>Date:</strong> {paymentReceipt.paidAt}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPaymentModal(false);
+                    setPaymentReceipt(null);
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '11px',
+                    backgroundColor: '#0f172a',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '10px',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Done
+                </button>
               </div>
-            </div>
+            ) : (
+              <>
+                <div
+                  style={{
+                    backgroundColor: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    borderRadius: '10px',
+                    padding: '12px',
+                    marginBottom: '14px',
+                    fontSize: '12.5px',
+                    color: '#78350f',
+                  }}
+                >
+                  <strong>Selected Template:</strong> {activeMeta.name} — {activeMeta.subtitle}
+                  <div style={{ marginTop: '6px' }}>
+                    • <strong>Design 1 (Simple B&amp;W ATS)</strong> is <strong>100% FREE (₹0)</strong>.
+                    <br />• All 19 Colorful Designer Templates are <strong>₹19 Only</strong> via Razorpay (no login required).
+                  </div>
+                </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <button
-                type="button"
-                onClick={handleConfirmPayment}
-                style={{
-                  width: '100%',
-                  padding: '12px',
-                  backgroundColor: '#16a34a',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '10px',
-                  fontSize: '14px',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                }}
-              >
-                Pay ₹19 &amp; Download PDF Now
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedTemplateId(1);
-                  setShowPaymentModal(false);
-                }}
-                style={{
-                  width: '100%',
-                  padding: '10px',
-                  backgroundColor: '#f1f5f9',
-                  color: '#0f172a',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: '10px',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                Switch to Free Simple B&amp;W Template (₹0)
-              </button>
-            </div>
+                {paymentError && (
+                  <div
+                    style={{
+                      backgroundColor: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      borderRadius: '10px',
+                      padding: '10px 12px',
+                      marginBottom: '12px',
+                      fontSize: '12px',
+                      color: '#b91c1c',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {paymentError}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <button
+                    type="button"
+                    disabled={isProcessingPayment}
+                    onClick={handleConfirmPayment}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      backgroundColor: isProcessingPayment ? '#64748b' : '#16a34a',
+                      color: '#ffffff',
+                      border: 'none',
+                      borderRadius: '10px',
+                      fontSize: '14px',
+                      fontWeight: 800,
+                      cursor: isProcessingPayment ? 'not-allowed' : 'pointer',
+                    }}
+                  >
+                    {isProcessingPayment
+                      ? 'Opening Razorpay Checkout...'
+                      : 'Pay ₹19 & Download PDF Now'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isProcessingPayment}
+                    onClick={() => {
+                      setSelectedTemplateId(1);
+                      setShowPaymentModal(false);
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '10px',
+                      backgroundColor: '#f1f5f9',
+                      color: '#0f172a',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '10px',
+                      fontSize: '12.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Switch to Free Simple B&amp;W Template (₹0)
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

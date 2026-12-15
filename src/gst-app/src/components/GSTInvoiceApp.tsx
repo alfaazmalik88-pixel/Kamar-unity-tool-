@@ -3,6 +3,10 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { exportHighResolutionPdf } from '../../../utils/pdfExportEngine';
 import {
+  startRazorpayCheckout,
+  type RazorpayPaymentReceipt,
+} from '../../../utils/razorpayCheckout';
+import {
   Plus,
   Trash2,
   Download,
@@ -139,6 +143,9 @@ export function GSTInvoiceApp() {
   const [selectedThemeId, setSelectedThemeId] = useState<number>(1);
   const [unlockedThemes, setUnlockedThemes] = useState<number[]>([]);
   const [showUnlockModal, setShowUnlockModal] = useState<boolean>(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState<boolean>(false);
+  const [paymentError, setPaymentError] = useState<string>('');
+  const [paymentReceipt, setPaymentReceipt] = useState<RazorpayPaymentReceipt | null>(null);
   const [previewScale, setPreviewScale] = useState<number>(1);
 
   const previewContainerRef = useRef<HTMLDivElement>(null);
@@ -531,17 +538,41 @@ export function GSTInvoiceApp() {
   };
 
   const handleThemeDownloadClick = () => {
+    setPaymentError('');
+    setPaymentReceipt(null);
     setShowUnlockModal(true);
   };
 
-  const handleConfirmThemeUnlock = () => {
-    setShowUnlockModal(false);
-    setTimeout(() => {
-      downloadRoyalPDF();
-    }, 120);
+  const handleConfirmThemeUnlock = async () => {
+    setPaymentError('');
+    setIsProcessingPayment(true);
+
+    await startRazorpayCheckout({
+      amountInr: 19,
+      productName: `GST Invoice PDF — ${activeTheme.name}`,
+      description: 'Official Watermark-Free GST Tax Invoice A4 PDF',
+      onSuccess: (receipt) => {
+        setIsProcessingPayment(false);
+        setPaymentReceipt(receipt);
+        setUnlockedThemes([selectedThemeId]);
+        showToast(`✓ Payment Verified (${receipt.paymentId}) — Downloading GST PDF...`, 'success');
+        setTimeout(() => {
+          downloadRoyalPDF();
+        }, 120);
+      },
+      onDismiss: () => {
+        setIsProcessingPayment(false);
+      },
+      onError: (message) => {
+        setIsProcessingPayment(false);
+        setPaymentError(message);
+      },
+    });
   };
 
   const handlePrint = () => {
+    setPaymentError('');
+    setPaymentReceipt(null);
     setShowUnlockModal(true);
   };
 
@@ -1049,7 +1080,7 @@ export function GSTInvoiceApp() {
           </div>
         </div>
 
-        {/* Unlock Modal for ₹19 Royal GST Bill Themes */}
+        {/* Razorpay Standard Checkout Modal for ₹19 GST Invoice PDF */}
         {showUnlockModal && (
           <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 no-print">
             <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-300 space-y-4">
@@ -1057,42 +1088,96 @@ export function GSTInvoiceApp() {
                 <div className="flex items-center gap-2">
                   <Crown className="w-5 h-5 text-amber-500" />
                   <h3 className="text-lg font-extrabold text-slate-900">
-                    Unlock GST Bill Theme — ₹19 (Paid)
+                    {paymentReceipt ? 'Payment Successful!' : 'Unlock GST Bill Theme — ₹19 (Paid)'}
                   </h3>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setShowUnlockModal(false)}
+                  onClick={() => {
+                    if (!isProcessingPayment) {
+                      setShowUnlockModal(false);
+                    }
+                  }}
                   className="text-slate-400 hover:text-slate-700 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
-                <p>
-                  <strong>Selected Theme:</strong> {activeTheme.name} — {activeTheme.subtitle}
-                </p>
-                <p>• Both <strong>Theme 1 (Classic Black &amp; White)</strong> and <strong>All 19 Colorful Royal Themes</strong> are <strong>₹19 Only</strong>.</p>
-                <p>• Pay ₹19 via UPI QR to unlock and download a 100% watermark-free, official GST tax invoice PDF.</p>
-              </div>
+              {paymentReceipt ? (
+                <div className="space-y-3">
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-900 space-y-1.5">
+                    <p className="font-extrabold text-sm text-emerald-800 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      Payment Verified — Clean GST PDF Download Started
+                    </p>
+                    <p>
+                      <strong>Payment ID:</strong>{' '}
+                      <span className="font-mono font-bold">{paymentReceipt.paymentId}</span>
+                    </p>
+                    {paymentReceipt.orderId && (
+                      <p>
+                        <strong>Order ID:</strong>{' '}
+                        <span className="font-mono">{paymentReceipt.orderId}</span>
+                      </p>
+                    )}
+                    <p>
+                      <strong>Amount Paid:</strong> ₹{paymentReceipt.amountInr} INR
+                    </p>
+                    <p>
+                      <strong>Date:</strong> {paymentReceipt.paidAt}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowUnlockModal(false);
+                      setPaymentReceipt(null);
+                    }}
+                    className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl cursor-pointer transition"
+                  >
+                    Done
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+                    <p>
+                      <strong>Selected Theme:</strong> {activeTheme.name} — {activeTheme.subtitle}
+                    </p>
+                    <p>• Both <strong>Theme 1 (Classic Black &amp; White)</strong> and <strong>All 19 Colorful Royal Themes</strong> are <strong>₹19 Only</strong>.</p>
+                    <p>• Pay ₹19 via Razorpay (UPI, Cards, NetBanking) with no login required to download a 100% watermark-free GST tax invoice PDF.</p>
+                  </div>
 
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={handleConfirmThemeUnlock}
-                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl cursor-pointer transition"
-                >
-                  Pay ₹19 &amp; Download Clean GST PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowUnlockModal(false)}
-                  className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-300 cursor-pointer transition"
-                >
-                  Close / Continue Editing
-                </button>
-              </div>
+                  {paymentError && (
+                    <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-700 font-semibold flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                      <span>{paymentError}</span>
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      disabled={isProcessingPayment}
+                      onClick={handleConfirmThemeUnlock}
+                      className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-extrabold text-sm rounded-xl cursor-pointer transition"
+                    >
+                      {isProcessingPayment
+                        ? 'Opening Razorpay Checkout...'
+                        : 'Pay ₹19 & Download Clean GST PDF'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isProcessingPayment}
+                      onClick={() => setShowUnlockModal(false)}
+                      className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-300 cursor-pointer transition"
+                    >
+                      Close / Continue Editing
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}

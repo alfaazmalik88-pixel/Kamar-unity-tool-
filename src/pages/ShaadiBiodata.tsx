@@ -15,6 +15,10 @@ import {
 import SeoSection from '../components/common/SeoSection';
 import { BIODATA_SEO_DATA } from '../data/toolSeoData';
 import { exportHighResolutionPdf } from '../utils/pdfExportEngine';
+import {
+  startRazorpayCheckout,
+  type RazorpayPaymentReceipt,
+} from '../utils/razorpayCheckout';
 
 interface ShaadiBiodataProps {
   onBack: () => void;
@@ -583,6 +587,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
   const [themeTab, setThemeTab] = useState<'royal' | 'classic'>('royal');
   const [unlockedTemplates, setUnlockedTemplates] = useState<number[]>([]);
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState<boolean>(false);
+  const [paymentError, setPaymentError] = useState<string>('');
+  const [paymentReceipt, setPaymentReceipt] = useState<RazorpayPaymentReceipt | null>(null);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
   const [previewScale, setPreviewScale] = useState<number>(1);
   const [sheetHeight, setSheetHeight] = useState<number>(1123);
@@ -725,14 +732,35 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
   };
 
   const handleDownloadClick = () => {
+    setPaymentError('');
+    setPaymentReceipt(null);
     setShowPaymentModal(true);
   };
 
-  const handleConfirmPayment = () => {
-    setShowPaymentModal(false);
-    setTimeout(() => {
-      downloadRoyalPDF();
-    }, 120);
+  const handleConfirmPayment = async () => {
+    setPaymentError('');
+    setIsProcessingPayment(true);
+
+    await startRazorpayCheckout({
+      amountInr: 49,
+      productName: `Marriage Bio-Data PDF — ${activeTemplate.name}`,
+      description: 'Marriage Bio-Data High-Resolution Watermark-Free A4 PDF',
+      onSuccess: (receipt) => {
+        setIsProcessingPayment(false);
+        setPaymentReceipt(receipt);
+        setUnlockedTemplates([selectedTemplateId]);
+        setTimeout(() => {
+          downloadRoyalPDF();
+        }, 120);
+      },
+      onDismiss: () => {
+        setIsProcessingPayment(false);
+      },
+      onError: (message) => {
+        setIsProcessingPayment(false);
+        setPaymentError(message);
+      },
+    });
   };
 
   const handleClear = () => {
@@ -2409,7 +2437,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         style={{ display: 'none' }}
       />
 
-      {/* Payment Modal for ₹19 Biodata Pamphlets */}
+      {/* Razorpay Standard Checkout Modal for ₹49 Marriage Bio-Data */}
       {showPaymentModal && (
         <div
           style={{
@@ -2437,72 +2465,156 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Crown className="w-5 h-5 text-amber-500" />
                 <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
-                  Unlock Marriage Biodata — ₹49
+                  {paymentReceipt ? 'Payment Successful!' : 'Unlock Marriage Biodata — ₹49'}
                 </h3>
               </div>
               <button
                 type="button"
-                onClick={() => setShowPaymentModal(false)}
+                onClick={() => {
+                  if (!isProcessingPayment) {
+                    setShowPaymentModal(false);
+                  }
+                }}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div
-              style={{
-                backgroundColor: '#fffbeb',
-                border: '1px solid #fde68a',
-                borderRadius: '10px',
-                padding: '12px',
-                marginBottom: '16px',
-                fontSize: '12.5px',
-                color: '#78350f',
-              }}
-            >
-              <strong>Selected Theme:</strong> {activeTemplate.name} — {activeTemplate.subtitle}
-              <div style={{ marginTop: '4px' }}>
-                • Both <strong>Black &amp; White Themes</strong> and <strong>Royal &amp; Old Classic Colorful Themes</strong> are <strong>₹49 Only</strong>.
-                <br />• Pay ₹49 via UPI QR to unlock and download a 100% watermark-free, high-resolution A4 PDF.
+            {paymentReceipt ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div
+                  style={{
+                    backgroundColor: '#ecfdf5',
+                    border: '1px solid #6ee7b7',
+                    borderRadius: '12px',
+                    padding: '14px',
+                    fontSize: '12.5px',
+                    color: '#065f46',
+                  }}
+                >
+                  <div style={{ fontWeight: 800, fontSize: '14px', marginBottom: '6px' }}>
+                    ✓ Payment Verified — PDF Download Started
+                  </div>
+                  <div>
+                    <strong>Payment ID:</strong>{' '}
+                    <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>
+                      {paymentReceipt.paymentId}
+                    </span>
+                  </div>
+                  {paymentReceipt.orderId && (
+                    <div>
+                      <strong>Order ID:</strong>{' '}
+                      <span style={{ fontFamily: 'monospace' }}>{paymentReceipt.orderId}</span>
+                    </div>
+                  )}
+                  <div>
+                    <strong>Amount Paid:</strong> ₹{paymentReceipt.amountInr} INR
+                  </div>
+                  <div>
+                    <strong>Date:</strong> {paymentReceipt.paidAt}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPaymentModal(false);
+                    setPaymentReceipt(null);
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '11px',
+                    backgroundColor: '#0f172a',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '10px',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Done
+                </button>
               </div>
-            </div>
+            ) : (
+              <>
+                <div
+                  style={{
+                    backgroundColor: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    borderRadius: '10px',
+                    padding: '12px',
+                    marginBottom: '14px',
+                    fontSize: '12.5px',
+                    color: '#78350f',
+                  }}
+                >
+                  <strong>Selected Theme:</strong> {activeTemplate.name} — {activeTemplate.subtitle}
+                  <div style={{ marginTop: '4px' }}>
+                    • Both <strong>Black &amp; White Themes</strong> and <strong>Royal &amp; Old Classic Colorful Themes</strong> are <strong>₹49 Only</strong>.
+                    <br />• Pay ₹49 via Razorpay (UPI, Cards, NetBanking) with no login required to instantly download your watermark-free A4 PDF.
+                  </div>
+                </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <button
-                type="button"
-                onClick={handleConfirmPayment}
-                style={{
-                  width: '100%',
-                  padding: '12px',
-                  backgroundColor: '#16a34a',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '10px',
-                  fontSize: '14px',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                }}
-              >
-                Pay ₹49 &amp; Download Clean PDF Now
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowPaymentModal(false)}
-                style={{
-                  width: '100%',
-                  padding: '10px',
-                  backgroundColor: '#f1f5f9',
-                  color: '#0f172a',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: '10px',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                Close / Continue Editing
-              </button>
-            </div>
+                {paymentError && (
+                  <div
+                    style={{
+                      backgroundColor: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      borderRadius: '10px',
+                      padding: '10px 12px',
+                      marginBottom: '12px',
+                      fontSize: '12px',
+                      color: '#b91c1c',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {paymentError}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <button
+                    type="button"
+                    disabled={isProcessingPayment}
+                    onClick={handleConfirmPayment}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      backgroundColor: isProcessingPayment ? '#64748b' : '#16a34a',
+                      color: '#ffffff',
+                      border: 'none',
+                      borderRadius: '10px',
+                      fontSize: '14px',
+                      fontWeight: 800,
+                      cursor: isProcessingPayment ? 'not-allowed' : 'pointer',
+                    }}
+                  >
+                    {isProcessingPayment
+                      ? 'Opening Razorpay Checkout...'
+                      : 'Pay ₹49 & Download Clean PDF Now'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isProcessingPayment}
+                    onClick={() => setShowPaymentModal(false)}
+                    style={{
+                      width: '100%',
+                      padding: '10px',
+                      backgroundColor: '#f1f5f9',
+                      color: '#0f172a',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '10px',
+                      fontSize: '12.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Close / Continue Editing
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
