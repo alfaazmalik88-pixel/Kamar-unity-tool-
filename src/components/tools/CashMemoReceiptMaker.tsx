@@ -741,14 +741,7 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                   <span>Direct Print</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onOpenRazorpay && onOpenRazorpay(19, 'Custom Logo Letterhead Bill Template')}
-                  className="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Custom Watermark-Free Template (₹19)</span>
-                </button>
+
               </div>
             </div>
           </div>
