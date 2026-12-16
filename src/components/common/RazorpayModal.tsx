@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   X,
   ShieldCheck,
@@ -33,17 +33,28 @@ export default function RazorpayModal({
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [receipt, setReceipt] = useState<RazorpayPaymentReceipt | null>(null);
+  const checkoutAbortRef = useRef<AbortController | null>(null);
 
   if (!isOpen) return null;
 
   const handleClose = () => {
-    if (isProcessing) return;
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+      checkoutAbortRef.current = null;
+    }
+    setIsProcessing(false);
     setErrorMessage('');
     setReceipt(null);
     onClose();
   };
 
   const handlePayNow = async () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    checkoutAbortRef.current = controller;
+
     setErrorMessage('');
     setIsProcessing(true);
 
@@ -51,15 +62,19 @@ export default function RazorpayModal({
       amountInr: tier,
       productName: title,
       description,
+      signal: controller.signal,
       onSuccess: (paymentReceipt) => {
+        checkoutAbortRef.current = null;
         setIsProcessing(false);
         setReceipt(paymentReceipt);
         onSuccess(paymentReceipt.paymentId);
       },
       onDismiss: () => {
+        checkoutAbortRef.current = null;
         setIsProcessing(false);
       },
       onError: (message) => {
+        checkoutAbortRef.current = null;
         setIsProcessing(false);
         setErrorMessage(message);
       },
@@ -67,8 +82,14 @@ export default function RazorpayModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md no-print">
-      <div className="relative w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl text-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div
+      onClick={handleClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md no-print"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl text-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+      >
         {/* Razorpay Brand Bar */}
         <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 px-5 py-3.5 flex items-center justify-between text-white">
           <div className="flex items-center gap-2">

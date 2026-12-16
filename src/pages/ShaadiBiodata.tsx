@@ -602,6 +602,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const checkoutAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const updateScaleAndHeight = () => {
@@ -737,7 +738,27 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
     setShowPaymentModal(true);
   };
 
+  const handleClosePaymentModal = () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+      checkoutAbortRef.current = null;
+    }
+    setIsProcessingPayment(false);
+    setPaymentError('');
+    setShowPaymentModal(false);
+    if (paymentReceipt) {
+      setPaymentReceipt(null);
+      setUnlockedTemplates([]);
+    }
+  };
+
   const handleConfirmPayment = async () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    checkoutAbortRef.current = controller;
+
     setPaymentError('');
     setIsProcessingPayment(true);
 
@@ -745,7 +766,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
       amountInr: 49,
       productName: `Marriage Bio-Data PDF — ${activeTemplate.name}`,
       description: 'Marriage Bio-Data High-Resolution Watermark-Free A4 PDF',
+      signal: controller.signal,
       onSuccess: (receipt) => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
         setUnlockedTemplates([selectedTemplateId]);
@@ -755,9 +778,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         }, 250);
       },
       onDismiss: () => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
       },
       onError: (message) => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentError(message);
       },
@@ -2563,6 +2588,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
       {/* Razorpay Standard Checkout Modal for ₹49 Marriage Bio-Data */}
       {showPaymentModal && (
         <div
+          onClick={handleClosePaymentModal}
           style={{
             position: 'fixed',
             inset: 0,
@@ -2575,6 +2601,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
           }}
         >
           <div
+            onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: '#ffffff',
               borderRadius: '16px',
@@ -2593,16 +2620,20 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  if (!isProcessingPayment) {
-                    setShowPaymentModal(false);
-                    if (paymentReceipt) {
-                      setPaymentReceipt(null);
-                      setUnlockedTemplates([]);
-                    }
-                  }
+                aria-label="Close modal"
+                title="Close"
+                onClick={handleClosePaymentModal}
+                style={{
+                  background: '#f1f5f9',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '6px',
+                  cursor: 'pointer',
+                  color: '#475569',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2743,8 +2774,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                   </button>
                   <button
                     type="button"
-                    disabled={isProcessingPayment}
-                    onClick={() => setShowPaymentModal(false)}
+                    onClick={handleClosePaymentModal}
                     style={{
                       width: '100%',
                       padding: '10px',

@@ -152,6 +152,7 @@ export function GSTInvoiceApp() {
   const scaleWrapperRef = useRef<HTMLDivElement>(null);
   const invoiceSheetRef = useRef<HTMLDivElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
+  const checkoutAbortRef = useRef<AbortController | null>(null);
 
   const activeTheme = GST_BILL_THEMES.find(t => t.id === selectedThemeId) || GST_BILL_THEMES[0];
   const isThemeUnlocked = activeTheme.isFree || unlockedThemes.includes(activeTheme.id);
@@ -542,7 +543,27 @@ export function GSTInvoiceApp() {
     setShowUnlockModal(true);
   };
 
+  const handleCloseUnlockModal = () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+      checkoutAbortRef.current = null;
+    }
+    setIsProcessingPayment(false);
+    setPaymentError('');
+    setShowUnlockModal(false);
+    if (paymentReceipt) {
+      setPaymentReceipt(null);
+      setUnlockedThemes([]);
+    }
+  };
+
   const handleConfirmThemeUnlock = async () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    checkoutAbortRef.current = controller;
+
     setPaymentError('');
     setIsProcessingPayment(true);
 
@@ -550,7 +571,9 @@ export function GSTInvoiceApp() {
       amountInr: 19,
       productName: `GST Invoice PDF — ${activeTheme.name}`,
       description: 'Official Watermark-Free GST Tax Invoice A4 PDF',
+      signal: controller.signal,
       onSuccess: (receipt) => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
         setUnlockedThemes([selectedThemeId]);
@@ -560,9 +583,11 @@ export function GSTInvoiceApp() {
         }, 120);
       },
       onDismiss: () => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
       },
       onError: (message) => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentError(message);
         showToast(message, 'error');
@@ -1082,23 +1107,27 @@ export function GSTInvoiceApp() {
 
         {/* Razorpay Standard Checkout Modal for ₹19 GST Invoice PDF */}
         {showUnlockModal && (
-          <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 no-print">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-300 space-y-4">
-              <div className="flex items-center justify-between">
+          <div
+            onClick={handleCloseUnlockModal}
+            className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 no-print"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-300 space-y-4"
+            >
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Crown className="w-5 h-5 text-amber-500" />
+                  <Crown className="w-5 h-5 text-amber-500 shrink-0" />
                   <h3 className="text-lg font-extrabold text-slate-900">
                     {paymentReceipt ? 'Payment Successful!' : 'Unlock GST Bill Theme — ₹19 (Paid)'}
                   </h3>
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (!isProcessingPayment) {
-                      setShowUnlockModal(false);
-                    }
-                  }}
-                  className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                  onClick={handleCloseUnlockModal}
+                  aria-label="Close modal"
+                  title="Close"
+                  className="p-2 -m-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200 cursor-pointer transition shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1178,9 +1207,8 @@ export function GSTInvoiceApp() {
                     </button>
                     <button
                       type="button"
-                      disabled={isProcessingPayment}
-                      onClick={() => setShowUnlockModal(false)}
-                      className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-300 cursor-pointer transition"
+                      onClick={handleCloseUnlockModal}
+                      className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl border border-slate-300 cursor-pointer transition"
                     >
                       Close / Continue Editing
                     </button>

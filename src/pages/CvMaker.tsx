@@ -703,6 +703,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const checkoutAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const updateScale = () => {
@@ -923,7 +924,27 @@ export default function CvMaker({ onBack }: CvMakerProps) {
     executePdfDownload();
   };
 
+  const handleClosePaymentModal = () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+      checkoutAbortRef.current = null;
+    }
+    setIsProcessingPayment(false);
+    setPaymentError('');
+    setShowPaymentModal(false);
+    if (paymentReceipt) {
+      setPaymentReceipt(null);
+      setUnlockedTemplates([1]);
+    }
+  };
+
   const handleConfirmPayment = async () => {
+    if (checkoutAbortRef.current) {
+      checkoutAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    checkoutAbortRef.current = controller;
+
     setPaymentError('');
     setIsProcessingPayment(true);
 
@@ -931,7 +952,9 @@ export default function CvMaker({ onBack }: CvMakerProps) {
       amountInr: 19,
       productName: `Resume / CV PDF — ${activeMeta.name}`,
       description: 'Designer ATS Resume Watermark-Free High-Resolution PDF',
+      signal: controller.signal,
       onSuccess: (receipt) => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
         setMobileTab('preview');
@@ -943,9 +966,11 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         }, 250);
       },
       onDismiss: () => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
       },
       onError: (message) => {
+        checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentError(message);
       },
@@ -2534,6 +2559,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
       {/* Razorpay Standard Checkout Modal for ₹19 Premium Colorful Templates */}
       {showPaymentModal && (
         <div
+          onClick={handleClosePaymentModal}
           style={{
             position: 'fixed',
             inset: 0,
@@ -2546,6 +2572,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           }}
         >
           <div
+            onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: '#ffffff',
               borderRadius: '16px',
@@ -2564,12 +2591,20 @@ export default function CvMaker({ onBack }: CvMakerProps) {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  if (!isProcessingPayment) {
-                    setShowPaymentModal(false);
-                  }
+                aria-label="Close modal"
+                title="Close"
+                onClick={handleClosePaymentModal}
+                style={{
+                  background: '#f1f5f9',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '6px',
+                  cursor: 'pointer',
+                  color: '#475569',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2709,8 +2744,13 @@ export default function CvMaker({ onBack }: CvMakerProps) {
                   </button>
                   <button
                     type="button"
-                    disabled={isProcessingPayment}
                     onClick={() => {
+                      if (checkoutAbortRef.current) {
+                        checkoutAbortRef.current.abort();
+                        checkoutAbortRef.current = null;
+                      }
+                      setIsProcessingPayment(false);
+                      setPaymentError('');
                       setSelectedTemplateId(1);
                       setShowPaymentModal(false);
                     }}
@@ -2727,6 +2767,23 @@ export default function CvMaker({ onBack }: CvMakerProps) {
                     }}
                   >
                     Switch to Free Simple B&amp;W Template (₹0)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClosePaymentModal}
+                    style={{
+                      width: '100%',
+                      padding: '10px',
+                      backgroundColor: '#ffffff',
+                      color: '#475569',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '10px',
+                      fontSize: '12.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Close / Continue Editing
                   </button>
                 </div>
               </>
