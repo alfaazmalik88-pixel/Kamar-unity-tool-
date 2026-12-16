@@ -565,6 +565,7 @@ export function GSTInvoiceApp() {
       onError: (message) => {
         setIsProcessingPayment(false);
         setPaymentError(message);
+        showToast(message, 'error');
       },
     });
   };
