@@ -179,7 +179,10 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
         ctx.textAlign = 'center';
         ctx.fillText('Upload Your Photo', 206, 320);
         setImageSrc(demoCanvas.toDataURL('image/jpeg', 0.9));
+        ctx.clearRect(0, 0, demoCanvas.width, demoCanvas.height);
       }
+      demoCanvas.width = 0;
+      demoCanvas.height = 0;
     }
   }, [imageSrc]);
 
@@ -335,6 +338,11 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
         break;
       }
     }
+
+    // Clear temporary canvas bitmap memory after binary export
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.width = 0;
+    canvas.height = 0;
 
     setOutputBlob(finalBlob);
     setFileSizeKb(finalKb);

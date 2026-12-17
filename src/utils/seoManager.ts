@@ -141,9 +141,9 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     displayPath: CREATOR_TOOLS_SEO_DATA.stylishFont.displayPath,
   },
   blogs: {
-    title: '45 Sarkari Exam & Business Hinglish Guides 2027 | FastUtility',
+    title: '50 Sarkari Exam, Business & Creator Hinglish Guides 2027 | FastUtility',
     description:
-      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 45 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Railway photo/signature specs, DOP rules, UPI QR codes, Cash Memos, GST billing, CV & Biodata.',
+      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 50 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Railway photo/signature specs, DOP rules, UPI QR codes, Cash Memos, GST billing, CV, Biodata & Creator Tools.',
     keywords:
       'fastutility blogs 2027, viralclipai.in blogs 2027, sarkari exam photo size guide 2027, ssc dop rules hinglish 2027, upi qr code guide 2027, gst invoice rules india 2027, shadi biodata tips 2027',
     canonicalPath: '/blogs',
@@ -168,8 +168,8 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   contact: {
     title: 'Contact Us & Customer Support | FastUtility',
     description:
-      'Need help with a tool or Razorpay PDF download on FastUtility (viralclipai.in)? Contact our support team at kamarpathan0786@gmail.com.',
-    keywords: 'contact fastutility, viralclipai.in support, kamarpathan0786@gmail.com, razorpay pdf support',
+      'Need help with a tool or Razorpay PDF download on FastUtility (viralclipai.in)? Contact our support team at support@viralclipai.in.',
+    keywords: 'contact fastutility, viralclipai.in support, support@viralclipai.in, razorpay pdf support',
     canonicalPath: '/contact',
     displayPath: 'viralclipai.in/contact',
   },

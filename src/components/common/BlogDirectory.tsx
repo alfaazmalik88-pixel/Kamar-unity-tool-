@@ -159,7 +159,9 @@ export default function BlogDirectory({
                     }`}
                   >
                     <span>{meta.shortName}</span>
-                    <span className="font-mono tabular-nums text-[11px] opacity-80">(5 Blogs)</span>
+                    <span className="font-mono tabular-nums text-[11px] opacity-80">
+                      ({ALL_TOOL_BLOGS[toolKey]?.length || 0} {ALL_TOOL_BLOGS[toolKey]?.length === 1 ? 'Blog' : 'Blogs'})
+                    </span>
                   </button>
                 );
               })}
@@ -269,19 +271,19 @@ export default function BlogDirectory({
               >
                 <div className={`h-1.5 w-full ${meta.topBar}`} />
                 <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div className="space-y-3">
+                  <div className="min-w-0 space-y-3">
                     {/* Unboxed Metadata Kicker */}
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                      <div className="flex items-center gap-1.5 truncate">
-                        <span className="font-mono tabular-nums font-extrabold text-slate-700">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-slate-500 max-w-full">
+                      <div className="flex items-center gap-1.5 min-w-0 max-w-full">
+                        <span className="font-mono tabular-nums font-extrabold text-slate-700 shrink-0">
                           Blog #{String(globalPageNo).padStart(2, '0')}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className={`font-extrabold truncate ${meta.accentText}`}>
+                        <span className={`font-extrabold break-words ${meta.accentText}`}>
                           {article.category}
                         </span>
                       </div>
-                      <span className="font-mono tabular-nums text-[11px] font-bold text-emerald-700 shrink-0">
+                      <span className="font-mono tabular-nums text-[11px] font-bold text-emerald-700 break-words max-w-full whitespace-normal">
                         {article.requiredSpecs.fileSize}
                       </span>
                     </div>

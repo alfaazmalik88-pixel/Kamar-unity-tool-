@@ -110,7 +110,7 @@ export default function LegalModals({ activeModal, onClose }: LegalModalsProps) 
 
               <h3 className="font-bold text-slate-900 text-base">3. Refund Processing Timelines</h3>
               <p>
-                Eligible refund requests sent to <span className="text-[#673DE6] font-semibold">kamarpathan0786@gmail.com</span> with the payment reference ID are investigated and processed within <strong>24 to 48 banking hours</strong> back to the original payment source (UPI VPA / Bank Account).
+                Eligible refund requests sent to <span className="text-[#673DE6] font-semibold">support@viralclipai.in</span> with the payment reference ID are investigated and processed within <strong>24 to 48 banking hours</strong> back to the original payment source (UPI VPA / Bank Account).
               </p>
             </>
           )}
@@ -152,7 +152,7 @@ export default function LegalModals({ activeModal, onClose }: LegalModalsProps) 
                   <Mail className="w-5 h-5 text-[#673DE6] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="font-semibold text-slate-900 text-xs uppercase tracking-wider">Email Support</h4>
-                    <p className="text-[#673DE6] font-semibold text-sm mt-0.5">kamarpathan0786@gmail.com</p>
+                    <p className="text-[#673DE6] font-semibold text-sm mt-0.5">support@viralclipai.in</p>
                     <p className="text-[11px] text-slate-500 mt-0.5">Queries answered within 2 hours</p>
                   </div>
                 </div>
@@ -171,7 +171,7 @@ export default function LegalModals({ activeModal, onClose }: LegalModalsProps) 
                   <div>
                     <h4 className="font-semibold text-slate-900 text-xs uppercase tracking-wider">Grievance Officer</h4>
                     <p className="text-xs text-slate-700 mt-0.5 font-medium">
-                      kamarpathan0786@gmail.com
+                      support@viralclipai.in
                     </p>
                     <p className="text-[11px] text-slate-500 mt-0.5">DPDP Act Compliance Desk</p>
                   </div>

@@ -24,7 +24,7 @@ interface LegalPagesProps {
   onNavigate: (page: PageRoute) => void;
 }
 
-const SUPPORT_EMAIL = 'kamarpathan0786@gmail.com';
+const SUPPORT_EMAIL = 'support@viralclipai.in';
 
 const TRUST_NAV_LINKS: { id: LegalPageRoute; label: string; path: string }[] = [
   { id: 'about', label: 'About Us', path: '/about' },

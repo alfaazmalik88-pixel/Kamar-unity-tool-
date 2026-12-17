@@ -248,6 +248,8 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
 
         const coverDataUrl = coverCanvas.toDataURL('image/png');
         doc.addImage(coverDataUrl, 'PNG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
+        coverCanvas.width = 0;
+        coverCanvas.height = 0;
       }
 
       // Render Each Photo Page at 300 DPI Ultra-HD Resolution
@@ -338,6 +340,10 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
 
         const pageDataUrl = pageCanvas.toDataURL('image/jpeg', 0.99);
         doc.addImage(pageDataUrl, 'JPEG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
+        pageCanvas.width = 0;
+        pageCanvas.height = 0;
+        rotCanvas.width = 0;
+        rotCanvas.height = 0;
       }
 
       const safeFilename =

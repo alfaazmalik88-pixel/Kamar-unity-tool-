@@ -235,13 +235,13 @@ export default function SeoSection({ data, onNavigate, onScrollToTool }: SeoSect
                   key={blog.id}
                   className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/90 hover:border-sky-600/60 flex flex-col justify-between transition-all group"
                 >
-                  <div className="space-y-2">
+                  <div className="min-w-0 space-y-2">
                     {/* Unboxed Metadata Line */}
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
-                      <span className="font-extrabold text-sky-700 truncate">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-slate-500 max-w-full">
+                      <span className="font-extrabold text-sky-700 break-words max-w-full">
                         Blog #{String(globalPageNo).padStart(2, '0')} · {blog.category}
                       </span>
-                      <span className="font-mono tabular-nums text-emerald-700 font-bold shrink-0">
+                      <span className="font-mono tabular-nums text-emerald-700 font-bold break-words max-w-full whitespace-normal">
                         {blog.requiredSpecs.fileSize}
                       </span>
                     </div>

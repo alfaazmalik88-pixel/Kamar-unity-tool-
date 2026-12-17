@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { jsPDF } from 'jspdf';
 import { exportHighResolutionPdf } from '../../utils/pdfExportEngine';
 import {
   Receipt,
@@ -99,8 +100,8 @@ const SEO_DATA: SeoSectionData = {
 interface CashMemoItem {
   id: string;
   name: string;
-  qty: number;
-  rate: number;
+  qty: number | string;
+  rate: number | string;
 }
 
 interface CashMemoReceiptMakerProps {
@@ -131,13 +132,29 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
     return localStorage.getItem('smart_hub_memo_shop_tagline') || 'Wholesale & Retail • Quality Guaranteed';
   });
 
+  const getTodayLocalIso = () => {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  const formatDateDDMMYYYY = (dateStr: string) => {
+    if (!dateStr) return '';
+    const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (isoMatch) {
+      return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+    }
+    return dateStr;
+  };
+
   // Receipt Meta
   const [receiptNo, setReceiptNo] = useState<string>(() => {
     return localStorage.getItem('smart_hub_memo_no') || 'CM-2026-1042';
   });
   const [receiptDate, setReceiptDate] = useState<string>(() => {
-    const today = new Date();
-    return today.toISOString().split('T')[0];
+    return getTodayLocalIso();
   });
   const [paymentMode, setPaymentMode] = useState<string>('Cash');
 
@@ -168,12 +185,56 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
   });
 
   // Discount
-  const [discountAmount, setDiscountAmount] = useState<number>(() => {
-    return Number(localStorage.getItem('smart_hub_memo_discount')) || 50;
+  const [discountAmount, setDiscountAmount] = useState<number | string>(() => {
+    const savedDiscount = localStorage.getItem('smart_hub_memo_discount');
+    return savedDiscount !== null ? savedDiscount : 50;
   });
 
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
   const printAreaRef = useRef<HTMLDivElement | null>(null);
+  const previewOuterRef = useRef<HTMLDivElement | null>(null);
+  const [previewScale, setPreviewScale] = useState<number>(1);
+  const [sheetHeight, setSheetHeight] = useState<number>(1123);
+
+  const updatePreviewScale = useCallback(() => {
+    if (!previewOuterRef.current || layoutMode !== 'a4') {
+      setPreviewScale(1);
+      return;
+    }
+    const available = Math.max(240, previewOuterRef.current.clientWidth - 20);
+    setPreviewScale(available < 794 ? available / 794 : 1);
+    if (printAreaRef.current) {
+      setSheetHeight(Math.max(1123, printAreaRef.current.scrollHeight || 1123));
+    }
+  }, [layoutMode]);
+
+  useEffect(() => {
+    updatePreviewScale();
+    window.addEventListener('resize', updatePreviewScale);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => updatePreviewScale());
+      if (previewOuterRef.current) ro.observe(previewOuterRef.current);
+      if (printAreaRef.current) ro.observe(printAreaRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', updatePreviewScale);
+      if (ro) ro.disconnect();
+    };
+  }, [
+    updatePreviewScale,
+    items,
+    shopName,
+    shopAddress,
+    shopPhone,
+    shopTagline,
+    discountAmount,
+    receiptNo,
+    customerName,
+    customerPhone,
+    paymentMode,
+    receiptDate,
+  ]);
 
   // Persistence
   useEffect(() => {
@@ -201,8 +262,12 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
   ]);
 
   // Calculations
-  const subtotal = items.reduce((sum, item) => sum + item.qty * item.rate, 0);
-  const grandTotal = Math.max(0, subtotal - discountAmount);
+  const numericDiscount = Math.max(0, Number(discountAmount) || 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + (Number(item.qty) || 0) * (Number(item.rate) || 0),
+    0
+  );
+  const grandTotal = Math.max(0, subtotal - numericDiscount);
 
   // Helper: Numbers to Words (Indian Numbering Format)
   function numberToWordsINR(num: number): string {
@@ -287,6 +352,114 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  // Clean white-page vector PDF fallback if canvas export fails on any device
+  const downloadCleanWhiteVectorPdf = () => {
+    const isThermal = layoutMode === 'thermal';
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: isThermal ? [80, 200] : 'a4',
+      compress: true,
+    });
+    const pageW = isThermal ? 80 : 210;
+    const margin = isThermal ? 5 : 14;
+    const usableW = pageW - margin * 2;
+    let y = isThermal ? 8 : 16;
+
+    pdf.setFillColor(255, 255, 255);
+    pdf.rect(0, 0, pageW, isThermal ? 200 : 297, 'F');
+
+    pdf.setTextColor(15, 23, 42);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(isThermal ? 11 : 16);
+    pdf.text((shopName || 'CASH MEMO / BILL').toUpperCase(), pageW / 2, y, { align: 'center' });
+    y += isThermal ? 4.5 : 6;
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(isThermal ? 7.5 : 9.5);
+    pdf.setTextColor(71, 85, 105);
+    if (shopTagline) {
+      pdf.text(shopTagline, pageW / 2, y, { align: 'center' });
+      y += 4;
+    }
+    if (shopAddress) {
+      const addrLines = pdf.splitTextToSize(shopAddress, usableW);
+      pdf.text(addrLines, pageW / 2, y, { align: 'center' });
+      y += addrLines.length * 4;
+    }
+    pdf.setTextColor(15, 23, 42);
+    pdf.setFont('helvetica', 'bold');
+    pdf.text(`Ph: ${shopPhone}`, pageW / 2, y, { align: 'center' });
+    y += 5;
+
+    pdf.setDrawColor(30, 41, 59);
+    pdf.setLineWidth(0.5);
+    pdf.line(margin, y, pageW - margin, y);
+    y += 5;
+
+    pdf.setFontSize(isThermal ? 7.5 : 9.5);
+    pdf.text(`Bill No: ${receiptNo}`, margin, y);
+    pdf.text(`Date: ${formatDateDDMMYYYY(receiptDate)}`, pageW - margin, y, { align: 'right' });
+    y += 4.5;
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(`Customer: ${customerName || 'Walk-in Cash Customer'}`, margin, y);
+    pdf.text(`Mode: ${paymentMode}`, pageW - margin, y, { align: 'right' });
+    y += 4.5;
+
+    pdf.setDrawColor(148, 163, 184);
+    pdf.line(margin, y, pageW - margin, y);
+    y += 5;
+
+    pdf.setFont('helvetica', 'bold');
+    pdf.text('Item', margin, y);
+    pdf.text('Qty', margin + usableW * 0.56, y, { align: 'center' });
+    pdf.text('Rate', margin + usableW * 0.76, y, { align: 'right' });
+    pdf.text('Total', pageW - margin, y, { align: 'right' });
+    y += 3;
+    pdf.line(margin, y, pageW - margin, y);
+    y += 4.5;
+
+    pdf.setFont('helvetica', 'normal');
+    items.forEach((item) => {
+      const q = Number(item.qty) || 0;
+      const r = Number(item.rate) || 0;
+      const lineName = (item.name || 'Item').slice(0, isThermal ? 22 : 42);
+      pdf.text(lineName, margin, y);
+      pdf.text(String(q), margin + usableW * 0.56, y, { align: 'center' });
+      pdf.text(`Rs.${r}`, margin + usableW * 0.76, y, { align: 'right' });
+      pdf.text(`Rs.${q * r}`, pageW - margin, y, { align: 'right' });
+      y += 5;
+    });
+
+    y += 1;
+    pdf.setDrawColor(30, 41, 59);
+    pdf.line(margin, y, pageW - margin, y);
+    y += 5;
+
+    pdf.text('Subtotal:', margin, y);
+    pdf.text(`Rs.${subtotal.toFixed(2)}`, pageW - margin, y, { align: 'right' });
+    y += 4.5;
+
+    if (numericDiscount > 0) {
+      pdf.text('Discount:', margin, y);
+      pdf.text(`-Rs.${numericDiscount.toFixed(2)}`, pageW - margin, y, { align: 'right' });
+      y += 4.5;
+    }
+
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(isThermal ? 9.5 : 12);
+    pdf.text('GRAND TOTAL:', margin, y);
+    pdf.text(`Rs.${grandTotal.toFixed(2)}`, pageW - margin, y, { align: 'right' });
+    y += 6;
+
+    pdf.setFont('helvetica', 'italic');
+    pdf.setFontSize(isThermal ? 7 : 8.5);
+    const wordsLines = pdf.splitTextToSize(`In Words: ${numberToWordsINR(grandTotal)}`, usableW);
+    pdf.text(wordsLines, margin, y);
+
+    pdf.save(`cash-memo-${receiptNo || 'receipt'}.pdf`);
+  };
+
   // Download PDF via Ultra-HD Lossless PDF Engine
   const handleDownloadPdf = async () => {
     if (!printAreaRef.current) return;
@@ -303,7 +476,7 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
         fitSinglePageA4: !isThermal,
       });
     } catch {
-      window.print();
+      downloadCleanWhiteVectorPdf();
     } finally {
       setIsGeneratingPdf(false);
     }
@@ -313,16 +486,18 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
   const handleShareWhatsApp = () => {
     let msg = `*CASH MEMO / BILL ESTIMATE*\n`;
     msg += `*${shopName}*\n`;
-    msg += `Bill No: ${receiptNo} | Date: ${receiptDate}\n`;
+    msg += `Bill No: ${receiptNo} | Date: ${formatDateDDMMYYYY(receiptDate)}\n`;
     msg += `Customer: ${customerName}\n`;
     msg += `--------------------------------\n`;
     items.forEach((item, index) => {
-      msg += `${index + 1}. ${item.name} (${item.qty} x ₹${item.rate}) = ₹${item.qty * item.rate}\n`;
+      const q = Number(item.qty) || 0;
+      const r = Number(item.rate) || 0;
+      msg += `${index + 1}. ${item.name} (${q} x ₹${r}) = ₹${q * r}\n`;
     });
     msg += `--------------------------------\n`;
     msg += `Subtotal: ₹${subtotal}\n`;
-    if (discountAmount > 0) {
-      msg += `Discount: -₹${discountAmount}\n`;
+    if (numericDiscount > 0) {
+      msg += `Discount: -₹${numericDiscount}\n`;
     }
     msg += `*Net Grand Total: ₹${grandTotal}*\n`;
     msg += `(${numberToWordsINR(grandTotal)})\n`;
@@ -339,8 +514,8 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
   return (
     <div className="space-y-8">
       {/* Tool Header Card */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 shadow-2xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 shadow-2xl print:!bg-white print:!border-0 print:!p-0 print:!shadow-none">
+        <div className="no-print flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -383,12 +558,14 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
         </div>
 
         {/* Top Ad Slot */}
-        <AdSlot format="horizontal" slotId="memo-top-banner" />
+        <div className="no-print">
+          <AdSlot format="horizontal" slotId="memo-top-banner" />
+        </div>
 
         {/* Main 2-Column Interface: Left Form Controls, Right Live Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 print:!block print:!mt-0">
           {/* Left Column: Form Details & Items */}
-          <div className="lg:col-span-6 space-y-4">
+          <div className="no-print lg:col-span-6 space-y-4">
             {/* Shop Details */}
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400">
@@ -466,7 +643,9 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">Date</label>
+                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                    Date ({formatDateDDMMYYYY(receiptDate)})
+                  </label>
                   <input
                     type="date"
                     value={receiptDate}
@@ -539,53 +718,90 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
               </div>
 
               <div className="space-y-2">
-                {items.map((item, index) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs"
-                  >
-                    <span className="font-mono text-slate-500 font-bold w-4 text-center">
-                      {index + 1}
-                    </span>
-                    <input
-                      type="text"
-                      placeholder="Item Description"
-                      value={item.name}
-                      onChange={(e) => handleUpdateItem(item.id, 'name', e.target.value)}
-                      className="flex-1 px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-medium"
-                    />
-                    <div className="flex items-center gap-1 w-20">
-                      <input
-                        type="number"
-                        min={1}
-                        value={item.qty}
-                        onChange={(e) => handleUpdateItem(item.id, 'qty', Math.max(1, Number(e.target.value)))}
-                        className="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center"
-                      />
-                    </div>
-                    <div className="flex items-center gap-1 w-24">
-                      <span className="text-slate-500">₹</span>
-                      <input
-                        type="number"
-                        min={0}
-                        value={item.rate}
-                        onChange={(e) => handleUpdateItem(item.id, 'rate', Number(e.target.value))}
-                        className="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-mono"
-                      />
-                    </div>
-                    <span className="w-20 text-right font-mono font-bold text-emerald-400">
-                      ₹{item.qty * item.rate}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteItem(item.id)}
-                      className="p-1 rounded text-slate-500 hover:text-rose-400 transition-colors"
-                      title="Remove item"
+                {items.map((item, index) => {
+                  const rowQty = Number(item.qty) || 0;
+                  const rowRate = Number(item.rate) || 0;
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
+                      <span className="font-mono text-slate-500 font-bold w-4 text-center">
+                        {index + 1}
+                      </span>
+                      <input
+                        type="text"
+                        placeholder="Item Description"
+                        value={item.name}
+                        onChange={(e) => handleUpdateItem(item.id, 'name', e.target.value)}
+                        className="flex-1 min-w-[140px] px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-medium"
+                      />
+                      <div className="flex items-center gap-1 w-16 sm:w-20">
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          placeholder="Qty"
+                          value={item.qty}
+                          onChange={(e) => {
+                            const raw = e.target.value
+                              .replace(/[^0-9.]/g, '')
+                              .replace(/^0+(?=\d)/, '');
+                            handleUpdateItem(item.id, 'qty', raw);
+                          }}
+                          onBlur={() => {
+                            const parsed = Number(item.qty);
+                            handleUpdateItem(
+                              item.id,
+                              'qty',
+                              !Number.isFinite(parsed) || parsed <= 0 ? 1 : parsed
+                            );
+                          }}
+                          className="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center"
+                        />
+                      </div>
+                      <div className="flex items-center gap-1 w-24">
+                        <span className="text-slate-500">₹</span>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          placeholder="0"
+                          value={item.rate}
+                          onFocus={() => {
+                            if (item.rate === 0 || item.rate === '0') {
+                              handleUpdateItem(item.id, 'rate', '');
+                            }
+                          }}
+                          onChange={(e) => {
+                            const raw = e.target.value
+                              .replace(/[^0-9.]/g, '')
+                              .replace(/^0+(?=\d)/, '');
+                            handleUpdateItem(item.id, 'rate', raw);
+                          }}
+                          onBlur={() => {
+                            const parsed = Number(item.rate);
+                            handleUpdateItem(
+                              item.id,
+                              'rate',
+                              !Number.isFinite(parsed) || parsed < 0 ? 0 : parsed
+                            );
+                          }}
+                          className="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-mono"
+                        />
+                      </div>
+                      <span className="w-20 text-right font-mono font-bold text-emerald-400">
+                        ₹{rowQty * rowRate}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteItem(item.id)}
+                        className="p-1 rounded text-slate-500 hover:text-rose-400 transition-colors"
+                        title="Remove item"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Discount Input */}
@@ -594,10 +810,25 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                 <div className="flex items-center gap-1 w-28">
                   <span className="text-slate-500">₹</span>
                   <input
-                    type="number"
-                    min={0}
+                    type="text"
+                    inputMode="decimal"
+                    placeholder="0"
                     value={discountAmount}
-                    onChange={(e) => setDiscountAmount(Math.max(0, Number(e.target.value)))}
+                    onFocus={() => {
+                      if (discountAmount === 0 || discountAmount === '0') {
+                        setDiscountAmount('');
+                      }
+                    }}
+                    onChange={(e) => {
+                      const raw = e.target.value
+                        .replace(/[^0-9.]/g, '')
+                        .replace(/^0+(?=\d)/, '');
+                      setDiscountAmount(raw);
+                    }}
+                    onBlur={() => {
+                      const parsed = Number(discountAmount);
+                      setDiscountAmount(!Number.isFinite(parsed) || parsed < 0 ? 0 : parsed);
+                    }}
                     className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white font-mono text-right"
                   />
                 </div>
@@ -608,108 +839,529 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
           {/* Right Column: Live Printable Preview (A4 or Thermal) */}
           <div className="lg:col-span-6 flex flex-col items-center">
             {/* Live Document Preview Card */}
-            <div className="w-full flex justify-center overflow-x-auto p-2.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner">
-              <div
-                ref={printAreaRef}
-                className={`bg-white text-slate-900 shadow-2xl transition-all a4-print-sheet ${
-                  layoutMode === 'thermal'
-                    ? 'w-full max-w-[320px] p-4 sm:p-5 font-mono text-[11px] border border-slate-300'
-                    : 'w-full max-w-[480px] p-4 sm:p-6 text-xs border border-slate-300 rounded-lg'
-                }`}
-              >
-                {/* Header */}
-                <div className="text-center pb-3 border-b-2 border-slate-800 mb-3">
-                  <h2 className="font-black text-base uppercase tracking-tight text-slate-950">
-                    {shopName || 'CASH MEMO / BILL'}
-                  </h2>
-                  {shopTagline && <p className="text-[10px] text-slate-600 font-medium">{shopTagline}</p>}
-                  <p className="text-[10px] text-slate-700 mt-0.5">{shopAddress}</p>
-                  <p className="text-[10px] text-slate-900 font-bold font-mono">Ph: {shopPhone}</p>
-                  <div className="inline-block mt-1 px-2 py-0.5 bg-slate-900 text-white text-[9px] font-bold tracking-widest uppercase">
-                    ESTIMATE / CASH MEMO
+            <div
+              ref={previewOuterRef}
+              className="w-full flex justify-center overflow-hidden p-2.5 sm:p-4 rounded-2xl bg-slate-950 border border-slate-800 shadow-inner print:!bg-white print:!border-0 print:!p-0 print:!shadow-none a4-preview-outer"
+            >
+              {layoutMode === 'a4' ? (
+                <div
+                  style={{
+                    width: `${Math.round(794 * previewScale)}px`,
+                    height: `${Math.round(sheetHeight * previewScale)}px`,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div
+                    className="a4-preview-scaler"
+                    style={{
+                      width: '794px',
+                      minWidth: '794px',
+                      transform: previewScale < 1 ? `scale(${previewScale})` : 'none',
+                      transformOrigin: 'top left',
+                    }}
+                  >
+                    <div
+                      ref={printAreaRef}
+                      className="a4-print-sheet"
+                      style={{
+                        width: '794px',
+                        minWidth: '794px',
+                        minHeight: '1123px',
+                        padding: '44px 48px',
+                        backgroundColor: '#ffffff',
+                        color: '#0f172a',
+                        border: '1px solid #cbd5e1',
+                        boxSizing: 'border-box',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                      }}
+                    >
+                      <div>
+                        {/* Header */}
+                        <div
+                          style={{
+                            borderBottom: '2px solid #0f172a',
+                            paddingBottom: '18px',
+                            marginBottom: '18px',
+                            textAlign: 'center',
+                          }}
+                        >
+                          <h2
+                            style={{
+                              color: '#020617',
+                              fontSize: '24px',
+                              fontWeight: 800,
+                              lineHeight: 1.25,
+                              textTransform: 'uppercase',
+                              margin: 0,
+                              overflowWrap: 'anywhere',
+                            }}
+                          >
+                            {shopName || 'CASH MEMO / BILL'}
+                          </h2>
+                          {shopTagline && (
+                            <p
+                              style={{
+                                color: '#475569',
+                                fontSize: '13px',
+                                fontWeight: 500,
+                                lineHeight: 1.4,
+                                marginTop: '5px',
+                                marginBottom: 0,
+                              }}
+                            >
+                              {shopTagline}
+                            </p>
+                          )}
+                          {shopAddress && (
+                            <p
+                              style={{
+                                color: '#334155',
+                                fontSize: '12.5px',
+                                lineHeight: 1.45,
+                                marginTop: '4px',
+                                marginBottom: 0,
+                              }}
+                            >
+                              {shopAddress}
+                            </p>
+                          )}
+                          <p
+                            className="font-mono"
+                            style={{
+                              color: '#0f172a',
+                              fontSize: '13px',
+                              fontWeight: 700,
+                              lineHeight: 1.4,
+                              marginTop: '6px',
+                              marginBottom: 0,
+                            }}
+                          >
+                            Ph: {shopPhone}
+                          </p>
+                          <div
+                            style={{
+                              marginTop: '10px',
+                              textAlign: 'center',
+                              color: '#0f172a',
+                              fontSize: '12px',
+                              fontWeight: 800,
+                              letterSpacing: '1px',
+                              lineHeight: 1.3,
+                              textTransform: 'uppercase',
+                            }}
+                          >
+                            ESTIMATE / CASH MEMO
+                          </div>
+                        </div>
+
+                        {/* Meta Details */}
+                        <div
+                          style={{
+                            borderBottom: '1.5px dashed #94a3b8',
+                            color: '#0f172a',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'flex-start',
+                            gap: '16px',
+                            paddingBottom: '14px',
+                            marginBottom: '16px',
+                            fontSize: '13px',
+                            lineHeight: 1.65,
+                          }}
+                        >
+                          <div style={{ flex: 1 }}>
+                            <div>
+                              <strong>Bill No:</strong> {receiptNo}
+                            </div>
+                            <div>
+                              <strong>Customer:</strong> {customerName || 'Walk-in Cash Customer'}
+                            </div>
+                            {customerPhone && (
+                              <div>
+                                <strong>Mobile:</strong> {customerPhone}
+                              </div>
+                            )}
+                          </div>
+                          <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                            <div>
+                              <strong>Date:</strong> {formatDateDDMMYYYY(receiptDate)}
+                            </div>
+                            <div>
+                              <strong>Mode:</strong> {paymentMode}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Items Table */}
+                        <table
+                          className="w-full text-left border-collapse table-fixed"
+                          style={{ color: '#0f172a', marginBottom: '18px' }}
+                        >
+                          <colgroup>
+                            <col style={{ width: '7%' }} />
+                            <col style={{ width: '45%' }} />
+                            <col style={{ width: '12%' }} />
+                            <col style={{ width: '18%' }} />
+                            <col style={{ width: '18%' }} />
+                          </colgroup>
+                          <thead>
+                            <tr
+                              style={{
+                                backgroundColor: '#f1f5f9',
+                                borderTop: '1.5px solid #0f172a',
+                                borderBottom: '1.5px solid #0f172a',
+                                fontSize: '12px',
+                                fontWeight: 800,
+                                textTransform: 'uppercase',
+                              }}
+                            >
+                              <th style={{ padding: '8px 6px 11px', textAlign: 'center', lineHeight: 1.2 }}>#</th>
+                              <th style={{ padding: '8px 8px 11px', lineHeight: 1.2 }}>Item Description</th>
+                              <th style={{ padding: '8px 6px 11px', textAlign: 'center', lineHeight: 1.2 }}>Qty</th>
+                              <th style={{ padding: '8px 8px 11px', textAlign: 'right', lineHeight: 1.2 }}>Rate</th>
+                              <th style={{ padding: '8px 8px 11px', textAlign: 'right', lineHeight: 1.2 }}>Total</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {items.map((item, idx) => {
+                              const rowQty = Number(item.qty) || 0;
+                              const rowRate = Number(item.rate) || 0;
+                              return (
+                                <tr
+                                  key={item.id || idx}
+                                  style={{
+                                    borderBottom: '1px solid #cbd5e1',
+                                    fontSize: '13px',
+                                    lineHeight: 1.45,
+                                  }}
+                                >
+                                  <td
+                                    style={{
+                                      padding: '10px 6px',
+                                      textAlign: 'center',
+                                      color: '#475569',
+                                    }}
+                                  >
+                                    {idx + 1}
+                                  </td>
+                                  <td
+                                    style={{
+                                      padding: '10px 8px',
+                                      fontWeight: 600,
+                                      overflowWrap: 'anywhere',
+                                      wordBreak: 'break-word',
+                                    }}
+                                  >
+                                    {item.name || '—'}
+                                  </td>
+                                  <td
+                                    className="font-mono"
+                                    style={{ padding: '10px 6px', textAlign: 'center' }}
+                                  >
+                                    {rowQty}
+                                  </td>
+                                  <td
+                                    className="font-mono"
+                                    style={{ padding: '10px 8px', textAlign: 'right' }}
+                                  >
+                                    ₹{rowRate}
+                                  </td>
+                                  <td
+                                    className="font-mono"
+                                    style={{
+                                      padding: '10px 8px',
+                                      textAlign: 'right',
+                                      fontWeight: 700,
+                                    }}
+                                  >
+                                    ₹{rowQty * rowRate}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+
+                        {/* Totals Section */}
+                        <div
+                          style={{
+                            borderTop: '2px solid #0f172a',
+                            paddingTop: '14px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '6px',
+                            fontSize: '14px',
+                          }}
+                        >
+                          <div
+                            style={{
+                              color: '#334155',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <span>Subtotal:</span>
+                            <span className="font-mono" style={{ fontWeight: 700 }}>
+                              ₹{subtotal.toFixed(2)}
+                            </span>
+                          </div>
+                          {numericDiscount > 0 && (
+                            <div
+                              style={{
+                                color: '#047857',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                fontWeight: 600,
+                              }}
+                            >
+                              <span>Discount Deduction:</span>
+                              <span className="font-mono">-₹{numericDiscount.toFixed(2)}</span>
+                            </div>
+                          )}
+                          <div
+                            style={{
+                              color: '#020617',
+                              borderTop: '1.5px dashed #94a3b8',
+                              paddingTop: '10px',
+                              marginTop: '4px',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              fontSize: '18px',
+                              fontWeight: 900,
+                            }}
+                          >
+                            <span>GRAND TOTAL:</span>
+                            <span className="font-mono">₹{grandTotal.toFixed(2)}</span>
+                          </div>
+                        </div>
+
+                        {/* Amount in Words */}
+                        <div
+                          style={{
+                            backgroundColor: '#f8fafc',
+                            border: '1px solid #cbd5e1',
+                            color: '#334155',
+                            marginTop: '16px',
+                            padding: '8px 14px 12px',
+                            borderRadius: '6px',
+                            fontSize: '12.5px',
+                            fontStyle: 'italic',
+                            lineHeight: 1.35,
+                          }}
+                        >
+                          <strong>In Words:</strong> {numberToWordsINR(grandTotal)}
+                        </div>
+                      </div>
+
+                      {/* Footer Signature Anchored at Bottom of A4 */}
+                      <div
+                        style={{
+                          borderTop: '1px solid #cbd5e1',
+                          color: '#64748b',
+                          marginTop: '36px',
+                          paddingTop: '24px',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'flex-end',
+                          fontSize: '12px',
+                        }}
+                      >
+                        <div>
+                          <div>Goods once sold cannot be returned.</div>
+                          <div style={{ marginTop: '3px', color: '#475569', fontWeight: 600 }}>
+                            Thank you for your business!
+                          </div>
+                        </div>
+                        <div
+                          style={{
+                            color: '#0f172a',
+                            textAlign: 'center',
+                            fontWeight: 700,
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          <div
+                            style={{
+                              height: '38px',
+                              borderBottom: '1px solid #94a3b8',
+                              width: '160px',
+                              marginBottom: '6px',
+                            }}
+                          />
+                          Authorized Signatory
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-
-                {/* Meta details */}
-                <div className="flex justify-between border-b border-dashed border-slate-400 pb-2 mb-2 text-[10px]">
-                  <div>
-                    <div>
-                      <strong>Bill No:</strong> {receiptNo}
-                    </div>
-                    <div>
-                      <strong>Customer:</strong> {customerName || 'Walk-in Cash Customer'}
+              ) : (
+                <div
+                  ref={printAreaRef}
+                  style={{
+                    backgroundColor: '#ffffff',
+                    color: '#0f172a',
+                    borderColor: '#cbd5e1',
+                    width: '100%',
+                    maxWidth: '320px',
+                    padding: '18px',
+                    boxSizing: 'border-box',
+                  }}
+                  className="shadow-2xl a4-print-sheet font-mono text-[11px] border"
+                >
+                  {/* Header */}
+                  <div
+                    style={{ borderBottom: '2px solid #1e293b', paddingBottom: '12px', marginBottom: '10px' }}
+                    className="text-center"
+                  >
+                    <h2
+                      style={{ color: '#020617', lineHeight: 1.25 }}
+                      className="font-black text-sm uppercase"
+                    >
+                      {shopName || 'CASH MEMO / BILL'}
+                    </h2>
+                    {shopTagline && (
+                      <p style={{ color: '#475569', marginTop: '3px' }} className="text-[10px] font-medium">
+                        {shopTagline}
+                      </p>
+                    )}
+                    <p style={{ color: '#334155', marginTop: '3px', overflowWrap: 'anywhere' }} className="text-[10px] break-words">
+                      {shopAddress}
+                    </p>
+                    <p style={{ color: '#0f172a', marginTop: '4px' }} className="text-[10px] font-bold font-mono">
+                      Ph: {shopPhone}
+                    </p>
+                    <div
+                      style={{
+                        marginTop: '6px',
+                        textAlign: 'center',
+                        color: '#0f172a',
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        letterSpacing: '0.8px',
+                        lineHeight: 1.3,
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      ESTIMATE / CASH MEMO
                     </div>
                   </div>
-                  <div className="text-right">
+
+                  {/* Meta details */}
+                  <div
+                    style={{ borderBottom: '1px dashed #94a3b8', color: '#0f172a' }}
+                    className="flex justify-between gap-2 pb-2 mb-2 text-[10px]"
+                  >
                     <div>
-                      <strong>Date:</strong> {receiptDate}
+                      <div>
+                        <strong>Bill No:</strong> {receiptNo}
+                      </div>
+                      <div>
+                        <strong>Customer:</strong> {customerName || 'Walk-in Cash Customer'}
+                      </div>
                     </div>
-                    <div>
-                      <strong>Mode:</strong> {paymentMode}
+                    <div className="text-right whitespace-nowrap">
+                      <div>
+                        <strong>Date:</strong> {formatDateDDMMYYYY(receiptDate)}
+                      </div>
+                      <div>
+                        <strong>Mode:</strong> {paymentMode}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Items Table */}
-                <table className="w-full text-left my-2 border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-800 text-[10px] font-bold uppercase">
-                      <th className="py-1">Item</th>
-                      <th className="text-center py-1">Qty</th>
-                      <th className="text-right py-1">Rate</th>
-                      <th className="text-right py-1">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {items.map((item, idx) => (
-                      <tr key={idx} className="text-[10px]">
-                        <td className="py-1.5 pr-1 font-medium">{item.name}</td>
-                        <td className="text-center py-1.5">{item.qty}</td>
-                        <td className="text-right py-1.5 font-mono">₹{item.rate}</td>
-                        <td className="text-right py-1.5 font-mono font-bold">
-                          ₹{item.qty * item.rate}
-                        </td>
+                  {/* Items Table */}
+                  <table className="w-full text-left my-2 border-collapse table-fixed" style={{ color: '#0f172a' }}>
+                    <colgroup>
+                      <col style={{ width: '44%' }} />
+                      <col style={{ width: '14%' }} />
+                      <col style={{ width: '20%' }} />
+                      <col style={{ width: '22%' }} />
+                    </colgroup>
+                    <thead>
+                      <tr
+                        style={{ borderBottom: '1px solid #1e293b' }}
+                        className="text-[10px] font-bold uppercase"
+                      >
+                        <th className="py-1">Item</th>
+                        <th className="text-center py-1">Qty</th>
+                        <th className="text-right py-1">Rate</th>
+                        <th className="text-right py-1">Total</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {items.map((item, idx) => {
+                        const rowQty = Number(item.qty) || 0;
+                        const rowRate = Number(item.rate) || 0;
+                        return (
+                          <tr
+                            key={item.id || idx}
+                            style={{ borderBottom: '1px solid #e2e8f0' }}
+                            className="text-[10px]"
+                          >
+                            <td className="py-1.5 pr-1 font-medium break-words">{item.name || '—'}</td>
+                            <td className="text-center py-1.5">{rowQty}</td>
+                            <td className="text-right py-1.5 font-mono">₹{rowRate}</td>
+                            <td className="text-right py-1.5 font-mono font-bold">
+                              ₹{rowQty * rowRate}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
 
-                {/* Totals Section */}
-                <div className="border-t-2 border-slate-800 pt-2 space-y-1 text-[11px]">
-                  <div className="flex justify-between text-slate-700">
-                    <span>Subtotal:</span>
-                    <span className="font-mono font-bold">₹{subtotal.toFixed(2)}</span>
-                  </div>
-                  {discountAmount > 0 && (
-                    <div className="flex justify-between text-emerald-700 font-semibold">
-                      <span>Discount Deduction:</span>
-                      <span className="font-mono">-₹{discountAmount.toFixed(2)}</span>
+                  {/* Totals Section */}
+                  <div style={{ borderTop: '2px solid #1e293b' }} className="pt-2 space-y-1 text-[11px]">
+                    <div style={{ color: '#334155' }} className="flex justify-between">
+                      <span>Subtotal:</span>
+                      <span className="font-mono font-bold">₹{subtotal.toFixed(2)}</span>
                     </div>
-                  )}
-                  <div className="flex justify-between text-sm font-black text-slate-950 border-t border-dashed border-slate-400 pt-1">
-                    <span>GRAND TOTAL:</span>
-                    <span className="font-mono">₹{grandTotal.toFixed(2)}</span>
+                    {numericDiscount > 0 && (
+                      <div style={{ color: '#047857' }} className="flex justify-between font-semibold">
+                        <span>Discount Deduction:</span>
+                        <span className="font-mono">-₹{numericDiscount.toFixed(2)}</span>
+                      </div>
+                    )}
+                    <div
+                      style={{ color: '#020617', borderTop: '1px dashed #94a3b8' }}
+                      className="flex justify-between text-xs font-black pt-1"
+                    >
+                      <span>GRAND TOTAL:</span>
+                      <span className="font-mono">₹{grandTotal.toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  {/* Amount in Words */}
+                  <div
+                    style={{
+                      backgroundColor: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      color: '#334155',
+                    }}
+                    className="mt-2 p-2 rounded text-[9.5px] italic"
+                  >
+                    <strong>In Words:</strong> {numberToWordsINR(grandTotal)}
+                  </div>
+
+                  {/* Footer Signature */}
+                  <div
+                    style={{ borderTop: '1px solid #cbd5e1', color: '#64748b' }}
+                    className="mt-4 pt-3 flex justify-between items-end text-[9px]"
+                  >
+                    <span>Goods once sold cannot be returned</span>
+                    <div style={{ color: '#1e293b' }} className="text-center font-bold whitespace-nowrap">
+                      <div className="h-6" />
+                      Authorized Signatory
+                    </div>
                   </div>
                 </div>
-
-                {/* Amount in Words */}
-                <div className="mt-2 p-2 bg-slate-50 border border-slate-200 rounded text-[9.5px] italic text-slate-700">
-                  <strong>In Words:</strong> {numberToWordsINR(grandTotal)}
-                </div>
-
-                {/* Footer Signature */}
-                <div className="mt-4 pt-3 border-t border-slate-300 flex justify-between items-end text-[9px] text-slate-500">
-                  <span>Goods once sold cannot be returned</span>
-                  <div className="text-center font-bold text-slate-800">
-                    <div className="h-6" />
-                    Authorized Signatory
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Actions Bar */}
-            <div className="w-full mt-4 space-y-2">
+            <div className="no-print w-full mt-4 space-y-2">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"

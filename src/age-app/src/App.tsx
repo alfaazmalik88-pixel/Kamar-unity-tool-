@@ -485,6 +485,8 @@ export default function App() {
   const [selectedExam, setSelectedExam] = useState<string | null>(null);
   const [minAgeRequirement, setMinAgeRequirement] = useState<number>(18);
   const [baseMaxAge, setBaseMaxAge] = useState<number>(25); // Standard general upper age (e.g. 18-25 or 18-27)
+  const [minAgeInput, setMinAgeInput] = useState<string>("18");
+  const [maxAgeInput, setMaxAgeInput] = useState<string>("25");
   const [showCriteriaCustomize, setShowCriteriaCustomize] = useState<boolean>(false);
 
   const [error, setError] = useState<string | null>(null);
@@ -618,6 +620,8 @@ export default function App() {
     setTYear(exam.cutoffYear);
     setMinAgeRequirement(exam.minAge);
     setBaseMaxAge(exam.baseMaxAge);
+    setMinAgeInput(String(exam.minAge));
+    setMaxAgeInput(String(exam.baseMaxAge));
     setError(null);
     if (result && bDay && bMonth && bYear) {
       const { res, err } = calculateAgeInternal(
@@ -641,6 +645,8 @@ export default function App() {
     setTYear(initYear);
     setMinAgeRequirement(18);
     setBaseMaxAge(25);
+    setMinAgeInput("18");
+    setMaxAgeInput("25");
     if (result && bDay && bMonth && bYear) {
       const { res, err } = calculateAgeInternal(
         initDay,
@@ -797,6 +803,8 @@ Online Age Calculator: https://onlineagecalculator.app`;
     setSelectedExam(null);
     setMinAgeRequirement(18);
     setBaseMaxAge(25);
+    setMinAgeInput("18");
+    setMaxAgeInput("25");
     setError(null);
     setResult(null);
   };
@@ -1377,22 +1385,56 @@ Online Age Calculator: https://onlineagecalculator.app`;
                 <div>
                   <span className="text-slate-600 block mb-1">न्यूनतम उम्र (Min):</span>
                   <input
-                    type="number"
-                    min="14"
-                    max="35"
-                    value={minAgeRequirement}
-                    onChange={(e) => setMinAgeRequirement(Number(e.target.value) || 18)}
+                    type="text"
+                    inputMode="numeric"
+                    value={minAgeInput}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/\D/g, "").slice(0, 2);
+                      setMinAgeInput(raw);
+                      if (raw !== "") {
+                        const parsed = Number(raw);
+                        if (Number.isFinite(parsed)) {
+                          setMinAgeRequirement(parsed);
+                        }
+                      }
+                    }}
+                    onBlur={() => {
+                      const parsed = Number(minAgeInput);
+                      const clamped =
+                        minAgeInput === "" || !Number.isFinite(parsed)
+                          ? 18
+                          : Math.min(35, Math.max(14, parsed));
+                      setMinAgeRequirement(clamped);
+                      setMinAgeInput(String(clamped));
+                    }}
                     className="w-full p-1.5 border border-slate-300 rounded bg-white font-medium text-center"
                   />
                 </div>
                 <div>
                   <span className="text-slate-600 block mb-1">सामान्य अधिकतम (Base Max):</span>
                   <input
-                    type="number"
-                    min="18"
-                    max="65"
-                    value={baseMaxAge}
-                    onChange={(e) => setBaseMaxAge(Number(e.target.value) || 25)}
+                    type="text"
+                    inputMode="numeric"
+                    value={maxAgeInput}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/\D/g, "").slice(0, 2);
+                      setMaxAgeInput(raw);
+                      if (raw !== "") {
+                        const parsed = Number(raw);
+                        if (Number.isFinite(parsed)) {
+                          setBaseMaxAge(parsed);
+                        }
+                      }
+                    }}
+                    onBlur={() => {
+                      const parsed = Number(maxAgeInput);
+                      const clamped =
+                        maxAgeInput === "" || !Number.isFinite(parsed)
+                          ? 25
+                          : Math.min(65, Math.max(18, parsed));
+                      setBaseMaxAge(clamped);
+                      setMaxAgeInput(String(clamped));
+                    }}
                     className="w-full p-1.5 border border-slate-300 rounded bg-white font-medium text-center"
                   />
                 </div>

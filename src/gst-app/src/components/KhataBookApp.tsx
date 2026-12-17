@@ -47,8 +47,8 @@ import { KHATA_BOOK_FAQS } from './SEOMetadata';
 export interface KhataItem {
   id: string;
   name: string;
-  qty: number;
-  rate: number;
+  qty: number | string;
+  rate: number | string;
   unit?: string;
 }
 
@@ -190,12 +190,29 @@ export function KhataBookApp() {
     return INITIAL_CUSTOMERS[0]?.id || null;
   });
 
+  const getTodayLocalIso = () => {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  const formatDateDDMMYYYY = (dateStr: string) => {
+    if (!dateStr) return '';
+    const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (isoMatch) {
+      return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+    }
+    return dateStr;
+  };
+
   // Modals state
   const [isAddCustomerOpen, setIsAddCustomerOpen] = useState(false);
   const [newCustName, setNewCustName] = useState('');
   const [newCustPhone, setNewCustPhone] = useState('');
   const [newCustAddress, setNewCustAddress] = useState('');
-  const [newCustOpeningBal, setNewCustOpeningBal] = useState<number>(0);
+  const [newCustOpeningBal, setNewCustOpeningBal] = useState<string>('');
 
   // Edit Customer Modal state
   const [isEditCustomerOpen, setIsEditCustomerOpen] = useState(false);
@@ -211,7 +228,7 @@ export function KhataBookApp() {
   const [txType, setTxType] = useState<'gave' | 'got'>('gave');
   const [txAmount, setTxAmount] = useState<string>('');
   const [txNote, setTxNote] = useState<string>('');
-  const [txDate, setTxDate] = useState<string>(new Date().toISOString().split('T')[0]);
+  const [txDate, setTxDate] = useState<string>(getTodayLocalIso);
   const [txItems, setTxItems] = useState<KhataItem[]>([]);
 
   // Restore Modal state
@@ -481,7 +498,7 @@ export function KhataBookApp() {
         }
         return [
           idx + 1,
-          tx.date,
+          formatDateDDMMYYYY(tx.date),
           desc,
           tx.type === 'gave' ? 'Udhar (+)' : 'Jama (-)',
           `Rs. ${formatINR(tx.amount, { showSymbol: false })}`
@@ -600,12 +617,13 @@ export function KhataBookApp() {
     const newCustId = 'c_' + Date.now();
     const initialTxs: KhataTransaction[] = [];
 
-    if (newCustOpeningBal > 0) {
+    const openingBalNum = Number(newCustOpeningBal) || 0;
+    if (openingBalNum > 0) {
       initialTxs.push({
         id: 'tx_' + Date.now(),
-        date: new Date().toISOString().split('T')[0],
+        date: getTodayLocalIso(),
         type: 'gave',
-        amount: newCustOpeningBal,
+        amount: openingBalNum,
         note: 'Purana Baaki Udhar (Opening Balance)',
       });
     }
@@ -623,7 +641,7 @@ export function KhataBookApp() {
     setNewCustName('');
     setNewCustPhone('');
     setNewCustAddress('');
-    setNewCustOpeningBal(0);
+    setNewCustOpeningBal('');
     showToast(`Naya Grahak "${newCustomer.name}" joda gaya!`);
   };
 
@@ -710,7 +728,7 @@ export function KhataBookApp() {
     setTxType(type);
     setTxAmount('');
     setTxNote(type === 'gave' ? 'Saman Udhar Diya' : 'Paisa Jama Hua');
-    setTxDate(new Date().toISOString().split('T')[0]);
+    setTxDate(getTodayLocalIso());
     // Pre-populate with one item row if giving goods on credit
     setTxItems(
       type === 'gave'
@@ -727,7 +745,7 @@ export function KhataBookApp() {
     setTxType(tx.type);
     setTxAmount(tx.amount.toString());
     setTxNote(tx.note || '');
-    setTxDate(tx.date || new Date().toISOString().split('T')[0]);
+    setTxDate(tx.date || getTodayLocalIso());
     setTxItems(tx.items && tx.items.length > 0 ? JSON.parse(JSON.stringify(tx.items)) : []);
     setIsAddTxOpen(true);
   };
@@ -741,10 +759,16 @@ export function KhataBookApp() {
       return;
     }
 
-    // Filter valid items
-    const validItems = txItems.filter(
-      it => (it.name && it.name.trim() !== '') || ((Number(it.rate) || 0) > 0 && (Number(it.qty) || 0) > 0)
-    );
+    // Filter & normalize valid items
+    const validItems = txItems
+      .filter(
+        it => (it.name && it.name.trim() !== '') || ((Number(it.rate) || 0) > 0 && (Number(it.qty) || 0) > 0)
+      )
+      .map(it => ({
+        ...it,
+        qty: Math.max(0.1, Number(it.qty) || 1),
+        rate: Math.max(0, Number(it.rate) || 0),
+      }));
 
     // Auto-generate note from items if note is empty or default
     let finalNote = txNote.trim();
@@ -891,7 +915,7 @@ export function KhataBookApp() {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupData, null, 2));
     const a = document.createElement('a');
     a.setAttribute('href', dataStr);
-    a.setAttribute('download', `KhataBook_Backup_${shopName.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.json`);
+    a.setAttribute('download', `KhataBook_Backup_${shopName.replace(/\s+/g, '_')}_${getTodayLocalIso()}.json`);
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -957,7 +981,7 @@ export function KhataBookApp() {
         const normalizedTxs: KhataTransaction[] = rawTxs.map((t: any, tIdx: number) => {
           totalEntries++;
           const txId = String(t.id || `tx_restored_${Date.now()}_${cIdx}_${tIdx}`);
-          const date = String(t.date || new Date().toISOString().split('T')[0]);
+          const date = String(t.date || getTodayLocalIso());
 
           const rawType = String(t.type || '').toLowerCase().trim();
           const isGot =
@@ -1647,7 +1671,7 @@ export function KhataBookApp() {
                                             {tx.note || (isGave ? 'Udhar Diya' : 'Jama Hua')}
                                           </div>
                                           <div className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5 flex-wrap">
-                                            <span>📅 {tx.date}</span>
+                                            <span>📅 {formatDateDDMMYYYY(tx.date)}</span>
                                             <span className={`font-semibold ${isGave ? 'text-rose-600' : 'text-emerald-600'}`}>
                                               • {isGave ? 'Udhar (Saman Diya)' : 'Jama (Payment Mili)'}
                                             </span>
@@ -1953,7 +1977,7 @@ export function KhataBookApp() {
                               <div>
                                 <div className="font-bold text-slate-900 text-sm">{tx.note || (isGave ? 'Udhar Diya' : 'Jama Hua')}</div>
                                 <div className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
-                                  <span>📅 {tx.date}</span>
+                                  <span>📅 {formatDateDDMMYYYY(tx.date)}</span>
                                   <span className={`font-semibold ${isGave ? 'text-rose-600' : 'text-emerald-600'}`}>
                                     • {isGave ? 'Udhar (Saman Diya)' : 'Jama (Payment Mili)'}
                                   </span>
@@ -2086,11 +2110,13 @@ export function KhataBookApp() {
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">Purana Baaki Udhar (Opening Balance ₹)</label>
                 <input
-                  type="number"
-                  min="0"
-                  step="any"
-                  value={newCustOpeningBal || ''}
-                  onChange={e => setNewCustOpeningBal(parseFloat(e.target.value) || 0)}
+                  type="text"
+                  inputMode="decimal"
+                  value={newCustOpeningBal}
+                  onChange={e => {
+                    const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                    setNewCustOpeningBal(raw);
+                  }}
                   placeholder="0.00"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg font-bold font-mono-numbers text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500"
                 />
@@ -2254,11 +2280,17 @@ export function KhataBookApp() {
                                 -
                               </button>
                               <input
-                                type="number"
-                                step="any"
-                                min="0.1"
+                                type="text"
+                                inputMode="decimal"
                                 value={item.qty}
-                                onChange={e => handleUpdateItem(item.id, 'qty', parseFloat(e.target.value) || 0)}
+                                onChange={e => {
+                                  const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                                  handleUpdateItem(item.id, 'qty', raw);
+                                }}
+                                onBlur={() => {
+                                  const parsed = Number(item.qty);
+                                  handleUpdateItem(item.id, 'qty', !Number.isFinite(parsed) || parsed <= 0 ? 1 : parsed);
+                                }}
                                 className="w-full text-center bg-transparent font-bold font-mono-numbers text-xs text-slate-900 focus:outline-none"
                               />
                               <button
@@ -2293,12 +2325,23 @@ export function KhataBookApp() {
                             <div className="col-span-4 relative">
                               <span className="absolute left-1.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]">₹</span>
                               <input
-                                type="number"
-                                step="any"
-                                min="0"
-                                value={item.rate || ''}
-                                onChange={e => handleUpdateItem(item.id, 'rate', parseFloat(e.target.value) || 0)}
-                                placeholder="Rate"
+                                type="text"
+                                inputMode="decimal"
+                                value={item.rate}
+                                onFocus={() => {
+                                  if (item.rate === 0 || item.rate === '0') {
+                                    handleUpdateItem(item.id, 'rate', '');
+                                  }
+                                }}
+                                onChange={e => {
+                                  const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                                  handleUpdateItem(item.id, 'rate', raw);
+                                }}
+                                onBlur={() => {
+                                  const parsed = Number(item.rate);
+                                  handleUpdateItem(item.id, 'rate', !Number.isFinite(parsed) || parsed < 0 ? 0 : parsed);
+                                }}
+                                placeholder="0"
                                 className="w-full pl-4 pr-1.5 py-1 bg-slate-50 border border-slate-200 rounded-md font-mono-numbers text-xs text-slate-900 focus:bg-white"
                               />
                             </div>

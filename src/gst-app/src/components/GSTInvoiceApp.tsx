@@ -74,8 +74,8 @@ export interface InvoiceItem {
   id: string;
   description: string;
   hsn: string;
-  qty: number;
-  rate: number;
+  qty: number | string;
+  rate: number | string;
   gstRate: number;
 }
 
@@ -103,13 +103,30 @@ import { GST_INVOICE_FAQS } from './SEOMetadata';
 const faqs = GST_INVOICE_FAQS;
 
 export function GSTInvoiceApp() {
+  const getTodayLocalIso = () => {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  const formatDateDDMMYYYY = (dateStr: string) => {
+    if (!dateStr) return '';
+    const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (isoMatch) {
+      return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+    }
+    return dateStr;
+  };
+
   // Business Details
   const [businessName, setBusinessName] = useState('Sharma General Store');
   const [businessGstin, setBusinessGstin] = useState('07AAAAA0000A1Z5');
   const [businessAddress, setBusinessAddress] = useState('Shop No. 12, Main Market, New Delhi');
   const [businessPhone, setBusinessPhone] = useState('9876543210');
   const [invoiceNumber, setInvoiceNumber] = useState('INV-2026-001');
-  const [invoiceDate, setInvoiceDate] = useState(new Date().toISOString().split('T')[0]);
+  const [invoiceDate, setInvoiceDate] = useState(getTodayLocalIso);
 
   // Customer Details
   const [customerName, setCustomerName] = useState('Rahul Verma');
@@ -185,7 +202,7 @@ export function GSTInvoiceApp() {
       window.removeEventListener('resize', updateScale);
       ro?.disconnect();
     };
-  }, [selectedThemeId, items.length]);
+  }, [selectedThemeId, items, businessName, businessAddress, customerName, customerAddress]);
 
   // Show inline notification toast
   const showToast = (text: string, type: 'success' | 'error' | 'info' = 'success') => {
@@ -277,7 +294,7 @@ export function GSTInvoiceApp() {
   // Load a previously saved bill
   const handleLoadInvoice = (inv: SavedInvoice) => {
     setInvoiceNumber(inv.invoiceNumber);
-    setInvoiceDate(inv.invoiceDate || new Date().toISOString().split('T')[0]);
+    setInvoiceDate(inv.invoiceDate || getTodayLocalIso());
     setBusinessName(inv.businessName || '');
     setBusinessGstin(inv.businessGstin || '');
     setBusinessAddress(inv.businessAddress || '');
@@ -304,7 +321,7 @@ export function GSTInvoiceApp() {
   // Start fresh new blank bill
   const handleNewInvoice = () => {
     setInvoiceNumber(`INV-${new Date().getFullYear()}-${String(savedInvoices.length + 1).padStart(3, '0')}`);
-    setInvoiceDate(new Date().toISOString().split('T')[0]);
+    setInvoiceDate(getTodayLocalIso());
     setCustomerName('');
     setCustomerGstin('');
     setCustomerPhone('');
@@ -324,7 +341,7 @@ export function GSTInvoiceApp() {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(savedInvoices, null, 2));
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `GST_Bills_Backup_${new Date().toISOString().split('T')[0]}.json`);
+    downloadAnchor.setAttribute('download', `GST_Bills_Backup_${getTodayLocalIso()}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
@@ -400,7 +417,7 @@ export function GSTInvoiceApp() {
       doc.setFont('helvetica', 'normal');
       doc.text(`Invoice Date:`, 140, 30);
       doc.setFont('helvetica', 'bold');
-      doc.text(`${invoiceDate || '-'}`, 165, 30);
+      doc.text(`${formatDateDDMMYYYY(invoiceDate) || '-'}`, 165, 30);
 
       doc.line(8, 42, pageWidth - 8, 42);
 
@@ -426,7 +443,7 @@ export function GSTInvoiceApp() {
           index + 1,
           item.description || '-',
           item.hsn || '-',
-          item.qty,
+          Number(item.qty) || 0,
           `Rs. ${(Number(item.rate) || 0).toFixed(2)}`,
           `${item.gstRate}%`,
           `Rs. ${(taxable + taxAmount).toFixed(2)}`
@@ -778,7 +795,9 @@ export function GSTInvoiceApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Date (तारीख)</label>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">
+                    Date ({formatDateDDMMYYYY(invoiceDate) || 'DD-MM-YYYY'})
+                  </label>
                   <input
                     type="date"
                     value={invoiceDate}
@@ -917,11 +936,17 @@ export function GSTInvoiceApp() {
                       <div>
                         <label className="block text-[11px] font-bold text-slate-700 mb-0.5">Quantity (मात्रा)</label>
                         <input
-                          type="number"
-                          min="1"
-                          step="any"
+                          type="text"
+                          inputMode="decimal"
                           value={item.qty}
-                          onChange={e => updateItem(item.id, 'qty', Number(e.target.value))}
+                          onChange={e => {
+                            const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                            updateItem(item.id, 'qty', raw);
+                          }}
+                          onBlur={() => {
+                            const parsed = Number(item.qty);
+                            updateItem(item.id, 'qty', !Number.isFinite(parsed) || parsed <= 0 ? 1 : parsed);
+                          }}
                           placeholder="Qty"
                           className="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold text-center bg-white"
                         />
@@ -929,12 +954,23 @@ export function GSTInvoiceApp() {
                       <div>
                         <label className="block text-[11px] font-bold text-slate-700 mb-0.5">Rate ₹ (प्रति यूनिट)</label>
                         <input
-                          type="number"
-                          min="0"
-                          step="any"
+                          type="text"
+                          inputMode="decimal"
                           value={item.rate}
-                          onChange={e => updateItem(item.id, 'rate', Number(e.target.value))}
-                          placeholder="Rate"
+                          onFocus={() => {
+                            if (item.rate === 0 || item.rate === '0') {
+                              updateItem(item.id, 'rate', '');
+                            }
+                          }}
+                          onChange={e => {
+                            const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                            updateItem(item.id, 'rate', raw);
+                          }}
+                          onBlur={() => {
+                            const parsed = Number(item.rate);
+                            updateItem(item.id, 'rate', !Number.isFinite(parsed) || parsed < 0 ? 0 : parsed);
+                          }}
+                          placeholder="0"
                           className="w-full border border-slate-300 rounded-lg p-1.5 text-xs font-bold text-right font-mono-numbers bg-white"
                         />
                       </div>
@@ -987,19 +1023,38 @@ export function GSTInvoiceApp() {
                       className="col-span-2 border rounded p-1.5 text-xs bg-white font-mono-numbers text-center"
                     />
                     <input
-                      type="number"
-                      min="1"
+                      type="text"
+                      inputMode="decimal"
                       value={item.qty}
-                      onChange={e => updateItem(item.id, 'qty', Number(e.target.value))}
+                      onChange={e => {
+                        const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                        updateItem(item.id, 'qty', raw);
+                      }}
+                      onBlur={() => {
+                        const parsed = Number(item.qty);
+                        updateItem(item.id, 'qty', !Number.isFinite(parsed) || parsed <= 0 ? 1 : parsed);
+                      }}
                       placeholder="Qty"
                       className="col-span-1 border rounded p-1.5 text-xs bg-white font-bold text-center"
                     />
                     <input
-                      type="number"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       value={item.rate}
-                      onChange={e => updateItem(item.id, 'rate', Number(e.target.value))}
-                      placeholder="Rate"
+                      onFocus={() => {
+                        if (item.rate === 0 || item.rate === '0') {
+                          updateItem(item.id, 'rate', '');
+                        }
+                      }}
+                      onChange={e => {
+                        const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+                        updateItem(item.id, 'rate', raw);
+                      }}
+                      onBlur={() => {
+                        const parsed = Number(item.rate);
+                        updateItem(item.id, 'rate', !Number.isFinite(parsed) || parsed < 0 ? 0 : parsed);
+                      }}
+                      placeholder="0"
                       className="col-span-2 border rounded p-1.5 text-xs bg-white font-bold text-right font-mono-numbers"
                     />
                     <select
@@ -1515,29 +1570,30 @@ export function GSTInvoiceApp() {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'flex-start',
+                        gap: '16px',
                         marginBottom: '18px',
                       }}
                     >
-                      <div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '11px', fontWeight: 800, color: '#fde68a', letterSpacing: '1.5px', textTransform: 'uppercase' }}>
                           GST TAX INVOICE • ORIGINAL FOR RECIPIENT
                         </div>
-                        <h2 style={{ fontSize: '24px', fontWeight: 900, marginTop: '4px', letterSpacing: '0.5px' }}>
+                        <h2 style={{ fontSize: '24px', fontWeight: 900, marginTop: '4px', letterSpacing: '0.5px', overflowWrap: 'anywhere' }}>
                           {businessName || 'YOUR BUSINESS NAME'}
                         </h2>
-                        <div style={{ fontSize: '12px', color: '#e2e8f0', marginTop: '4px' }}>
+                        <div style={{ fontSize: '12px', color: '#e2e8f0', marginTop: '4px', overflowWrap: 'anywhere' }}>
                           {businessAddress || '-'}
                         </div>
-                        <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 700, marginTop: '4px' }}>
+                        <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 700, marginTop: '4px', overflowWrap: 'anywhere' }}>
                           GSTIN: {businessGstin || 'URP'} &nbsp;|&nbsp; Phone: {businessPhone || '-'}
                         </div>
                       </div>
 
-                      <div style={{ textAlign: 'right', backgroundColor: 'rgba(255,255,255,0.12)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.25)' }}>
+                      <div style={{ flexShrink: 0, textAlign: 'right', backgroundColor: 'rgba(255,255,255,0.12)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.25)' }}>
                         <div style={{ fontSize: '11px', color: '#fde68a', fontWeight: 700 }}>INVOICE NO.</div>
                         <div style={{ fontSize: '15px', fontWeight: 900, color: '#ffffff' }}>{invoiceNumber || '-'}</div>
                         <div style={{ fontSize: '11px', color: '#fde68a', fontWeight: 700, marginTop: '6px' }}>DATE</div>
-                        <div style={{ fontSize: '13px', fontWeight: 800, color: '#ffffff' }}>{invoiceDate || '-'}</div>
+                        <div style={{ fontSize: '13px', fontWeight: 800, color: '#ffffff' }}>{formatDateDDMMYYYY(invoiceDate) || '-'}</div>
                       </div>
                     </div>
 
@@ -1551,21 +1607,22 @@ export function GSTInvoiceApp() {
                         marginBottom: '18px',
                         display: 'flex',
                         justifyContent: 'space-between',
+                        gap: '16px',
                         fontSize: '12.5px',
                       }}
                     >
-                      <div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '11px', fontWeight: 800, color: activeTheme.primaryColor, textTransform: 'uppercase', marginBottom: '3px' }}>
                           Billed To (Customer Details)
                         </div>
-                        <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
+                        <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', overflowWrap: 'anywhere' }}>
                           {customerName || 'Cash Customer'}
                         </div>
-                        <div style={{ color: '#475569', marginTop: '2px' }}>
+                        <div style={{ color: '#475569', marginTop: '2px', overflowWrap: 'anywhere' }}>
                           Address: {customerAddress || '-'}
                         </div>
                       </div>
-                      <div style={{ textAlign: 'right' }}>
+                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
                         {customerPhone && (
                           <div style={{ fontWeight: 700, color: '#1e293b' }}>Phone: {customerPhone}</div>
                         )}
@@ -1578,16 +1635,16 @@ export function GSTInvoiceApp() {
                     </div>
 
                     {/* Items Table */}
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', marginBottom: '20px' }}>
+                    <table style={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'collapse', fontSize: '12px', marginBottom: '20px' }}>
                       <thead>
                         <tr style={{ backgroundColor: activeTheme.primaryColor, color: '#ffffff' }}>
-                          <th style={{ padding: '9px 8px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '38px' }}>#</th>
-                          <th style={{ padding: '9px 10px', textAlign: 'left', border: `1px solid ${activeTheme.borderColor}` }}>Item Description</th>
-                          <th style={{ padding: '9px 8px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '75px' }}>HSN</th>
-                          <th style={{ padding: '9px 8px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '55px' }}>Qty</th>
-                          <th style={{ padding: '9px 10px', textAlign: 'right', border: `1px solid ${activeTheme.borderColor}`, width: '95px' }}>Rate (₹)</th>
-                          <th style={{ padding: '9px 8px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '65px' }}>GST %</th>
-                          <th style={{ padding: '9px 10px', textAlign: 'right', border: `1px solid ${activeTheme.borderColor}`, width: '115px' }}>Total (₹)</th>
+                          <th style={{ padding: '8px 6px 10px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '36px' }}>#</th>
+                          <th style={{ padding: '8px 10px 10px', textAlign: 'left', border: `1px solid ${activeTheme.borderColor}` }}>Item Description</th>
+                          <th style={{ padding: '8px 6px 10px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '72px' }}>HSN</th>
+                          <th style={{ padding: '8px 6px 10px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '52px' }}>Qty</th>
+                          <th style={{ padding: '8px 8px 10px', textAlign: 'right', border: `1px solid ${activeTheme.borderColor}`, width: '92px' }}>Rate (₹)</th>
+                          <th style={{ padding: '8px 6px 10px', textAlign: 'center', border: `1px solid ${activeTheme.borderColor}`, width: '62px' }}>GST %</th>
+                          <th style={{ padding: '8px 8px 10px', textAlign: 'right', border: `1px solid ${activeTheme.borderColor}`, width: '110px' }}>Total (₹)</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1596,13 +1653,13 @@ export function GSTInvoiceApp() {
                           const taxAmt = taxable * ((Number(item.gstRate) || 0) / 100);
                           return (
                             <tr key={item.id} style={{ backgroundColor: idx % 2 === 0 ? '#ffffff' : activeTheme.bgColor }}>
-                              <td style={{ padding: '8px', textAlign: 'center', border: '1px solid #cbd5e1', fontWeight: 700 }}>{idx + 1}</td>
-                              <td style={{ padding: '8px 10px', border: '1px solid #cbd5e1', fontWeight: 600, color: '#0f172a' }}>{item.description || '-'}</td>
-                              <td style={{ padding: '8px', textAlign: 'center', border: '1px solid #cbd5e1' }}>{item.hsn || '-'}</td>
-                              <td style={{ padding: '8px', textAlign: 'center', border: '1px solid #cbd5e1', fontWeight: 700 }}>{item.qty}</td>
-                              <td style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #cbd5e1' }}>₹{(Number(item.rate) || 0).toFixed(2)}</td>
-                              <td style={{ padding: '8px', textAlign: 'center', border: '1px solid #cbd5e1', fontWeight: 700 }}>{item.gstRate}%</td>
-                              <td style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #cbd5e1', fontWeight: 800, color: '#0f172a' }}>₹{(taxable + taxAmt).toFixed(2)}</td>
+                              <td style={{ padding: '8px 6px', textAlign: 'center', border: '1px solid #cbd5e1', fontWeight: 700 }}>{idx + 1}</td>
+                              <td style={{ padding: '8px 10px', border: '1px solid #cbd5e1', fontWeight: 600, color: '#0f172a', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>{item.description || '-'}</td>
+                              <td style={{ padding: '8px 6px', textAlign: 'center', border: '1px solid #cbd5e1', overflowWrap: 'anywhere' }}>{item.hsn || '-'}</td>
+                              <td style={{ padding: '8px 6px', textAlign: 'center', border: '1px solid #cbd5e1', fontWeight: 700 }}>{Number(item.qty) || 0}</td>
+                              <td style={{ padding: '8px 8px', textAlign: 'right', border: '1px solid #cbd5e1' }}>₹{(Number(item.rate) || 0).toFixed(2)}</td>
+                              <td style={{ padding: '8px 6px', textAlign: 'center', border: '1px solid #cbd5e1', fontWeight: 700 }}>{item.gstRate}%</td>
+                              <td style={{ padding: '8px 8px', textAlign: 'right', border: '1px solid #cbd5e1', fontWeight: 800, color: '#0f172a' }}>₹{(taxable + taxAmt).toFixed(2)}</td>
                             </tr>
                           );
                         })}

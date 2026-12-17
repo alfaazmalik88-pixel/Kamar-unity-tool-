@@ -1012,19 +1012,19 @@ export default function App() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                      <span className="text-orange-600 font-bold">viralclipai.in/blog/&lt;slug&gt;</span>
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200/80 font-bold">
+                        Hinglish Guides &amp; Tutorials
+                      </span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums font-bold text-slate-700">
                         {ALL_BLOG_LIST.length} Alag-Alag Hinglish Blog Pages
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">Har Tool ke 5 Hinglish Blogs</span>
                     </div>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                       {ALL_BLOG_LIST.length} Sarkari Exam, Photo, PDF &amp; Business Hinglish Blogs
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-                      Niche kisi bhi Hinglish blog par click karke uska alag dedicated page (<code className="font-mono text-sky-700">viralclipai.in/blog/...</code>) kholein jisme official size table, step-by-step tarika aur FAQs diye gaye hain.
+                      Niche kisi bhi Hinglish blog par click karke official size table, step-by-step tarika aur FAQs padhein.
                     </p>
                   </div>
 
@@ -1048,14 +1048,14 @@ export default function App() {
                     return (
                       <article
                         key={guide.id}
-                        className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-sky-500/60 flex flex-col justify-between transition-all group"
+                        className="min-w-0 max-w-full overflow-hidden p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-sky-500/60 flex flex-col justify-between transition-all group"
                       >
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between text-xs text-slate-500">
-                            <span className="text-sky-700 font-bold truncate">
+                        <div className="min-w-0 space-y-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-slate-500 max-w-full">
+                            <span className="text-sky-700 font-bold break-words max-w-full">
                               Blog #{String(globalPageNo).padStart(2, '0')} · {guide.category}
                             </span>
-                            <span className="font-mono tabular-nums text-[11px] text-emerald-700 font-bold shrink-0">
+                            <span className="font-mono tabular-nums text-[11px] text-emerald-700 font-bold break-words max-w-full whitespace-normal">
                               {guide.requiredSpecs.fileSize}
                             </span>
                           </div>
@@ -1071,12 +1071,12 @@ export default function App() {
                             {guide.excerpt}
                           </p>
 
-                          <span className="block font-mono text-[10px] text-slate-400 truncate">
+                          <span className="block font-mono text-[10px] text-slate-400 truncate max-w-full">
                             viralclipai.in/blog/{guide.slug}
                           </span>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                        <div className="mt-4 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                           <button
                             onClick={() => handleOpenBlogPage(guide.slug)}
                             className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
@@ -1248,10 +1248,10 @@ export default function App() {
                 Complete browser-based utility suite at <strong className="text-white">https://viralclipai.in</strong> featuring 14 standalone document &amp; creator tools and {ALL_BLOG_LIST.length} dedicated Hinglish guides.
               </p>
               <a
-                href="mailto:kamarpathan0786@gmail.com"
+                href="mailto:support@viralclipai.in"
                 className="inline-block text-xs font-mono text-sky-400 hover:text-sky-300 font-semibold"
               >
-                kamarpathan0786@gmail.com
+                support@viralclipai.in
               </a>
             </div>
 

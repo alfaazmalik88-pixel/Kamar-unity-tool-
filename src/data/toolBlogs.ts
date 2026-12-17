@@ -1,4 +1,4 @@
-// 45 Total High-Authority, In-Depth Hinglish Guides (5 Per Tool)
+// 50 Total High-Authority, In-Depth Hinglish Guides
 // AdSense & Google SEO friendly - Zero spam, zero duplicate metadata
 
 export interface ToolBlogItem {
@@ -12,7 +12,12 @@ export interface ToolBlogItem {
     | 'photopdf'
     | 'cv'
     | 'gst'
-    | 'biodata';
+    | 'biodata'
+    | 'reelsSafeZone'
+    | 'ytThumbnail'
+    | 'scriptTimer'
+    | 'igCaption'
+    | 'stylishFont';
   toolName: string;
   title: string;
   slug: string;
@@ -847,7 +852,122 @@ const biodataBlogs: RawTopic[] = [
   },
 ];
 
-// Full 45 High-Authority Articles Dataset (Exactly 5 Per Tool)
+const reelsSafeZoneBlogs: RawTopic[] = [
+  {
+    title: 'Instagram Reels YouTube Shorts aur TikTok Safe Zone 9:16 Dimensions Rules',
+    category: 'Creator & Video Guidelines',
+    target: 'Instagram Reels, YouTube Shorts & TikTok 9:16',
+    dim: '1080 × 1920 Pixels (9:16 Ratio)',
+    size: 'Under 100 MB Video / Clean PNG',
+    format: 'MP4 Video / PNG Overlay',
+    excerpt: 'Reels aur Shorts banate waqt hook text, captions aur CTA buttons Like/Share icons ya username ke piche chhupne se kaise bachayein.',
+    points: [
+      'Top se minimum 220px aur bottom se 420px margin chhodna zaroori hai',
+      'Right side Like/Comment icons rail se 140px safe distance rakhein',
+      'FastUtility Safe Zone Checker se 1 click me 9:16 video frame preview karein',
+    ],
+    contentParagraphs: [
+      'Vertical short-form video jaise Instagram Reels aur YouTube Shorts me critical information galat jagah place karne se retention gir jata hai.',
+      'Instagram aur YouTube apne UI elements jaise Like button, comment rail, audio title aur follow badge video ke kinaro par render karte hain.',
+      'FastUtility Safe Zone Checker se aap 1 click me check kar sakte hain ki aapka hook text ya subtitle bilkul safe area me hai.',
+    ],
+    cta: '9:16 Safe Zone Overlay Check Karein',
+  },
+];
+
+const ytThumbnailBlogs: RawTopic[] = [
+  {
+    title: 'YouTube HD Thumbnail Size 1280x720 Pixels aur Download Karne Ka Sahi Tarika',
+    category: 'Creator & Thumbnail Design',
+    target: 'YouTube Long Videos & Shorts Cover',
+    dim: '1280 × 720 Pixels (16:9 Ratio, Min 640px)',
+    size: 'Under 2 MB JPG / PNG',
+    format: 'JPG, PNG, WebP',
+    excerpt: 'YouTube video ke liye 1280x720 HD thumbnail banayein aur kisi bhi video ya shorts ka MaxRes cover 1-click me download karein.',
+    points: [
+      'YouTube recommended standard resolution 1280×720 pixels (minimum 640 width) hai',
+      'File size strictly 2 MB se kam honi chahiye aur aspect ratio 16:9 hona chahiye',
+      'FastUtility YouTube Thumbnail Downloader se bina login Max Resolution HD cover download karein',
+    ],
+    contentParagraphs: [
+      'Ek aakarshak aur high-resolution thumbnail YouTube par click-through-rate (CTR) ko kai guna badha deta hai.',
+      'Aksar creators apne mobile se low resolution cover export kar lete hain jisse bada TV ya desktop screen par thumbnail pixelated ho jata hai.',
+      'FastUtility YouTube Thumbnail Downloader se aap bina kisi login ke standard aur maxres cover JPG direct save kar sakte hain.',
+    ],
+    cta: 'HD YouTube Thumbnail Download Karein',
+  },
+];
+
+const scriptTimerBlogs: RawTopic[] = [
+  {
+    title: '60 Second Viral Reels aur YouTube Shorts Script Word Count aur Pacing Rules',
+    category: 'Creator & Script Writing',
+    target: 'Instagram Reels & YouTube Shorts Scripts',
+    dim: '130–150 Words Per Minute (Natural Pace)',
+    size: '15s (35 words), 30s (75 words), 60s (150 words)',
+    format: 'Text Script',
+    excerpt: 'Reels aur YouTube Shorts me timing ka exact hisab lagayein taaki video 60 seconds ke andar bina rush kiye naturally finish ho sake.',
+    points: [
+      'Average Hinglish speaking speed 130 se 150 words per minute hoti hai',
+      'First 3 seconds me hook bolna zaroori hai (maximum 8-10 words)',
+      'FastUtility Reels Script Timer se words count aur estimated speech duration live dekhein',
+    ],
+    contentParagraphs: [
+      'Shorts aur Reels me sabse badi galti hoti hai lamba script likh kar recording ke time bohot tez bolna ya video ka cutoff ho jana.',
+      'Professional creators hamesha per-word timing track karke script finalize karte hain taaki pacing smooth lage.',
+      'FastUtility Reels Script Timer me apna script paste karein aur instant pata karein ki video kitne second ka banega.',
+    ],
+    cta: 'Script Timing & Word Count Check Karein',
+  },
+];
+
+const igCaptionBlogs: RawTopic[] = [
+  {
+    title: 'Instagram Captions aur Bio Me Clean Line Breaks aur Spacing Lagane Ka Tarika',
+    category: 'Social Media Formatting',
+    target: 'Instagram Post Captions, Threads & Bio',
+    dim: 'Standard UTF-8 Text with Invisible Spacers',
+    size: 'Max 2,200 Characters (Caption) / 150 (Bio)',
+    format: 'Formatted Clean Text',
+    excerpt: 'Bina clumsy dot (.) ya dash (-) ke Instagram caption aur bio me clean invisible space aur line break kaise lagayein.',
+    points: [
+      'Instagram app enter dabane par direct multiple blank lines merge kar deta hai',
+      'Invisible Unicode spacers lagane se paragraphs ke beech clean aesthetic space banta hai',
+      'FastUtility Caption Formatter se 1-click me format aur direct copy karein',
+    ],
+    contentParagraphs: [
+      'Instagram par lamba caption padhna mushkil lagta hai jab saara text bina paragraph break ke ek saath chipak jata hai.',
+      'Pehele log dots (...) ya emoji laga kar space banate the jo caption ke look ko kharab karta tha.',
+      'FastUtility Instagram Caption Formatter se aap clean invisible line breaks daal kar professional captions bana sakte hain.',
+    ],
+    cta: 'Clean Instagram Caption Format Karein',
+  },
+];
+
+const stylishFontBlogs: RawTopic[] = [
+  {
+    title: 'BGMI Free Fire aur Instagram Ke Liye VIP Stylish Fonts aur Nickname Guide',
+    category: 'Gaming & Bio Typography',
+    target: 'BGMI, Free Fire, PUBG & Social Bio',
+    dim: 'Unicode Compatible Mathematical Alphanumeric Symbols',
+    size: 'Copy-Paste Ready Text',
+    format: 'Unicode Text',
+    excerpt: 'Gaming profile aur Instagram bio ke liye stylish font, VIP symbols aur fancy cool nicknames 1-click me generate karein.',
+    points: [
+      'Standard keyboards me special aesthetic letters aur symbols nahi hote',
+      'Unicode standard ke Mathematical Alphanumeric symbols har Android aur iOS device par render hote hain',
+      'FastUtility Stylish Font Maker se 50+ fancy font styles 1-click me copy karein',
+    ],
+    contentParagraphs: [
+      'BGMI, Free Fire aur Instagram par unique name aur bio likhna sabhi gamers aur creators ko pasand hota hai.',
+      'Yeh generator aapke simple text ko fancy cursive, bold gothic, small caps aur bubble fonts me convert karta hai.',
+      'Sabhi symbols 100% universal Unicode supported hain jo kisi bhi device par box ya question mark error nahi dikhate.',
+    ],
+    cta: 'Stylish Nickname & Font Generate Karein',
+  },
+];
+
+// Full 50 High-Authority Articles Dataset (14 Tools Covered)
 export const ALL_TOOL_BLOGS: Record<ToolBlogItem['toolId'], ToolBlogItem[]> = {
   resizer: buildToolBlogs('resizer', 'Photo & Sign Resizer', resizerBlogs),
   dop: buildToolBlogs('dop', 'Name & Date on Photo (DOP)', dopBlogs),
@@ -858,9 +978,14 @@ export const ALL_TOOL_BLOGS: Record<ToolBlogItem['toolId'], ToolBlogItem[]> = {
   cv: buildToolBlogs('cv', 'Professional CV Maker', cvBlogs),
   gst: buildToolBlogs('gst', 'GST Tax Calculator & Invoice', gstBlogs),
   biodata: buildToolBlogs('biodata', 'Marriage Biodata Maker', biodataBlogs),
+  reelsSafeZone: buildToolBlogs('reelsSafeZone', 'Reels Safe Zone Checker', reelsSafeZoneBlogs),
+  ytThumbnail: buildToolBlogs('ytThumbnail', 'YouTube Thumbnail Downloader', ytThumbnailBlogs),
+  scriptTimer: buildToolBlogs('scriptTimer', 'Reels Script Timer', scriptTimerBlogs),
+  igCaption: buildToolBlogs('igCaption', 'Instagram Caption Formatter', igCaptionBlogs),
+  stylishFont: buildToolBlogs('stylishFont', 'Stylish Font Generator', stylishFontBlogs),
 };
 
-// Flattened helper to search or retrieve all 45 blogs
+// Flattened helper to search or retrieve all 50 blogs
 export const ALL_BLOG_LIST: ToolBlogItem[] = Object.values(ALL_TOOL_BLOGS).flat();
 
 export function getBlogsByTool(toolId: ToolBlogItem['toolId']): ToolBlogItem[] {
@@ -868,5 +993,6 @@ export function getBlogsByTool(toolId: ToolBlogItem['toolId']): ToolBlogItem[] {
 }
 
 export function getBlogBySlug(slug: string): ToolBlogItem | undefined {
-  return ALL_BLOG_LIST.find((b) => b.slug === slug || b.id === slug);
+  const clean = slug.toLowerCase().trim();
+  return ALL_BLOG_LIST.find((b) => b.slug.toLowerCase() === clean || b.id.toLowerCase() === clean);
 }
