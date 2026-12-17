@@ -5,6 +5,7 @@ import {
   CreatorToolRouteId,
 } from '../../../data/creatorToolsSeoData';
 import { PageRoute } from '../../../App';
+import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
 interface CreatorFaqSectionProps {
   toolId: CreatorToolRouteId;
@@ -132,6 +133,9 @@ export default function CreatorFaqSection({ toolId, onNavigate }: CreatorFaqSect
           </div>
         </section>
       )}
+
+      {/* WhatsApp Share CTA Banner at bottom of creator tool */}
+      <WhatsAppShareButton variant="banner" />
     </div>
   );
 }

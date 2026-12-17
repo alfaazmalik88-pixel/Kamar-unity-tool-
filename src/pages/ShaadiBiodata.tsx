@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import SeoSection from '../components/common/SeoSection';
+import WhatsAppShareButton from '../components/common/WhatsAppShareButton';
 import { BIODATA_SEO_DATA } from '../data/toolSeoData';
 import { exportHighResolutionPdf } from '../utils/pdfExportEngine';
 import {
@@ -3760,6 +3761,10 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="no-print w-full max-w-[794px] mt-3 flex justify-center">
+            <WhatsAppShareButton className="w-full sm:w-auto" />
           </div>
         </div>
       </div>

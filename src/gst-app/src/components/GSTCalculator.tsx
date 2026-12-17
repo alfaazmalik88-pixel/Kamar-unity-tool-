@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useId } from 'react';
 import type { GSTCategory, CalculationMode, TransactionType } from '../types/gst';
 import { calculateGST, formatINR, generateInvoiceSummaryText } from '../utils/gstCalculations';
 import { AdSlot } from './AdSlot';
+import WhatsAppShareButton from '../../../components/common/WhatsAppShareButton';
 import {
   Copy,
   Check,
@@ -582,6 +583,10 @@ export const GSTCalculator: React.FC<GSTCalculatorProps> = ({
                   <span className="sm:hidden">Print</span>
                 </button>
               </div>
+            </div>
+
+            <div className="mt-3">
+              <WhatsAppShareButton fullWidth />
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import WhatsAppShareButton from '../../../components/common/WhatsAppShareButton';
 import {
   BookOpen,
   Plus,
@@ -2717,6 +2718,9 @@ export function KhataBookApp() {
           data-full-width-responsive="true"
         />
       </div>
+
+      {/* Share Khata Book Tool on WhatsApp */}
+      <WhatsAppShareButton variant="banner" />
 
       {/* FAQs Section (Khata Book & WhatsApp Reminder FAQs) */}
       <div className="bg-white rounded-xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-4 no-print">

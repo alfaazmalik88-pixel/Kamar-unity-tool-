@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import SeoSection, { SeoSectionData } from '../common/SeoSection';
 import AdSlot from '../common/AdSlot';
+import WhatsAppShareButton from '../common/WhatsAppShareButton';
 import { PageRoute } from '../../App';
 
 const SEO_DATA: SeoSectionData = {
@@ -583,6 +584,8 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Generate 8-Photo Print Sheet (4×6 Card Ready) — ₹19</span>
               </button>
+
+              <WhatsAppShareButton fullWidth className="mt-1" />
             </div>
           </div>
         </div>

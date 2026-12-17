@@ -4,6 +4,7 @@ import { PageRoute } from '../../../App';
 import { CREATOR_TOOLS_SEO_DATA } from '../../../data/creatorToolsSeoData';
 import CreatorPromoBanner from './CreatorPromoBanner';
 import CreatorFaqSection from './CreatorFaqSection';
+import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
 type SpeedOption = {
   id: 'slow' | 'normal' | 'fast';
@@ -314,6 +315,8 @@ export default function ReelsScriptTimer({ onNavigate }: ReelsScriptTimerProps) 
               })}
             </div>
           </div>
+
+          <WhatsAppShareButton fullWidth />
         </div>
       </div>
 

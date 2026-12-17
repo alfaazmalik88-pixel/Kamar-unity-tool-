@@ -4,6 +4,7 @@ import { PageRoute } from '../../../App';
 import { CREATOR_TOOLS_SEO_DATA } from '../../../data/creatorToolsSeoData';
 import CreatorPromoBanner from './CreatorPromoBanner';
 import CreatorFaqSection from './CreatorFaqSection';
+import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
 type FormatMode = 'caption' | 'bio';
 
@@ -333,6 +334,8 @@ export default function InstagramCaptionFormatter({ onNavigate }: InstagramCapti
               • Trims accidental trailing spaces at the end of lines that cause Instagram to collapse formatting.
             </p>
           </div>
+
+          <WhatsAppShareButton fullWidth />
         </div>
       </div>
 

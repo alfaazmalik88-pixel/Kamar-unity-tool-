@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import SeoSection, { SeoSectionData } from '../common/SeoSection';
 import AdSlot from '../common/AdSlot';
+import WhatsAppShareButton from '../common/WhatsAppShareButton';
 import { PageRoute } from '../../App';
 
 const SEO_DATA: SeoSectionData = {
@@ -681,6 +682,8 @@ export default function QrCodeGenerator({ onNavigate, onOpenRazorpay }: QrCodeGe
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Get Print-Ready Acrylic Standee PDF Template (₹19)</span>
               </button>
+
+              <WhatsAppShareButton fullWidth />
             </div>
           </div>
         </div>

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import SeoSection, { SeoSectionData } from '../common/SeoSection';
 import AdSlot from '../common/AdSlot';
+import WhatsAppShareButton from '../common/WhatsAppShareButton';
 import { PageRoute } from '../../App';
 
 const SEO_DATA: SeoSectionData = {
@@ -1392,9 +1393,9 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                   <Printer className="w-4 h-4" />
                   <span>Direct Print</span>
                 </button>
-
-
               </div>
+
+              <WhatsAppShareButton fullWidth label="Share Tool on WhatsApp" />
             </div>
           </div>
         </div>

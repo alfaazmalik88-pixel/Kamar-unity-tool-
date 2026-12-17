@@ -6,6 +6,7 @@ import {
   startRazorpayCheckout,
   type RazorpayPaymentReceipt,
 } from '../../../utils/razorpayCheckout';
+import WhatsAppShareButton from '../../../components/common/WhatsAppShareButton';
 import {
   Plus,
   Trash2,
@@ -1739,6 +1740,10 @@ export function GSTInvoiceApp() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="no-print mt-4 flex justify-center">
+            <WhatsAppShareButton className="w-full sm:w-auto" />
           </div>
         </div>
         </div>

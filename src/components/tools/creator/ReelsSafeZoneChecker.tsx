@@ -14,6 +14,7 @@ import { PageRoute } from '../../../App';
 import { CREATOR_TOOLS_SEO_DATA } from '../../../data/creatorToolsSeoData';
 import CreatorPromoBanner from './CreatorPromoBanner';
 import CreatorFaqSection from './CreatorFaqSection';
+import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
 type PlatformKey = 'reels' | 'shorts' | 'tiktok';
 
@@ -649,6 +650,10 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
             <p className="mt-3 text-xs text-slate-500 text-center">
               Export resolution: <span className="font-mono font-bold text-slate-700 tabular-nums">1080 × 1920 px</span> (Lossless PNG)
             </p>
+
+            <div className="mt-4 w-full max-w-[340px]">
+              <WhatsAppShareButton fullWidth />
+            </div>
           </div>
         </div>
       </div>

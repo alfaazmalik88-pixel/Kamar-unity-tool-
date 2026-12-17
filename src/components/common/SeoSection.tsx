@@ -14,6 +14,7 @@ import { PageRoute } from '../../App';
 import { ALL_BLOG_LIST, ALL_TOOL_BLOGS, ToolBlogItem } from '../../data/toolBlogs';
 import AdSlot from './AdSlot';
 import ToolTrustStrip from './ToolTrustStrip';
+import WhatsAppShareButton from './WhatsAppShareButton';
 import {
   applyPageSeoMeta,
   PAGE_META_MAP,
@@ -366,7 +367,10 @@ export default function SeoSection({ data, onNavigate, onScrollToTool }: SeoSect
         </div>
       )}
 
-      {/* 8. Tool-Specific AdSense Bottom Banner */}
+      {/* 8. WhatsApp Share CTA Banner */}
+      <WhatsAppShareButton variant="banner" />
+
+      {/* 9. Tool-Specific AdSense Bottom Banner */}
       <AdSlot slotId={`tool-${data.toolId || 'general'}-bottom`} format="horizontal" />
       </section>
     </div>

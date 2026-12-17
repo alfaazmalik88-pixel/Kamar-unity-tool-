@@ -13,6 +13,7 @@ import { PageRoute } from '../../../App';
 import { CREATOR_TOOLS_SEO_DATA } from '../../../data/creatorToolsSeoData';
 import CreatorPromoBanner from './CreatorPromoBanner';
 import CreatorFaqSection from './CreatorFaqSection';
+import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
 interface YoutubeThumbnailDownloaderProps {
   onNavigate?: (page: PageRoute) => void;
@@ -376,6 +377,10 @@ export default function YoutubeThumbnailDownloader({ onNavigate }: YoutubeThumbn
                 </article>
               );
             })}
+          </div>
+
+          <div className="mt-5 flex justify-center">
+            <WhatsAppShareButton className="w-full sm:w-auto" />
           </div>
         </section>
       ) : (

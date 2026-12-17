@@ -4,6 +4,7 @@ import { PageRoute } from '../../../App';
 import { CREATOR_TOOLS_SEO_DATA } from '../../../data/creatorToolsSeoData';
 import CreatorPromoBanner from './CreatorPromoBanner';
 import CreatorFaqSection from './CreatorFaqSection';
+import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
 interface NameFrame {
   id: string;
@@ -775,6 +776,10 @@ export default function StylishFontGenerator({ onNavigate }: StylishFontGenerato
               </article>
             );
           })}
+        </div>
+
+        <div className="pt-2 flex justify-center">
+          <WhatsAppShareButton className="w-full sm:w-auto" />
         </div>
       </section>
 

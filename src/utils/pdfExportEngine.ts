@@ -254,18 +254,10 @@ export async function exportHighResolutionPdf({
       )
     );
 
-    // Full HD 300 DPI print scale (794px * 3 = 2382px wide, ~300 DPI on standard A4)
+    // Full HD 300 DPI print scale (794px * 3 = 2382px wide, 300 DPI on standard A4)
     // Mobile preview in all tools remains lightweight and instantaneous using pure CSS transform scaling.
     // Full HD canvas rendering is ONLY executed on download button click.
-    // On mobile browsers (notably iOS Safari), cap scale on extra-tall multi-item sheets so canvas never exceeds 4096px.
-    const isMobileDevice =
-      typeof navigator !== 'undefined' &&
-      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-    const maxDim = Math.max(targetWidthPx, measuredHeight);
-    const renderScale =
-      isMobileDevice && maxDim * 3 > 4096
-        ? Math.max(1.5, Math.floor((4096 / maxDim) * 100) / 100)
-        : 3;
+    const renderScale = 3;
 
     canvas = await html2canvas(clonedSheet, {
       scale: renderScale,

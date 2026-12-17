@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import SeoSection from '../components/common/SeoSection';
+import WhatsAppShareButton from '../components/common/WhatsAppShareButton';
 import { PHOTO_PDF_SEO_DATA } from '../data/toolSeoData';
 
 interface PhotoPdfMakerProps {
@@ -765,6 +766,13 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span className="text-xs text-slate-500">
+                  Preview ready! Doston ke saath yeh free Photo PDF tool share karein:
+                </span>
+                <WhatsAppShareButton className="w-full sm:w-auto" />
               </div>
             </div>
           )}

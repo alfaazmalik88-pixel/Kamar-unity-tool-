@@ -27,6 +27,7 @@ import FaqSection from "./components/FaqSection";
 import SeoGuide from "./components/SeoGuide";
 import LegalModals, { LegalModalType } from "./components/LegalModals";
 import EligibilitySlipModal from "./components/EligibilitySlipModal";
+import WhatsAppShareButton from "../../components/common/WhatsAppShareButton";
 
 export type CategoryType = "GEN" | "OBC" | "SC_ST" | "PWD" | "EWS";
 
@@ -1749,6 +1750,8 @@ Online Age Calculator: https://onlineagecalculator.app`;
                 )}
                 <span>{copied ? "रिजल्ट कॉपी हो गया! (Copied to Clipboard)" : "📋 रिजल्ट कॉपी करें (Copy Details)"}</span>
               </button>
+
+              <WhatsAppShareButton fullWidth label="Share This Tool on WhatsApp" />
             </div>
           </section>
         )}
