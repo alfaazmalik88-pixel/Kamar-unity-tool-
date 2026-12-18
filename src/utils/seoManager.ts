@@ -491,9 +491,11 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
     setOrUpdateMeta('property', 'og:type', 'article');
     setOrUpdateMeta('property', 'og:url', canonicalUrl);
     setOrUpdateMeta('property', 'og:site_name', BRAND_NAME);
+    setOrUpdateMeta('property', 'og:image', `${PRIMARY_ORIGIN}/logo.png`);
     setOrUpdateMeta('name', 'twitter:card', 'summary_large_image');
     setOrUpdateMeta('name', 'twitter:title', blogTitle);
     setOrUpdateMeta('name', 'twitter:description', blogDesc);
+    setOrUpdateMeta('name', 'twitter:image', `${PRIMARY_ORIGIN}/logo.png`);
     setOrUpdateCanonical(canonicalUrl);
 
     setSingleJsonLd([
@@ -561,12 +563,21 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
   setOrUpdateMeta('property', 'og:type', 'website');
   setOrUpdateMeta('property', 'og:url', canonicalUrl);
   setOrUpdateMeta('property', 'og:site_name', BRAND_NAME);
+  setOrUpdateMeta('property', 'og:image', `${PRIMARY_ORIGIN}/logo.png`);
   setOrUpdateMeta('name', 'twitter:card', 'summary_large_image');
   setOrUpdateMeta('name', 'twitter:title', config.title);
   setOrUpdateMeta('name', 'twitter:description', config.description);
+  setOrUpdateMeta('name', 'twitter:image', `${PRIMARY_ORIGIN}/logo.png`);
   setOrUpdateCanonical(canonicalUrl);
 
   const jsonLdSchemas: unknown[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: BRAND_NAME,
+      url: PRIMARY_ORIGIN,
+      logo: `${PRIMARY_ORIGIN}/logo-mark.png`,
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

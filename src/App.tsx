@@ -439,16 +439,13 @@ export const ALL_10_TOOLS: ToolCardDef[] = [
 export default function App() {
   const [activePage, setActivePage] = useState<PageRoute>(() => {
     const parsed = parseCurrentUrlRoute();
-    if (parsed.page !== 'home') return parsed.page;
-    const saved = localStorage.getItem('smart_hub_active_page') as PageRoute | null;
-    if (saved && saved in PAGE_META_MAP) return saved;
-    return 'home';
+    return parsed.page;
   });
 
   const [activeBlogSlug, setActiveBlogSlug] = useState<string>(() => {
     const parsed = parseCurrentUrlRoute();
     if (parsed.blogSlug) return parsed.blogSlug;
-    return localStorage.getItem('smart_hub_active_blog_slug') || ALL_BLOG_LIST[0].slug;
+    return ALL_BLOG_LIST[0].slug;
   });
 
   const [selectedBlogToolFilter, setSelectedBlogToolFilter] = useState<any>('all');
@@ -466,13 +463,8 @@ export default function App() {
   // Success payment notification
   const [paymentSuccessMsg, setPaymentSuccessMsg] = useState<string | null>(null);
 
-  // Persistence, URL Sync & Unique SEO Meta per Page/Tool/Blog
+  // URL Sync & Unique SEO Meta per Page/Tool/Blog
   useEffect(() => {
-    localStorage.setItem('smart_hub_active_page', activePage);
-    if (activeBlogSlug) {
-      localStorage.setItem('smart_hub_active_blog_slug', activeBlogSlug);
-    }
-
     if (activePage === 'blogPost') {
       const blogObj = getBlogBySlug(activeBlogSlug) || ALL_BLOG_LIST[0];
       applyPageSeoMeta('blogPost', blogObj);

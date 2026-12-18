@@ -80,7 +80,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             className="inline-flex items-center gap-1.5 font-bold text-sky-700 hover:text-sky-900 cursor-pointer whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to All Tools (14)</span>
+            <span>Back to All Tools (16)</span>
           </button>
         </div>
       </div>
@@ -142,7 +142,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                   <p>
                     <strong>FastUtility</strong> (hosted at{' '}
                     <strong className="text-slate-900">https://viralclipai.in</strong> as a{' '}
-                    <strong>ViralClipAI</strong> utility hub) brings together 14 essential everyday
+                    <strong>ViralClipAI</strong> utility hub) brings together 16 essential everyday
                     tools in one clean, fast-loading web application—without forcing signups, app
                     installations, or intrusive popups.
                   </p>
@@ -308,9 +308,10 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                   </h2>
                   <p>
                     At <strong>FastUtility (viralclipai.in)</strong>, your privacy comes first. All
-                    14 tools—including Passport Photo &amp; Signature Resizer, Name &amp; Date on
-                    Photo Maker, Shaadi Bio-Data Maker, CV/Resume Maker, GST Invoice Generator,
-                    Cash Memo Maker, UPI QR Generator, Photo PDF Maker, and all Creator Tools—run{' '}
+                    16 tools—including GST Bill Maker &amp; Khata Book, Indian Land Area Converter,
+                    Khatauni Calculator, Passport Photo &amp; Signature Resizer, Name &amp; Date on
+                    Photo Maker, Shaadi Bio-Data Maker, CV/Resume Maker, Cash Memo Maker, UPI QR
+                    Generator, Photo PDF Maker, and all Creator Tools—run{' '}
                     <strong>100% locally inside your web browser</strong> using HTML5 Canvas and
                     client-side JavaScript. Your uploaded photos, signatures, family biodata,
                     resumes, and business bills are <strong>never uploaded to or saved on our servers</strong>.
