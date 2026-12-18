@@ -11,7 +11,7 @@ interface AgeCalculatorProps {
 export default function AgeCalculator({ onBack }: AgeCalculatorProps) {
   return (
     <div className="min-h-screen flex flex-col bg-[#090D16] text-slate-100">
-      <div className="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-2.5 flex items-center justify-between">
+      <div className="no-print relative z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-2.5 flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}

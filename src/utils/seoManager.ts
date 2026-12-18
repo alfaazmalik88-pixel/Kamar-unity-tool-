@@ -1,6 +1,9 @@
 import { PageRoute } from '../App';
 import { ToolBlogItem, getBlogBySlug } from '../data/toolBlogs';
 import { CREATOR_TOOLS_SEO_DATA, CreatorToolRouteId } from '../data/creatorToolsSeoData';
+import { HOME_FAQS } from '../components/common/HomeFaqSection';
+import { KHATAUNI_FAQS, LAND_CONVERTER_FAQS } from '../land-app/data/landFaqs';
+import { GST_INVOICE_FAQS, KHATA_BOOK_FAQS } from '../gst-app/src/components/SEOMetadata';
 
 export const PRIMARY_DOMAIN = 'viralclipai.in';
 export const PRIMARY_ORIGIN = 'https://viralclipai.in';
@@ -16,11 +19,11 @@ export interface PageMetaConfig {
 
 export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   home: {
-    title: 'FastUtility – Free GST Bill Maker, Sarkari Exam & PDF Tools 2027',
+    title: 'FastUtility – Free GST Bill Maker, Sarkari Exam, Land & PDF Tools 2027',
     description:
-      'FastUtility offers 14 fast browser-native tools for 2027: GST Bill Maker PDF, Passport Photo & Signature Resizer (20KB-50KB), Shaadi Bio-Data PDF, ATS Resume Builder, UPI QR & Cash Memo Maker.',
+      'FastUtility offers 16 fast browser-native tools for 2027: GST Bill Maker PDF, Indian Land Area Converter, Khatauni Hectare & Hissa Calculator, Passport Photo & Signature Resizer (20KB-50KB), Shaadi Bio-Data PDF, ATS Resume Builder & UPI QR Maker.',
     keywords:
-      'fastutility, gst bill maker online 2027, gst invoice generator pdf 2027, sarkari exam tools 2027, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
+      'fastutility, gst bill maker online 2027, indian land area converter, khatauni calculator hectare hissa, bigha biswa katha gaj converter, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
     canonicalPath: '/',
     displayPath: 'viralclipai.in',
   },
@@ -96,6 +99,24 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     canonicalPath: '/gst-bill-maker',
     displayPath: 'viralclipai.in/gst-bill-maker',
   },
+  gstCalculator: {
+    title: 'GST Calculator Online (CGST, SGST & IGST + HSN Codes) 2027 | FastUtility',
+    description:
+      'Calculate Inclusive & Exclusive GST (3%, 5%, 12%, 18%, 28%) with instant CGST/SGST/IGST split, profit margin & official HSN/SAC codes across 16 Indian business categories on FastUtility.',
+    keywords:
+      'gst calculator india 2027, cgst sgst igst calculator online, hsn code gst rate finder, inclusive exclusive gst formula calculator, viralclipai.in gst calculator',
+    canonicalPath: '/gst-calculator-invoice',
+    displayPath: 'viralclipai.in/gst-calculator-invoice',
+  },
+  gstKhataBook: {
+    title: 'Online Udhar Khata Book & WhatsApp Reminder Tool 2027 | FastUtility',
+    description:
+      'Free online udhar khata book and credit debit ledger for Indian shopkeepers on FastUtility. Track customer balances, add goods, and send 1-click WhatsApp payment reminders with 100% browser privacy.',
+    keywords:
+      'fastutility khata book 2027, online udhar khata free 2027, whatsapp khata reminder tool 2027, free credit debit book for shopkeeper, viralclipai.in khata book',
+    canonicalPath: '/gst-khata-book',
+    displayPath: 'viralclipai.in/gst-khata-book',
+  },
   biodata: {
     title: 'Free Shaadi Bio-Data Maker Online PDF 2027 | FastUtility',
     description:
@@ -140,27 +161,54 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     canonicalPath: CREATOR_TOOLS_SEO_DATA.stylishFont.canonicalPath,
     displayPath: CREATOR_TOOLS_SEO_DATA.stylishFont.displayPath,
   },
-  blogs: {
-    title: '50 Sarkari Exam, Business & Creator Hinglish Guides 2027 | FastUtility',
+  landConverter: {
+    title: 'Indian Land & Plot Area Converter (Bigha, Biswa, Gaj, Acre) | FastUtility',
     description:
-      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 50 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Railway photo/signature specs, DOP rules, UPI QR codes, Cash Memos, GST billing, CV, Biodata & Creator Tools.',
+      'State-wise Indian land & plot area conversion across Bigha (Pucca/Kaccha), Biswa, Katha, Guntha, Kanal, Marla, Cent, Gaj, Sq Ft, Acre, and Hectare for UP, Bihar, Rajasthan, MP, Haryana & Punjab on FastUtility (viralclipai.in).',
     keywords:
-      'fastutility blogs 2027, viralclipai.in blogs 2027, sarkari exam photo size guide 2027, ssc dop rules hinglish 2027, upi qr code guide 2027, gst invoice rules india 2027, shadi biodata tips 2027',
+      'indian land area converter, bigha to gaj, bigha to sq ft, hectare to bigha, kanal marla calculator, guntha to sq ft, plot area converter india, viralclipai.in land converter',
+    canonicalPath: '/land-area-converter',
+    displayPath: 'viralclipai.in/land-area-converter',
+  },
+  khatauni: {
+    title: 'Khatauni Calculator (4-Decimal Hectare Raqba & Hissa / Batwara) | FastUtility',
+    description:
+      'Convert 4-decimal Bhulekh Khatauni Hectare (Raqba) into Bigha, Biswa, Katha, Gaj & Sq Ft, compute Hissa / Batwara co-owner shares, and access official Bhulekh portals on FastUtility (viralclipai.in).',
+    keywords:
+      'khatauni calculator, hectare to bigha up, khatauni raqba converter, hissa batwara calculator, up bhulekh calculator, 4 decimal hectare to gaj, viralclipai.in khatauni',
+    canonicalPath: '/khatauni-calculator',
+    displayPath: 'viralclipai.in/khatauni-calculator',
+  },
+  landBlogs: {
+    title: '10 Hinglish Land, Bigha & Khatauni Calculator Guides | FastUtility',
+    description:
+      'Read 10 detailed Hinglish guides covering Bigha vs Biswa, Gaj vs Sq Ft, Acre, Kanal/Marla, Khatauni 4-decimal Hectare Raqba, Hissa Batwara, and UP Bhulekh online.',
+    keywords:
+      'land conversion hinglish guide, khatauni kaise dekhein, pucca vs kaccha bigha, hissa batwara guide, bigha gaj katha guide',
+    canonicalPath: '/land-blogs',
+    displayPath: 'viralclipai.in/land-blogs',
+  },
+  blogs: {
+    title: '60 Sarkari Exam, Land, Business & Creator Hinglish Guides 2027 | FastUtility',
+    description:
+      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 60 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Land & Khatauni conversion, UPI QR codes, Cash Memos, GST billing, CV, Biodata & Creator Tools.',
+    keywords:
+      'fastutility blogs 2027, viralclipai.in blogs 2027, sarkari exam photo size guide 2027, land area bigha khatauni guide, upi qr code guide 2027, gst invoice rules india 2027, shadi biodata tips 2027',
     canonicalPath: '/blogs',
     displayPath: 'viralclipai.in/blogs',
   },
   blogPost: {
-    title: 'Official Sarkari Exam & Business Document Guide 2027 | FastUtility',
+    title: 'Official Sarkari Exam, Land & Business Document Guide 2027 | FastUtility',
     description:
-      'Step-by-step Hinglish guide 2027 with official portal dimensions, KB size limits, and instant browser-based formatting tools on FastUtility (viralclipai.in).',
-    keywords: 'fastutility blog 2027, viralclipai.in blog 2027, sarkari exam guide 2027, document specifications 2027',
-    canonicalPath: '/blogs',
+      'Step-by-step Hinglish guide 2027 with official portal dimensions, conversion tables, and instant browser-based utility tools on FastUtility (viralclipai.in).',
+    keywords: 'fastutility blog 2027, viralclipai.in blog 2027, sarkari exam guide 2027, khatauni land guide',
+    canonicalPath: '/blog',
     displayPath: 'viralclipai.in/blog',
   },
   about: {
     title: 'About Us – Privacy-First Browser Utility Hub | FastUtility',
     description:
-      'Learn about FastUtility, offering 14 fast, 100% browser-native tools for GST billing, Sarkari exams, PDF documents, and social creators with complete client-side privacy.',
+      'Learn about FastUtility, offering 16 fast, 100% browser-native tools for GST billing, Land & Khatauni calculation, Sarkari exams, PDF documents, and social creators with complete client-side privacy.',
     keywords: 'about fastutility, browser utility hub india, client-side tools india, gst bill maker india',
     canonicalPath: '/about',
     displayPath: 'viralclipai.in/about',
@@ -211,13 +259,21 @@ const PATH_TO_ROUTE_MAP: Record<string, PageRoute> = {
   '/gst-bill-maker': 'gst',
   '/gst-invoice-maker': 'gst',
   '/gst-bill': 'gst',
-  '/gst-calculator-invoice': 'gst',
+  '/gst-calculator-invoice': 'gstCalculator',
+  '/gst-khata-book': 'gstKhataBook',
+  '/khata-book': 'gstKhataBook',
   '/marriage-biodata-maker': 'biodata',
   '/tools/reels-safe-zone-checker': 'reelsSafeZone',
   '/tools/youtube-thumbnail-downloader': 'ytThumbnail',
   '/tools/reels-script-timer': 'scriptTimer',
   '/tools/instagram-caption-formatter': 'igCaption',
   '/tools/stylish-font-bgmi-name-generator': 'stylishFont',
+  '/land-area-converter': 'landConverter',
+  '/area-converter': 'landConverter',
+  '/land-converter': 'landConverter',
+  '/khatauni-calculator': 'khatauni',
+  '/khatauni': 'khatauni',
+  '/land-blogs': 'landBlogs',
   '/blogs': 'blogs',
   '/about': 'about',
   '/contact': 'contact',
@@ -227,6 +283,16 @@ const PATH_TO_ROUTE_MAP: Record<string, PageRoute> = {
   '/refund-policy': 'refundPolicy',
 };
 
+const ALIAS_PATHS = new Set<string>([
+  '/gst-invoice-maker',
+  '/gst-bill',
+  '/khata-book',
+  '/area-converter',
+  '/land-converter',
+  '/khatauni',
+  '/privacy',
+]);
+
 /**
  * Parses the current browser URL path into a PageRoute and optional standalone blog slug.
  */
@@ -235,6 +301,8 @@ export function parseCurrentUrlRoute(): { page: PageRoute; blogSlug: string | nu
     return { page: 'home', blogSlug: null };
   }
   const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
+
   if (rawPath.startsWith('/blog/') || rawPath.startsWith('/blogs/')) {
     const slug = rawPath.replace(/^\/blogs?\//, '').trim();
     if (slug && getBlogBySlug(slug)) {
@@ -242,6 +310,14 @@ export function parseCurrentUrlRoute(): { page: PageRoute; blogSlug: string | nu
     }
     return { page: 'blogs', blogSlug: null };
   }
+
+  if (
+    (rawPath === '/gst-bill-maker' || rawPath === '/gst-invoice-maker' || rawPath === '/gst-bill') &&
+    (rawHash === 'khata' || rawHash === 'khatabook')
+  ) {
+    return { page: 'gstKhataBook', blogSlug: null };
+  }
+
   const matchedPage = PATH_TO_ROUTE_MAP[rawPath];
   if (matchedPage) {
     return { page: matchedPage, blogSlug: null };
@@ -250,24 +326,34 @@ export function parseCurrentUrlRoute(): { page: PageRoute; blogSlug: string | nu
 }
 
 /**
- * Updates browser address bar URL without page reload so every page and blog has its own URL.
+ * Updates browser address bar URL without page reload so every page and blog has its own canonical URL.
  */
 export function syncBrowserUrl(page: PageRoute, blogSlug?: string | null, replace = false) {
   if (typeof window === 'undefined') return;
   let targetPath = '/';
   if (page === 'blogPost' && blogSlug) {
     targetPath = `/blog/${blogSlug}`;
-  } else if (page === 'gst' && window.location.pathname === '/gst-calculator-invoice') {
-    targetPath = '/gst-calculator-invoice';
   } else if (PAGE_META_MAP[page]) {
     targetPath = PAGE_META_MAP[page].canonicalPath;
   }
-  if (window.location.pathname !== targetPath) {
+
+  const currentPath = window.location.pathname;
+  const normalizedCurrent = currentPath.replace(/\/+$/, '') || '/';
+  const isAliasUrl =
+    ALIAS_PATHS.has(normalizedCurrent) ||
+    (page === 'blogPost' && currentPath.startsWith('/blogs/')) ||
+    (page === 'gstKhataBook' && window.location.hash.includes('khata'));
+
+  if (currentPath !== targetPath || isAliasUrl) {
     try {
-      if (replace) {
-        window.history.replaceState({ page, blogSlug: blogSlug || null }, '', targetPath);
+      const targetUrl =
+        page === 'gstCalculator' && window.location.hash
+          ? `${targetPath}${window.location.hash}`
+          : targetPath;
+      if (replace || isAliasUrl) {
+        window.history.replaceState({ page, blogSlug: blogSlug || null }, '', targetUrl);
       } else {
-        window.history.pushState({ page, blogSlug: blogSlug || null }, '', targetPath);
+        window.history.pushState({ page, blogSlug: blogSlug || null }, '', targetUrl);
       }
     } catch {
       // Ignore history API restrictions in sandboxed environments
@@ -347,7 +433,49 @@ function setSingleJsonLd(schemaObj: unknown) {
   primaryScript.textContent = JSON.stringify(schemaObj);
 }
 
+function deduplicateHeadMetaTags() {
+  const allTitles = document.head.querySelectorAll('title');
+  allTitles.forEach((t, idx) => {
+    if (idx > 0) t.remove();
+  });
+
+  const allCanonicals = document.head.querySelectorAll('link[rel="canonical"]');
+  allCanonicals.forEach((link, idx) => {
+    if (idx > 0) link.remove();
+  });
+
+  const allLdScripts = document.querySelectorAll('script[type="application/ld+json"]');
+  allLdScripts.forEach((script, idx) => {
+    if (idx > 0) script.remove();
+  });
+
+  const seenNames = new Set<string>();
+  const seenProperties = new Set<string>();
+  document.head.querySelectorAll('meta').forEach((meta) => {
+    const name = meta.getAttribute('name');
+    const prop = meta.getAttribute('property');
+    if (name) {
+      const normalized = name.toLowerCase();
+      if (seenNames.has(normalized)) {
+        meta.remove();
+        return;
+      }
+      seenNames.add(normalized);
+    }
+    if (prop) {
+      const normalized = prop.toLowerCase();
+      if (seenProperties.has(normalized)) {
+        meta.remove();
+        return;
+      }
+      seenProperties.add(normalized);
+    }
+  });
+}
+
 export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | null) {
+  deduplicateHeadMetaTags();
+
   if (activeBlog) {
     const blogTitle = `${activeBlog.title} | FastUtility`;
     const blogDesc = activeBlog.excerpt;
@@ -400,7 +528,7 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
           {
             '@type': 'ListItem',
             position: 2,
-            name: '45 Exam & Business Guides',
+            name: '60 Hinglish Guides',
             item: `${PRIMARY_ORIGIN}/blogs`,
           },
           {
@@ -490,13 +618,27 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
     },
   ];
 
-  // Attach FAQPage Schema for dedicated Creator & Social Media Tool pages
-  if (page in CREATOR_TOOLS_SEO_DATA) {
-    const creatorSeo = CREATOR_TOOLS_SEO_DATA[page as CreatorToolRouteId];
+  // Attach FAQPage Schema for Home, Land/Khatauni, GST, and Creator Tool pages
+  const faqEntries: { question: string; answer: string }[] | null =
+    page in CREATOR_TOOLS_SEO_DATA
+      ? CREATOR_TOOLS_SEO_DATA[page as CreatorToolRouteId].faqs
+      : page === 'landConverter'
+      ? LAND_CONVERTER_FAQS
+      : page === 'khatauni'
+      ? KHATAUNI_FAQS
+      : page === 'gst'
+      ? GST_INVOICE_FAQS.map((f) => ({ question: f.q, answer: f.a }))
+      : page === 'gstKhataBook'
+      ? KHATA_BOOK_FAQS.map((f) => ({ question: f.q, answer: f.a }))
+      : page === 'home'
+      ? HOME_FAQS
+      : null;
+
+  if (faqEntries && faqEntries.length > 0) {
     jsonLdSchemas.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: creatorSeo.faqs.map((faq) => ({
+      mainEntity: faqEntries.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
         acceptedAnswer: {

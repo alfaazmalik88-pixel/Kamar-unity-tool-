@@ -651,7 +651,29 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
               Export resolution: <span className="font-mono font-bold text-slate-700 tabular-nums">1080 × 1920 px</span> (Lossless PNG)
             </p>
 
-            <div className="mt-4 w-full max-w-[340px]">
+            <div className="mt-4 w-full max-w-[340px] space-y-2.5">
+              <button
+                type="button"
+                onClick={handleDownloadPng}
+                className={`w-full py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm ${
+                  downloadFeedback
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-sky-600 hover:bg-sky-700 text-white'
+                }`}
+              >
+                {downloadFeedback ? (
+                  <>
+                    <Check className="w-4 h-4 shrink-0" />
+                    <span>Safe-Zone Preview PNG Downloaded!</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4 shrink-0" />
+                    <span>Download Safe-Zone Preview PNG</span>
+                  </>
+                )}
+              </button>
+
               <WhatsAppShareButton fullWidth />
             </div>
           </div>

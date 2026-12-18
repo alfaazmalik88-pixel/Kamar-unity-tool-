@@ -23,9 +23,6 @@ import {
   FileText,
   Download,
 } from "lucide-react";
-import FaqSection from "./components/FaqSection";
-import SeoGuide from "./components/SeoGuide";
-import LegalModals, { LegalModalType } from "./components/LegalModals";
 import EligibilitySlipModal from "./components/EligibilitySlipModal";
 import WhatsAppShareButton from "../../components/common/WhatsAppShareButton";
 
@@ -492,7 +489,6 @@ export default function App() {
 
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AgeCalculationResult | null>(null);
-  const [activeModal, setActiveModal] = useState<LegalModalType>(null);
   const [showSlipModal, setShowSlipModal] = useState<boolean>(false);
 
   const hiddenTargetDateRef = useRef<HTMLInputElement>(null);
@@ -1786,67 +1782,6 @@ Online Age Calculator: https://onlineagecalculator.app`;
         </p>
       </div>
 
-      {/* SEO Step-by-Step Guide for Googlebot & Users */}
-      <SeoGuide />
-
-      {/* Frequently Asked Questions (FAQ) Section */}
-      <FaqSection />
-
-      {/* Googlebot & AdSense Compliant Footer */}
-      <footer
-        id="mainFooter"
-        className="w-full max-w-[480px] mt-4 pt-4 border-t border-slate-200 text-center text-xs text-slate-500 space-y-3 pb-8"
-      >
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-medium text-slate-600">
-          <button
-            type="button"
-            onClick={() => setActiveModal("privacy")}
-            className="hover:text-blue-600 underline underline-offset-2 transition cursor-pointer"
-          >
-            Privacy Policy
-          </button>
-          <span>•</span>
-          <button
-            type="button"
-            onClick={() => setActiveModal("terms")}
-            className="hover:text-blue-600 underline underline-offset-2 transition cursor-pointer"
-          >
-            Terms & Conditions
-          </button>
-          <span>•</span>
-          <button
-            type="button"
-            onClick={() => {
-              const el = document.getElementById("faqSection");
-              el?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="hover:text-blue-600 underline underline-offset-2 transition cursor-pointer"
-          >
-            FAQ
-          </button>
-          <span>•</span>
-          <button
-            type="button"
-            onClick={() => setActiveModal("about")}
-            className="hover:text-blue-600 underline underline-offset-2 transition cursor-pointer"
-          >
-            About Us
-          </button>
-          <span>•</span>
-          <button
-            type="button"
-            onClick={() => setActiveModal("contact")}
-            className="hover:text-blue-600 underline underline-offset-2 transition cursor-pointer"
-          >
-            Contact
-          </button>
-        </div>
-
-        <p className="text-[11px] text-slate-400">
-          © {new Date().getFullYear()} Sarkari Age Calculator (सरकारी उम्र निकालें). All rights reserved.
-        </p>
-      </footer>
-
       {/* Mobile Sticky Quick Action Bar (Only shows on mobile when result is active) */}
       {result && (
         <aside
@@ -1918,9 +1853,6 @@ Online Age Calculator: https://onlineagecalculator.app`;
           targetDateFormatted={`${tDay ? tDay.padStart(2, "0") : "00"}/${tMonth ? tMonth.padStart(2, "0") : "00"}/${tYear || "0000"}`}
         />
       )}
-
-      {/* Legal & Compliance Modals (Privacy, Terms, About, Contact) */}
-      <LegalModals activeModal={activeModal} onClose={() => setActiveModal(null)} />
     </div>
   );
 }

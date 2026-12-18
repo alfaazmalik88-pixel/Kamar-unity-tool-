@@ -57,6 +57,14 @@ export const KHATA_BOOK_FAQS = [
 
 export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }) => {
   useEffect(() => {
+    // Invoice (/gst-bill-maker) and Khata Book (/gst-khata-book) SEO are managed centrally by seoManager.ts
+    if (activeView !== 'calculator') return;
+
+    const allTitles = document.head.querySelectorAll('title');
+    allTitles.forEach((t, idx) => {
+      if (idx > 0) t.remove();
+    });
+
     // Helper to update or create meta tags (ensuring zero duplicates)
     const setMetaTag = (attr: 'name' | 'property', key: string, content: string) => {
       const allElements = document.querySelectorAll(`meta[${attr}="${key}"]`);
@@ -91,58 +99,19 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       canonicalLink.setAttribute('href', url);
     };
 
-    let pageTitle = '';
-    let metaDescription = '';
-    let metaKeywords = '';
-    let canonicalUrl = '';
-    let appName = '';
-    let appDescription = '';
-    let faqsList: { q: string; a: string }[] = [];
-    let breadcrumbName = '';
-
     const baseOrigin = 'https://viralclipai.in';
-
-    if (activeView === 'khatabook') {
-      // PAGE 3: KHATA BOOK
-      pageTitle = 'Online Udhar Khata Book & WhatsApp Reminder Tool 2027 | FastUtility';
-      metaDescription =
-        'Free online udhar khata book and credit debit ledger for Indian shopkeepers on FastUtility. Track customer balances, add goods, and send 1-click WhatsApp payment reminders with 100% browser privacy.';
-      metaKeywords =
-        'fastutility khata book 2027, online udhar khata free 2027, whatsapp khata reminder tool 2027, free credit debit book for shopkeeper';
-      canonicalUrl = `${baseOrigin}/gst-bill-maker`;
-      appName = 'FastUtility Online Udhar Khata Book';
-      appDescription =
-        'Free digital credit debit bahi khata with 1-click WhatsApp reminders, itemized goods management, and 100% offline device storage.';
-      faqsList = KHATA_BOOK_FAQS;
-      breadcrumbName = 'Udhar Khata Book';
-    } else if (activeView === 'invoice') {
-      // PAGE 2: GST BILL MAKER (/gst-bill-maker)
-      pageTitle = 'GST Bill Maker Online PDF – Free GST Tax Invoice Generator 2027 | FastUtility';
-      metaDescription =
-        'Create professional A4 GST Tax Invoice & Bill PDF online with automatic CGST, SGST & IGST calculation, HSN codes, and 20 business bill themes on FastUtility. No login required.';
-      metaKeywords =
-        'gst bill maker online 2027, gst invoice generator pdf 2027, free gst bill format a4 2027, cgst sgst igst tax invoice maker, fastutility gst bill maker';
-      canonicalUrl = `${baseOrigin}/gst-bill-maker`;
-      appName = 'FastUtility GST Bill Maker';
-      appDescription =
-        'Instant professional A4 GST Bill Maker & Tax Invoice PDF generator with auto CGST/SGST/IGST splitting, offline save, and 20 business themes.';
-      faqsList = GST_INVOICE_FAQS;
-      breadcrumbName = 'GST Bill Maker';
-    } else {
-      // PAGE 1: CALCULATOR
-      const hsnList = category.hsnCodeList.slice(0, 4).map(h => `HSN ${h.code}`).join(', ');
-      pageTitle = `${category.title} – Online Vyapar & GST Calculator 2027 | FastUtility`;
-      metaDescription = category.metaDescription;
-      metaKeywords = `fastutility 2027, ${category.title.toLowerCase()} 2027, ${category.slug.replace(/-/g, ' ')}, ${hsnList}, ${category.defaultGSTRate}% gst calculator 2027`;
-      canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
-      appName = `FastUtility – ${category.title}`;
-      appDescription = category.metaDescription;
-      faqsList = [
-        ...CALCULATOR_FAQS,
-        ...category.faqs.map(f => ({ q: f.question, a: f.answer })),
-      ];
-      breadcrumbName = category.title;
-    }
+    const hsnList = category.hsnCodeList.slice(0, 4).map(h => `HSN ${h.code}`).join(', ');
+    const pageTitle = `${category.title} – Online Vyapar & GST Calculator 2027 | FastUtility`;
+    const metaDescription = category.metaDescription;
+    const metaKeywords = `fastutility 2027, ${category.title.toLowerCase()} 2027, ${category.slug.replace(/-/g, ' ')}, ${hsnList}, ${category.defaultGSTRate}% gst calculator 2027`;
+    const canonicalUrl = `${baseOrigin}/gst-calculator-invoice`;
+    const appName = `FastUtility – ${category.title}`;
+    const appDescription = category.metaDescription;
+    const faqsList = [
+      ...CALCULATOR_FAQS,
+      ...category.faqs.map(f => ({ q: f.question, a: f.answer })),
+    ];
+    const breadcrumbName = category.title;
 
     // 1. Update Document Title
     document.title = pageTitle;

@@ -101,7 +101,7 @@ export default function BlogDirectory({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={`${ALL_BLOG_LIST.length} Hinglish blogs me khojein (UPSC, SSC, QR, GST)...`}
+                  placeholder={`${ALL_BLOG_LIST.length} Hinglish blogs me khojein (UPSC, SSC, Bigha, Khatauni, GST)...`}
                   className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-[#0B192C] border border-slate-700 focus:border-sky-400 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none transition-colors"
                 />
                 {searchQuery && (
@@ -119,7 +119,7 @@ export default function BlogDirectory({
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Sabhi 14 Tools</span>
+                <span>Sabhi 16 Tools</span>
               </button>
             </div>
           </div>

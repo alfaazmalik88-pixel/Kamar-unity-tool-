@@ -26,6 +26,8 @@ import {
   Timer,
   AlignLeft,
   Type,
+  Compass,
+  Calculator,
 } from 'lucide-react';
 import {
   ALL_BLOG_LIST,
@@ -63,6 +65,8 @@ const TOOL_ICONS: Record<
   scriptTimer: Timer,
   igCaption: AlignLeft,
   stylishFont: Type,
+  landConverter: Compass,
+  khatauni: Calculator,
 };
 
 export const BLOG_TOOL_THEMES: Record<
@@ -233,6 +237,28 @@ export const BLOG_TOOL_THEMES: Record<
     iconBox: 'bg-emerald-50 text-emerald-600 border-emerald-200',
     badgeBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
   },
+  landConverter: {
+    name: 'Indian Land & Plot Area Converter',
+    shortName: 'Land Converter',
+    spec: 'Bigha · Gaj · Acre',
+    path: 'viralclipai.in/land-area-converter',
+    topBar: 'bg-emerald-700',
+    btnStyle: 'bg-emerald-700 hover:bg-emerald-800 text-white',
+    accentText: 'text-emerald-800',
+    iconBox: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    badgeBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+  },
+  khatauni: {
+    name: 'Khatauni Calculator (Hectare & Hissa)',
+    shortName: 'Khatauni Calc',
+    spec: '4-Decimal Ha · Hissa',
+    path: 'viralclipai.in/khatauni-calculator',
+    topBar: 'bg-teal-700',
+    btnStyle: 'bg-teal-700 hover:bg-teal-800 text-white',
+    accentText: 'text-teal-800',
+    iconBox: 'bg-teal-50 text-teal-700 border-teal-200',
+    badgeBg: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
+  },
 };
 
 const PARAGRAPH_HEADINGS = [
@@ -292,8 +318,22 @@ export default function BlogPostPage({
     },
   ];
 
-  const handleCopyUrl = () => {
-    navigator.clipboard.writeText(canonicalFullUrl);
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(canonicalFullUrl);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = canonicalFullUrl;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
     setCopiedUrl(true);
     setTimeout(() => setCopiedUrl(false), 2500);
   };
@@ -301,7 +341,13 @@ export default function BlogPostPage({
   const handleShareWhatsApp = () => {
     const text = `${article.title} — Step-by-step Hinglish guide padhein aur free tool use karein FastUtility par: ${canonicalFullUrl}`;
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (

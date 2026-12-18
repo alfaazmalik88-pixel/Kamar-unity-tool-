@@ -734,6 +734,10 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
   };
 
   const handleDownloadClick = () => {
+    if (isUnlocked) {
+      downloadRoyalPDF();
+      return;
+    }
     setPaymentError('');
     setPaymentReceipt(null);
     setShowPaymentModal(true);
@@ -749,7 +753,6 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
     setShowPaymentModal(false);
     if (paymentReceipt) {
       setPaymentReceipt(null);
-      setUnlockedTemplates([]);
     }
   };
 
@@ -772,7 +775,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
         checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
-        setUnlockedTemplates([selectedTemplateId]);
+        setUnlockedTemplates((prev) =>
+          prev.includes(selectedTemplateId) ? prev : [...prev, selectedTemplateId]
+        );
         setMobileTab('preview');
         setTimeout(() => {
           downloadRoyalPDF();
@@ -1519,9 +1524,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 {renderRoyalCrest(primaryColor, secondaryColor)}
               </div>
               <div style={{ fontSize: '11.5px', fontWeight: 700, color: secondaryColor }}>{topHeaderInvocation}</div>
-              <h1 style={{ fontSize: '23px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase', letterSpacing: '1.5px', marginTop: '2px' }}>
+              <div role="heading" aria-level={2} style={{ fontSize: '23px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase', letterSpacing: '1.5px', marginTop: '2px' }}>
                 Marriage Bio-Data
-              </h1>
+              </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'flex-start' }}>
@@ -1581,7 +1586,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
           </div>
           <div style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', gap: '14px', backgroundColor: '#ffffff' }}>
             <div style={{ borderBottom: `2px solid ${primaryColor}`, paddingBottom: '8px' }}>
-              <h1 style={{ fontSize: '23px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase' }}>Marriage Bio-Data</h1>
+              <div role="heading" aria-level={2} style={{ fontSize: '23px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase' }}>Marriage Bio-Data</div>
             </div>
             <div>
               {renderClassicSectionBar('Personal Profile', primaryColor)}
@@ -1614,7 +1619,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               {renderRoyalCrest(primaryColor, secondaryColor)}
               <div>
                 <div style={{ fontSize: '11.5px', fontWeight: 700, color: secondaryColor }}>{topHeaderInvocation}</div>
-                <h1 style={{ fontSize: '23px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase' }}>{fullName || 'Marriage Bio-Data'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '23px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase' }}>{fullName || 'Marriage Bio-Data'}</div>
               </div>
             </div>
             <div>
@@ -1660,7 +1665,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               {renderRoyalCrest('#ffffff', secondaryColor)}
               <div>
                 <div style={{ fontSize: '11.5px', opacity: 0.9, fontWeight: 700 }}>{topHeaderInvocation}</div>
-                <h1 style={{ fontSize: '23px', fontWeight: 900, textTransform: 'uppercase', marginTop: '2px' }}>{fullName || 'Marriage Bio-Data'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '23px', fontWeight: 900, textTransform: 'uppercase', marginTop: '2px' }}>{fullName || 'Marriage Bio-Data'}</div>
                 <div style={{ fontSize: '12px', opacity: 0.95, marginTop: '2px', fontWeight: 600 }}>{occupation} • {education}</div>
               </div>
             </div>
@@ -1696,7 +1701,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               {renderRoyalCrest(primaryColor, secondaryColor)}
               <div style={{ fontSize: '11.5px', fontWeight: 700, color: secondaryColor, marginBottom: '3px' }}>{topHeaderInvocation}</div>
               {renderRoyalPhotoBox(116, 116, 'medallion', primaryColor, secondaryColor)}
-              <h1 style={{ fontSize: '22px', fontWeight: 900, color: primaryColor, marginTop: '4px' }}>{fullName || 'Marriage Bio-Data'}</h1>
+              <div role="heading" aria-level={2} style={{ fontSize: '22px', fontWeight: 900, color: primaryColor, marginTop: '4px' }}>{fullName || 'Marriage Bio-Data'}</div>
               <div style={{ fontSize: '12px', fontWeight: 700, color: secondaryColor }}>{occupation} • {annualIncome}</div>
             </div>
             <div>
@@ -1760,7 +1765,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 <div style={{ fontSize: '11.5px', fontWeight: 800, color: secondaryColor, letterSpacing: '1.5px' }}>
                   {topHeaderInvocation}
                 </div>
-                <h1
+                <div
+                  role="heading"
+                  aria-level={2}
                   style={{
                     fontFamily: "'Cinzel', Georgia, serif",
                     fontSize: '23px',
@@ -1771,7 +1778,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                   }}
                 >
                   Shahi Matrimonial Biodata
-                </h1>
+                </div>
                 {renderRoyalDivider(secondaryColor)}
               </div>
 
@@ -1844,7 +1851,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             {renderRoyalPhotoBox(145, 182, 'jharokha', '#fde68a', '#fbbf24')}
 
             <div>
-              <h1
+              <div
+                role="heading"
+                aria-level={2}
                 style={{
                   fontFamily: "'Cinzel', Georgia, serif",
                   fontSize: '20px',
@@ -1853,7 +1862,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 }}
               >
                 {fullName || 'Full Name'}
-              </h1>
+              </div>
               <div style={{ fontSize: '12px', color: '#fde68a', marginTop: '4px', fontWeight: 700 }}>
                 {occupation}
               </div>
@@ -2004,7 +2013,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             {renderCornerOrnaments(borderColor)}
             <div style={{ textAlign: 'center', borderBottom: `2px solid ${primaryColor}`, paddingBottom: '10px' }}>
               <div style={{ fontSize: '12px', fontWeight: 800, color: secondaryColor }}>{topHeaderInvocation}</div>
-              <h1
+              <div
+                role="heading"
+                aria-level={2}
                 style={{
                   fontFamily: "'Cinzel', Georgia, serif",
                   fontSize: '23px',
@@ -2015,7 +2026,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 }}
               >
                 {fullName || 'Royal Biodata'}
-              </h1>
+              </div>
               {renderRoyalDivider(secondaryColor)}
             </div>
 
@@ -2147,7 +2158,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 800, marginBottom: '4px' }}>
                 {topHeaderInvocation}
               </div>
-              <h1
+              <div
+                role="heading"
+                aria-level={2}
                 style={{
                   fontFamily: "'Cinzel', Georgia, serif",
                   fontSize: '26px',
@@ -2157,7 +2170,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 }}
               >
                 {fullName || 'Marriage Biodata'}
-              </h1>
+              </div>
               <div style={{ fontSize: '13px', color: '#fde68a', fontWeight: 700, marginTop: '4px' }}>
                 {occupation} • {education}
               </div>
@@ -2227,7 +2240,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               {renderRoyalCrest(primaryColor, secondaryColor)}
               <div style={{ fontSize: '11.5px', fontWeight: 800, color: secondaryColor, marginBottom: '3px' }}>{topHeaderInvocation}</div>
               {renderRoyalPhotoBox(116, 116, 'medallion', primaryColor, secondaryColor)}
-              <h1
+              <div
+                role="heading"
+                aria-level={2}
                 style={{
                   fontFamily: "'Cinzel', Georgia, serif",
                   fontSize: '22px',
@@ -2237,7 +2252,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 }}
               >
                 {fullName || 'Royal Marriage Biodata'}
-              </h1>
+              </div>
               <div style={{ fontSize: '12px', fontWeight: 700, color: secondaryColor }}>{occupation} • {annualIncome}</div>
             </div>
 
@@ -2286,7 +2301,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             <div style={{ textAlign: 'center', paddingTop: '2px' }}>
               {renderRoyalCrest(primaryColor, secondaryColor)}
               <div style={{ fontSize: '11.5px', fontWeight: 800, color: secondaryColor }}>{topHeaderInvocation}</div>
-              <h1
+              <div
+                role="heading"
+                aria-level={2}
                 style={{
                   fontFamily: "'Cinzel', Georgia, serif",
                   fontSize: '22px',
@@ -2298,7 +2315,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 }}
               >
                 Shahi Mehrab Biodata
-              </h1>
+              </div>
               {renderRoyalDivider(secondaryColor)}
             </div>
 
@@ -2351,9 +2368,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
           <div style={{ backgroundColor: primaryColor, color: '#ffffff', border: `2px solid ${secondaryColor}`, borderRadius: '14px', padding: '18px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <span style={{ fontSize: '11.5px', fontWeight: 800, color: '#fde68a', textTransform: 'uppercase' }}>{topHeaderInvocation}</span>
-              <h1 style={{ fontFamily: "'Cinzel', Georgia, serif", fontSize: '25px', fontWeight: 900, color: '#ffffff', marginTop: '4px' }}>
+              <div role="heading" aria-level={2} style={{ fontFamily: "'Cinzel', Georgia, serif", fontSize: '25px', fontWeight: 900, color: '#ffffff', marginTop: '4px' }}>
                 {fullName || 'Royal Marriage Biodata'}
-              </h1>
+              </div>
               <p style={{ fontSize: '13px', fontWeight: 700, color: '#fde68a' }}>{occupation} • {education}</p>
             </div>
             {renderRoyalPhotoBox(122, 150, 'jharokha', '#fde68a', '#fbbf24')}
@@ -2400,7 +2417,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: `3px double ${primaryColor}`, paddingBottom: '14px', marginBottom: '18px' }}>
               <div>
                 <div style={{ fontSize: '12px', fontWeight: 800, color: secondaryColor }}>{topHeaderInvocation}</div>
-                <h1 style={{ fontFamily: "'Cinzel', Georgia, serif", fontSize: '25px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase' }}>{fullName}</h1>
+                <div role="heading" aria-level={2} style={{ fontFamily: "'Cinzel', Georgia, serif", fontSize: '25px', fontWeight: 900, color: primaryColor, textTransform: 'uppercase' }}>{fullName}</div>
                 <div style={{ fontSize: '13px', fontWeight: 700, color: secondaryColor }}>{occupation} | {annualIncome}</div>
               </div>
               {renderRoyalPhotoBox(132, 162, 'jharokha', primaryColor, secondaryColor)}
@@ -2443,7 +2460,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
           <div style={{ backgroundColor: primaryColor, color: '#ffffff', borderRadius: '12px', border: `2px solid ${secondaryColor}`, padding: '14px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#fde68a' }}>{topHeaderInvocation}</div>
-              <h1 style={{ fontFamily: "'Cinzel', Georgia, serif", fontSize: '23px', fontWeight: 900, marginTop: '2px' }}>{fullName || 'Royal Marriage Biodata'}</h1>
+              <div role="heading" aria-level={2} style={{ fontFamily: "'Cinzel', Georgia, serif", fontSize: '23px', fontWeight: 900, marginTop: '2px' }}>{fullName || 'Royal Marriage Biodata'}</div>
               <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 700, marginTop: '2px' }}>{occupation} • {companyName}</div>
             </div>
             {renderRoyalPhotoBox(116, 142, 'jharokha', '#fde68a', '#fbbf24')}
@@ -2523,7 +2540,9 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               >
                 {topHeaderInvocation}
               </div>
-              <h1
+              <div
+                role="heading"
+                aria-level={2}
                 style={{
                   fontFamily: "'Cinzel', Georgia, serif",
                   fontSize: '23px',
@@ -2534,7 +2553,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 }}
               >
                 Royal Marriage Biodata
-              </h1>
+              </div>
               {renderRoyalDivider(secondaryColor)}
             </div>
 
@@ -2698,7 +2717,6 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                   onClick={() => {
                     setShowPaymentModal(false);
                     setPaymentReceipt(null);
-                    setUnlockedTemplates([]);
                   }}
                   style={{
                     width: '100%',
@@ -3719,30 +3737,31 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                   }}
                 >
                   {/* Diagonal Semi-Transparent Preview Watermark Overlay */}
-                  <div
-                    ref={watermarkRef}
-                    data-watermark="true"
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      zIndex: 30,
-                      pointerEvents: 'none',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'space-around',
-                      overflow: 'hidden',
-                      userSelect: 'none',
-                      WebkitUserSelect: 'none',
-                    }}
-                  >
-                    {[0, 1, 2].map((idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          transform: 'rotate(-35deg)',
-                          color: 'rgba(180, 83, 9, 0.16)',
-                          fontFamily: "'Cinzel', Georgia, serif",
+                  {!isUnlocked && (
+                    <div
+                      ref={watermarkRef}
+                      data-watermark="true"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        zIndex: 30,
+                        pointerEvents: 'none',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'space-around',
+                        overflow: 'hidden',
+                        userSelect: 'none',
+                        WebkitUserSelect: 'none',
+                      }}
+                    >
+                      {[0, 1, 2].map((idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            transform: 'rotate(-35deg)',
+                            color: 'rgba(180, 83, 9, 0.16)',
+                            fontFamily: "'Cinzel', Georgia, serif",
                           fontSize: '34px',
                           fontWeight: 900,
                           letterSpacing: '3px',
@@ -3752,10 +3771,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                           textAlign: 'center',
                         }}
                       >
-                        ROYAL PREVIEW ONLY • UNLOCK FOR ₹49
-                      </div>
-                    ))}
-                  </div>
+                          ROYAL PREVIEW ONLY • UNLOCK FOR ₹49
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {renderBiodataSheetContent()}
                 </div>
@@ -3763,8 +3783,28 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             </div>
           </div>
 
-          <div className="no-print w-full max-w-[794px] mt-3 flex justify-center">
-            <WhatsAppShareButton className="w-full sm:w-auto" />
+          <div className="no-print w-full max-w-[794px] mt-3 space-y-2.5">
+            <button
+              type="button"
+              disabled={isGeneratingPdf}
+              onClick={handleDownloadClick}
+              className={`w-full py-3 px-4 rounded-xl font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition cursor-pointer disabled:opacity-60 ${
+                isUnlocked
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : 'bg-amber-600 hover:bg-amber-700'
+              }`}
+            >
+              {isUnlocked ? <Download className="w-4 h-4 shrink-0" /> : <Lock className="w-4 h-4 shrink-0" />}
+              <span>
+                {isGeneratingPdf
+                  ? 'Downloading...'
+                  : isUnlocked
+                  ? 'Download Clean PDF'
+                  : 'Unlock & Download PDF (₹49)'}
+              </span>
+            </button>
+
+            <WhatsAppShareButton fullWidth />
           </div>
         </div>
       </div>

@@ -25,6 +25,8 @@ import {
   AlignLeft,
   Type,
   ArrowUpRight,
+  Compass,
+  Calculator,
 } from 'lucide-react';
 
 // Core Functional Tools
@@ -37,6 +39,7 @@ import CashMemoReceiptMaker from './components/tools/CashMemoReceiptMaker';
 import RazorpayModal from './components/common/RazorpayModal';
 import BlogDirectory from './components/common/BlogDirectory';
 import AdSlot from './components/common/AdSlot';
+import HomeFaqSection from './components/common/HomeFaqSection';
 
 // 5 Extended / Legacy Tools + Standalone Blog Post Page
 import AgeCalculator from './pages/AgeCalculator';
@@ -53,6 +56,7 @@ import YoutubeThumbnailDownloader from './components/tools/creator/YoutubeThumbn
 import ReelsScriptTimer from './components/tools/creator/ReelsScriptTimer';
 import InstagramCaptionFormatter from './components/tools/creator/InstagramCaptionFormatter';
 import StylishFontGenerator from './components/tools/creator/StylishFontGenerator';
+import LandApp from './land-app/LandApp';
 import {
   applyPageSeoMeta,
   PAGE_META_MAP,
@@ -71,12 +75,17 @@ export type PageRoute =
   | 'photopdf'
   | 'cv'
   | 'gst'
+  | 'gstCalculator'
+  | 'gstKhataBook'
   | 'biodata'
   | 'reelsSafeZone'
   | 'ytThumbnail'
   | 'scriptTimer'
   | 'igCaption'
   | 'stylishFont'
+  | 'landConverter'
+  | 'khatauni'
+  | 'landBlogs'
   | 'blogs'
   | 'blogPost'
   | 'about'
@@ -85,12 +94,22 @@ export type PageRoute =
   | 'terms'
   | 'refundPolicy';
 
-export type ToolCategoryGroup = 'all' | 'creator' | 'exam' | 'business' | 'personal';
+export type ToolCategoryGroup = 'all' | 'creator' | 'exam' | 'business' | 'personal' | 'land';
 
 export interface ToolCardDef {
   id: Exclude<
     PageRoute,
-    'home' | 'blogs' | 'blogPost' | 'about' | 'contact' | 'privacy' | 'terms' | 'refundPolicy'
+    | 'home'
+    | 'gstCalculator'
+    | 'gstKhataBook'
+    | 'landBlogs'
+    | 'blogs'
+    | 'blogPost'
+    | 'about'
+    | 'contact'
+    | 'privacy'
+    | 'terms'
+    | 'refundPolicy'
   >;
   index: string;
   name: string;
@@ -377,6 +396,44 @@ export const ALL_10_TOOLS: ToolCardDef[] = [
     tagline: 'Generate 30 clean Unicode fonts with 1-tap Instagram Bio styles & BGMI Pro Name Frames.',
     features: ['30 Clean Unicode Fonts', '10 Instagram Bio Styles', '8 BGMI Pro Name Frames', 'Instant 1-Tap Copy on Every Font'],
   },
+  {
+    id: 'landConverter',
+    index: '15',
+    name: 'Indian Land & Plot Area Converter',
+    shortName: 'Land Area Converter',
+    urlSlug: 'viralclipai.in/land-area-converter',
+    categoryGroup: 'land',
+    categoryLabel: 'Land & Revenue',
+    badge: '100% Free',
+    priceTag: 'free',
+    specSummary: 'Bigha · Biswa · Katha · Gaj · Acre',
+    icon: Compass,
+    topBarColor: 'bg-emerald-700',
+    iconBoxStyle: 'bg-emerald-50 text-emerald-700 border-emerald-200 group-hover:bg-emerald-700 group-hover:text-white',
+    btnStyle: 'bg-emerald-700 hover:bg-emerald-800 text-white',
+    accentText: 'text-emerald-700',
+    tagline: 'Convert Bigha, Biswa, Katha, Guntha, Kanal, Marla, Cent, Gaj, Sq Ft, Acre & Hectare across 11 Indian states.',
+    features: ['11 States Calibrated (UP/BR/RJ)', 'Pucca & Kaccha Bigha Support', 'All-Units Live Comparison', 'Instant WhatsApp Share'],
+  },
+  {
+    id: 'khatauni',
+    index: '16',
+    name: 'Khatauni Calculator (Hectare & Hissa)',
+    shortName: 'Khatauni Calculator',
+    urlSlug: 'viralclipai.in/khatauni-calculator',
+    categoryGroup: 'land',
+    categoryLabel: 'Land & Revenue',
+    badge: '100% Free',
+    priceTag: 'free',
+    specSummary: '4-Decimal Ha · Hissa / Batwara',
+    icon: Calculator,
+    topBarColor: 'bg-teal-700',
+    iconBoxStyle: 'bg-teal-50 text-teal-700 border-teal-200 group-hover:bg-teal-700 group-hover:text-white',
+    btnStyle: 'bg-teal-700 hover:bg-teal-800 text-white',
+    accentText: 'text-teal-700',
+    tagline: 'Convert 4-decimal Khatauni Hectare Raqba into Bigha/Biswa/Gaj and calculate Hissa / Batwara shares.',
+    features: ['4-Decimal Hectare Raqba', 'Hissa / Batwara Share Split', '5 Official Bhulekh Portals', '1-Click WhatsApp Summary'],
+  },
 ];
 
 export default function App() {
@@ -420,6 +477,9 @@ export default function App() {
       const blogObj = getBlogBySlug(activeBlogSlug) || ALL_BLOG_LIST[0];
       applyPageSeoMeta('blogPost', blogObj);
       syncBrowserUrl('blogPost', blogObj.slug);
+    } else if (activePage === 'gstCalculator') {
+      // SEOMetadata inside gst-app injects category-specific Calculator meta; sync URL here
+      syncBrowserUrl('gstCalculator', null);
     } else {
       applyPageSeoMeta(activePage, null);
       syncBrowserUrl(activePage, null);
@@ -490,7 +550,11 @@ export default function App() {
     setActivePage('blogs');
   };
 
-  const currentToolDef = ALL_10_TOOLS.find((t) => t.id === activePage);
+  const currentToolDef = ALL_10_TOOLS.find(
+    (t) =>
+      t.id ===
+      (activePage === 'gstCalculator' || activePage === 'gstKhataBook' ? 'gst' : activePage)
+  );
 
   // Filtered tools on home screen
   const filteredHomeTools = ALL_10_TOOLS.filter((tool) => {
@@ -575,7 +639,7 @@ export default function App() {
               activePage === 'home' ? 'text-sky-400 font-bold' : ''
             }`}
           >
-            All Tools (14)
+            All Tools ({ALL_10_TOOLS.length})
           </button>
           <button
             onClick={() => setActivePage('about')}
@@ -612,7 +676,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Tools (14)</span>
+              <span>All Tools ({ALL_10_TOOLS.length})</span>
             </button>
           ) : (
             <button
@@ -644,7 +708,7 @@ export default function App() {
             }}
             className={activePage === 'home' ? 'text-sky-400 font-bold' : 'hover:text-white'}
           >
-            All Tools (14)
+            All Tools ({ALL_10_TOOLS.length})
           </a>
           <a
             href="/about"
@@ -696,9 +760,15 @@ export default function App() {
                 <span aria-hidden="true" className="text-slate-300">/</span>
                 <span className="text-slate-500 font-medium">{currentToolDef.categoryLabel}</span>
                 <span aria-hidden="true" className="text-slate-300">/</span>
-                <span className="text-slate-900 font-bold">{currentToolDef.name}</span>
+                <span className="text-slate-900 font-bold">
+                  {activePage === 'gstCalculator'
+                    ? 'GST Tax Calculator & HSN Codes'
+                    : activePage === 'gstKhataBook'
+                    ? 'Online Udhar Khata Book'
+                    : currentToolDef.name}
+                </span>
                 <span className="hidden md:inline font-mono text-[11px] text-sky-700 ml-1">
-                  ({PAGE_META_MAP[currentToolDef.id]?.displayPath})
+                  ({PAGE_META_MAP[activePage]?.displayPath || PAGE_META_MAP[currentToolDef.id]?.displayPath})
                 </span>
               </div>
 
@@ -746,9 +816,9 @@ export default function App() {
                         FastUtility by ViralClipAI.in
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums text-slate-200">14 Standalone Tools</span>
+                      <span className="font-mono tabular-nums text-slate-200">{ALL_10_TOOLS.length} Standalone Tools</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums text-pink-300">5 Creator Tools</span>
+                      <span className="font-mono tabular-nums text-emerald-300">Land &amp; Khatauni Tools</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums text-emerald-400">{ALL_BLOG_LIST.length} Dedicated Blog Pages</span>
                     </div>
@@ -757,11 +827,11 @@ export default function App() {
                       className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight"
                       style={{ textWrap: 'balance' }}
                     >
-                      All-in-One Sarkari Exam, Creator, PDF &amp; Business Utility Toolkit
+                      All-in-One Sarkari Exam, Land, Creator &amp; Business Utility Toolkit
                     </h1>
 
                     <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                      Instant browser-native tools on <strong className="text-white">FastUtility (viralclipai.in)</strong>—compress exam photos &amp; signatures to exact KB, check Reels/Shorts safe zones, download YouTube HD thumbnails, style Instagram &amp; BGMI fonts, generate UPI QR codes, print cash memos, and build ATS resumes.
+                      Instant browser-native tools on <strong className="text-white">FastUtility (viralclipai.in)</strong>—compress exam photos &amp; signatures to exact KB, convert Bigha/Khatauni Hectare Raqba, check Reels/Shorts safe zones, generate UPI QR codes, print cash memos &amp; GST bills, and build ATS resumes.
                     </p>
                   </div>
 
@@ -778,7 +848,7 @@ export default function App() {
                           type="text"
                           value={searchHomeQuery}
                           onChange={(e) => setSearchHomeQuery(e.target.value)}
-                          placeholder="Type e.g. Reels, Thumbnail, 20KB, QR, GST..."
+                          placeholder="Type e.g. Khatauni, Bigha, Reels, 20KB, QR, GST..."
                           className="w-full pl-10 pr-8 py-3 rounded-xl bg-[#0B192C] border border-slate-700 focus:border-sky-400 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none transition-colors"
                         />
                         {searchHomeQuery && (
@@ -792,11 +862,11 @@ export default function App() {
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300">
                         <span className="text-slate-400">Popular:</span>
-                        <button onClick={() => setActivePage('stylishFont')} className="hover:text-sky-300 underline cursor-pointer">IG &amp; BGMI Fonts</button>
+                        <button onClick={() => setActivePage('khatauni')} className="hover:text-emerald-300 underline cursor-pointer">Khatauni Calc</button>
                         <span>·</span>
-                        <button onClick={() => setActivePage('reelsSafeZone')} className="hover:text-sky-300 underline cursor-pointer">Reels Safe Zone</button>
+                        <button onClick={() => setActivePage('landConverter')} className="hover:text-emerald-300 underline cursor-pointer">Bigha Converter</button>
                         <span>·</span>
-                        <button onClick={() => setActivePage('ytThumbnail')} className="hover:text-sky-300 underline cursor-pointer">YT Thumbnail</button>
+                        <button onClick={() => setActivePage('stylishFont')} className="hover:text-sky-300 underline cursor-pointer">IG Fonts</button>
                         <span>·</span>
                         <button onClick={() => setActivePage('resizer')} className="hover:text-sky-300 underline cursor-pointer">20-50KB Photo</button>
                       </div>
@@ -815,7 +885,17 @@ export default function App() {
                           : 'bg-[#162B48] text-slate-200 border border-slate-700 hover:border-sky-400 hover:text-white'
                       }`}
                     >
-                      All 14 Utilities
+                      All {ALL_10_TOOLS.length} Utilities
+                    </button>
+                    <button
+                      onClick={() => setActiveHomeCategory('land')}
+                      className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        activeHomeCategory === 'land'
+                          ? 'bg-emerald-700 text-white shadow-sm'
+                          : 'bg-[#162B48] text-slate-300 border border-slate-700 hover:border-emerald-400 hover:text-white'
+                      }`}
+                    >
+                      Land &amp; Khatauni (2)
                     </button>
                     <button
                       onClick={() => setActiveHomeCategory('creator')}
@@ -995,7 +1075,7 @@ export default function App() {
                       }}
                       className="mt-3 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white cursor-pointer"
                     >
-                      Show All 14 Utilities
+                      Show All {ALL_10_TOOLS.length} Utilities
                     </button>
                   </div>
                 )}
@@ -1006,7 +1086,7 @@ export default function App() {
 
               {/* STANDALONE BLOG PAGES PREVIEW (45 SEPARATE HINGLISH BLOG PAGES) */}
               <section
-                aria-label="45 Standalone Exam and Document Blog Pages"
+                aria-label={`${ALL_BLOG_LIST.length} Standalone Exam, Land, Business and Creator Blog Pages`}
                 className="rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6"
               >
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
@@ -1097,6 +1177,9 @@ export default function App() {
                   })}
                 </div>
               </section>
+
+              {/* HOME PAGE HINGLISH FAQ SECTION */}
+              <HomeFaqSection />
             </div>
           </div>
         )}
@@ -1165,7 +1248,15 @@ export default function App() {
         {activePage === 'age' && <AgeCalculator onBack={() => setActivePage('home')} />}
         {activePage === 'photopdf' && <PhotoPdfMaker onBack={() => setActivePage('home')} />}
         {activePage === 'cv' && <CvMaker onBack={() => setActivePage('home')} />}
-        {activePage === 'gst' && <GstCalculator onBack={() => setActivePage('home')} />}
+        {(activePage === 'gst' ||
+          activePage === 'gstCalculator' ||
+          activePage === 'gstKhataBook') && (
+          <GstCalculator
+            onBack={() => setActivePage('home')}
+            activeRoute={activePage}
+            onChangeRoute={(nextRoute) => setActivePage(nextRoute)}
+          />
+        )}
         {activePage === 'biodata' && <ShaadiBiodata onBack={() => setActivePage('home')} />}
 
         {/* 5. CREATOR & SOCIAL MEDIA TOOLS (100% CLIENT-SIDE) */}
@@ -1183,6 +1274,27 @@ export default function App() {
         )}
         {activePage === 'stylishFont' && (
           <StylishFontGenerator onNavigate={(page) => setActivePage(page)} />
+        )}
+
+        {/* 5B. LAND & KHATAUNI CALCULATORS (DISTINCT URL PER TAB & BLOG) */}
+        {(activePage === 'landConverter' ||
+          activePage === 'khatauni' ||
+          activePage === 'landBlogs') && (
+          <LandApp
+            activeMode={
+              activePage === 'khatauni'
+                ? 'khatauni'
+                : activePage === 'landBlogs'
+                ? 'blogs'
+                : 'converter'
+            }
+            onSelectMode={(mode) => {
+              if (mode === 'khatauni') setActivePage('khatauni');
+              else if (mode === 'blogs') setActivePage('landBlogs');
+              else setActivePage('landConverter');
+            }}
+            onOpenBlogSlug={(slug) => handleOpenBlogPage(slug)}
+          />
         )}
 
         {/* 6. STANDALONE LEGAL & TRUST PAGES (/about, /contact, /privacy, /terms, /refund-policy) */}
@@ -1245,7 +1357,7 @@ export default function App() {
                 </div>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Complete browser-based utility suite at <strong className="text-white">https://viralclipai.in</strong> featuring 14 standalone document &amp; creator tools and {ALL_BLOG_LIST.length} dedicated Hinglish guides.
+                Complete browser-based utility suite at <strong className="text-white">https://viralclipai.in</strong> featuring {ALL_10_TOOLS.length} standalone document, land &amp; creator tools and {ALL_BLOG_LIST.length} dedicated Hinglish guides.
               </p>
               <a
                 href="mailto:support@viralclipai.in"
@@ -1389,6 +1501,22 @@ export default function App() {
                     className="hover:text-sky-400 transition-colors cursor-pointer"
                   >
                     Marriage Biodata Maker (₹49 Themes)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setActivePage('landConverter')}
+                    className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  >
+                    Land &amp; Plot Area Converter
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setActivePage('khatauni')}
+                    className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  >
+                    Khatauni Calculator (Hectare &amp; Hissa)
                   </button>
                 </li>
               </ul>

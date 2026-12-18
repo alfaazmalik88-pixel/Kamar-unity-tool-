@@ -509,7 +509,13 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
     const url = customerPhone
       ? `https://api.whatsapp.com/send?phone=${customerPhone.replace(/[^0-9]/g, '')}&text=${encoded}`
       : `https://api.whatsapp.com/send?text=${encoded}`;
-    window.open(url, '_blank');
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -746,6 +752,7 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                           onChange={(e) => {
                             const raw = e.target.value
                               .replace(/[^0-9.]/g, '')
+                              .replace(/(\..*)\./g, '$1')
                               .replace(/^0+(?=\d)/, '');
                             handleUpdateItem(item.id, 'qty', raw);
                           }}
@@ -775,6 +782,7 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                           onChange={(e) => {
                             const raw = e.target.value
                               .replace(/[^0-9.]/g, '')
+                              .replace(/(\..*)\./g, '$1')
                               .replace(/^0+(?=\d)/, '');
                             handleUpdateItem(item.id, 'rate', raw);
                           }}
@@ -823,6 +831,7 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
                     onChange={(e) => {
                       const raw = e.target.value
                         .replace(/[^0-9.]/g, '')
+                        .replace(/(\..*)\./g, '$1')
                         .replace(/^0+(?=\d)/, '');
                       setDiscountAmount(raw);
                     }}

@@ -1,5 +1,6 @@
-// 50 Total High-Authority, In-Depth Hinglish Guides
+// 60 Total High-Authority, In-Depth Hinglish Guides
 // AdSense & Google SEO friendly - Zero spam, zero duplicate metadata
+import { LAND_CONVERTER_BLOG_ITEMS, KHATAUNI_BLOG_ITEMS } from './landToolBlogs';
 
 export interface ToolBlogItem {
   id: string;
@@ -17,7 +18,9 @@ export interface ToolBlogItem {
     | 'ytThumbnail'
     | 'scriptTimer'
     | 'igCaption'
-    | 'stylishFont';
+    | 'stylishFont'
+    | 'landConverter'
+    | 'khatauni';
   toolName: string;
   title: string;
   slug: string;
@@ -983,9 +986,11 @@ export const ALL_TOOL_BLOGS: Record<ToolBlogItem['toolId'], ToolBlogItem[]> = {
   scriptTimer: buildToolBlogs('scriptTimer', 'Reels Script Timer', scriptTimerBlogs),
   igCaption: buildToolBlogs('igCaption', 'Instagram Caption Formatter', igCaptionBlogs),
   stylishFont: buildToolBlogs('stylishFont', 'Stylish Font Generator', stylishFontBlogs),
+  landConverter: LAND_CONVERTER_BLOG_ITEMS,
+  khatauni: KHATAUNI_BLOG_ITEMS,
 };
 
-// Flattened helper to search or retrieve all 50 blogs
+// Flattened helper to search or retrieve all 60 blogs
 export const ALL_BLOG_LIST: ToolBlogItem[] = Object.values(ALL_TOOL_BLOGS).flat();
 
 export function getBlogsByTool(toolId: ToolBlogItem['toolId']): ToolBlogItem[] {

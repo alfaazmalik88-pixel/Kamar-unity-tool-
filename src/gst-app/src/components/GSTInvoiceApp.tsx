@@ -7,6 +7,7 @@ import {
   type RazorpayPaymentReceipt,
 } from '../../../utils/razorpayCheckout';
 import WhatsAppShareButton from '../../../components/common/WhatsAppShareButton';
+import { numberToIndianWords } from '../utils/gstCalculations';
 import {
   Plus,
   Trash2,
@@ -93,6 +94,7 @@ export interface SavedInvoice {
   customerPhone: string;
   customerAddress: string;
   items: InvoiceItem[];
+  supplyType?: 'intra' | 'inter';
   subtotal: number;
   totalTax: number;
   grandTotal: number;
@@ -134,6 +136,7 @@ export function GSTInvoiceApp() {
   const [customerGstin, setCustomerGstin] = useState('');
   const [customerPhone, setCustomerPhone] = useState('9812345678');
   const [customerAddress, setCustomerAddress] = useState('Laxmi Nagar, Delhi');
+  const [supplyType, setSupplyType] = useState<'intra' | 'inter'>('intra');
 
   // Items State
   const [items, setItems] = useState<InvoiceItem[]>([
@@ -154,8 +157,16 @@ export function GSTInvoiceApp() {
 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const sanitizeDecimalInput = (value: string): string => {
+    const cleaned = value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
+    const firstDot = cleaned.indexOf('.');
+    if (firstDot === -1) return cleaned;
+    return cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, '');
+  };
 
   // 20 GST Bill Themes State (Theme 1 Free, Themes 2-20 Paid ₹49)
   const [selectedThemeId, setSelectedThemeId] = useState<number>(1);
@@ -272,6 +283,7 @@ export function GSTInvoiceApp() {
       customerPhone,
       customerAddress,
       items: JSON.parse(JSON.stringify(items)),
+      supplyType,
       subtotal,
       totalTax,
       grandTotal,
@@ -304,6 +316,7 @@ export function GSTInvoiceApp() {
     setCustomerGstin(inv.customerGstin || '');
     setCustomerPhone(inv.customerPhone || '');
     setCustomerAddress(inv.customerAddress || '');
+    setSupplyType(inv.supplyType === 'inter' ? 'inter' : 'intra');
     if (inv.items && inv.items.length > 0) {
       setItems(inv.items);
     }
@@ -311,12 +324,11 @@ export function GSTInvoiceApp() {
     window.scrollTo({ top: 350, behavior: 'smooth' });
   };
 
-  // Delete saved bill
-  const handleDeleteSavedInvoice = (id: string, invNum: string) => {
-    if (confirm(`Kya aap Bill #${invNum} ko delete karna chahte hain?`)) {
-      setSavedInvoices(prev => prev.filter(inv => inv.id !== id));
-      showToast(`Bill #${invNum} delete ho gaya`, 'info');
-    }
+  // Delete saved bill (2-step inline confirmation)
+  const handleConfirmDeleteSavedInvoice = (id: string, invNum: string) => {
+    setSavedInvoices(prev => prev.filter(inv => inv.id !== id));
+    setPendingDeleteId(null);
+    showToast(`Bill #${invNum} delete ho gaya`, 'info');
   };
 
   // Start fresh new blank bill
@@ -327,6 +339,7 @@ export function GSTInvoiceApp() {
     setCustomerGstin('');
     setCustomerPhone('');
     setCustomerAddress('');
+    setSupplyType('intra');
     setItems([
       { id: Date.now().toString(), description: '', hsn: '', qty: 1, rate: 0, gstRate: 18 },
     ]);
@@ -405,8 +418,10 @@ export function GSTInvoiceApp() {
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(71, 85, 105);
       doc.text(`GSTIN: ${businessGstin || 'URP'}`, 12, 30);
-      doc.text(`Address: ${businessAddress || '-'}`, 12, 34);
-      if (businessPhone) doc.text(`Phone: ${businessPhone}`, 12, 38);
+      const sellerAddrLines = doc.splitTextToSize(`Address: ${businessAddress || '-'}`, 120);
+      doc.text(sellerAddrLines.slice(0, 2), 12, 34);
+      const phoneY = sellerAddrLines.length > 1 ? 42 : 38;
+      if (businessPhone) doc.text(`Phone: ${businessPhone}`, 12, phoneY);
 
       // 4. Invoice Details Box (Right)
       doc.setFontSize(9);
@@ -420,21 +435,38 @@ export function GSTInvoiceApp() {
       doc.setFont('helvetica', 'bold');
       doc.text(`${formatDateDDMMYYYY(invoiceDate) || '-'}`, 165, 30);
 
-      doc.line(8, 42, pageWidth - 8, 42);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`Supply Type:`, 140, 35);
+      doc.setFont('helvetica', 'bold');
+      doc.text(supplyType === 'inter' ? 'Inter-State (IGST)' : 'Intra-State', 165, 35);
+
+      const headerBottomY = Math.max(44, phoneY + 4);
+      doc.line(8, headerBottomY, pageWidth - 8, headerBottomY);
 
       // 5. Billed To (Customer Details)
+      let custY = headerBottomY + 6;
       doc.setFontSize(9);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(15, 23, 42);
-      doc.text('Billed To (Customer Details):', 12, 48);
+      doc.text('Billed To (Customer Details):', 12, custY);
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(71, 85, 105);
-      doc.text(`Customer Name: ${customerName || 'Cash Sale'}`, 12, 53);
-      if (customerPhone) doc.text(`Phone: ${customerPhone}`, 12, 57);
-      if (customerGstin) doc.text(`Customer GSTIN: ${customerGstin}`, 12, 61);
-      doc.text(`Address: ${customerAddress || '-'}`, 12, customerGstin ? 65 : 61);
+      custY += 5;
+      doc.text(`Customer Name: ${customerName || 'Cash Sale'}`, 12, custY);
+      if (customerPhone) {
+        custY += 4;
+        doc.text(`Phone: ${customerPhone}`, 12, custY);
+      }
+      if (customerGstin) {
+        custY += 4;
+        doc.text(`Customer GSTIN: ${customerGstin}`, 12, custY);
+      }
+      custY += 4;
+      const custAddrLines = doc.splitTextToSize(`Address: ${customerAddress || '-'}`, pageWidth - 26);
+      doc.text(custAddrLines.slice(0, 2), 12, custY);
+      const tableStartY = custY + (custAddrLines.length > 1 ? 8 : 5);
 
       // 6. Items Table
       const tableRows = items.map((item, index) => {
@@ -453,13 +485,13 @@ export function GSTInvoiceApp() {
 
       const isCompact = tableRows.length > 7;
       autoTable(doc, {
-        startY: customerGstin ? 69 : 65,
-        margin: { left: 10, right: 10, bottom: 60 },
+        startY: tableStartY,
+        margin: { left: 10, right: 10, bottom: 38 },
         head: [['#', 'Item Description', 'HSN', 'Qty', 'Rate', 'GST', 'Total Amount']],
         body: tableRows,
         theme: 'grid',
-        headStyles: { 
-          fillColor: [30, 41, 59], 
+        headStyles: {
+          fillColor: [30, 41, 59],
           textColor: [255, 255, 255],
           fontSize: isCompact ? 7.5 : 8.5,
           halign: 'left'
@@ -477,32 +509,51 @@ export function GSTInvoiceApp() {
         }
       });
 
-      // 7. Totals & Tax Split (clamped so it stays cleanly on Page 1 above footer)
-      const rawFinalY = (doc as any).lastAutoTable?.finalY ? (doc as any).lastAutoTable.finalY + 6 : 140;
+      // 7. Totals & Tax Split (move to new page if items extend near footer)
       const bottomBoxY = pageHeight - 32;
-      const finalY = Math.min(rawFinalY, bottomBoxY - 24);
-      const cgst = totalTax / 2;
-      const sgst = totalTax / 2;
+      let finalY = (doc as any).lastAutoTable?.finalY ? (doc as any).lastAutoTable.finalY + 7 : 140;
+      if (finalY > bottomBoxY - 34) {
+        doc.addPage();
+        doc.setDrawColor(200, 205, 215);
+        doc.setLineWidth(0.4);
+        doc.rect(8, 8, pageWidth - 16, pageHeight - 16);
+        finalY = 20;
+      }
 
       doc.setFontSize(8.5);
       doc.setTextColor(71, 85, 105);
-      doc.text(`Taxable Amount:`, 135, finalY);
+      doc.text(`Taxable Subtotal:`, 132, finalY);
       doc.text(`Rs. ${subtotal.toFixed(2)}`, pageWidth - 14, finalY, { align: 'right' });
 
-      doc.text(`CGST:`, 135, finalY + 5);
-      doc.text(`Rs. ${cgst.toFixed(2)}`, pageWidth - 14, finalY + 5, { align: 'right' });
+      if (supplyType === 'inter') {
+        doc.text(`IGST (Inter-State):`, 132, finalY + 5);
+        doc.text(`Rs. ${totalTax.toFixed(2)}`, pageWidth - 14, finalY + 5, { align: 'right' });
+      } else {
+        const cgst = totalTax / 2;
+        const sgst = totalTax / 2;
+        doc.text(`CGST (Central Tax):`, 132, finalY + 5);
+        doc.text(`Rs. ${cgst.toFixed(2)}`, pageWidth - 14, finalY + 5, { align: 'right' });
 
-      doc.text(`SGST:`, 135, finalY + 10);
-      doc.text(`Rs. ${sgst.toFixed(2)}`, pageWidth - 14, finalY + 10, { align: 'right' });
+        doc.text(`SGST (State Tax):`, 132, finalY + 10);
+        doc.text(`Rs. ${sgst.toFixed(2)}`, pageWidth - 14, finalY + 10, { align: 'right' });
+      }
 
+      const dividerY = supplyType === 'inter' ? finalY + 8 : finalY + 13;
       doc.setDrawColor(210, 215, 220);
-      doc.line(135, finalY + 12, pageWidth - 10, finalY + 12);
+      doc.line(132, dividerY, pageWidth - 10, dividerY);
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10.5);
       doc.setTextColor(15, 23, 42);
-      doc.text(`Grand Total:`, 135, finalY + 18);
-      doc.text(`Rs. ${grandTotal.toFixed(2)}`, pageWidth - 14, finalY + 18, { align: 'right' });
+      doc.text(`Grand Total:`, 132, dividerY + 6);
+      doc.text(`Rs. ${grandTotal.toFixed(2)}`, pageWidth - 14, dividerY + 6, { align: 'right' });
+
+      // Amount in Words on left side
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8);
+      doc.setTextColor(71, 85, 105);
+      const wordsLines = doc.splitTextToSize(`In Words: ${numberToIndianWords(grandTotal)}`, 112);
+      doc.text(wordsLines.slice(0, 3), 12, finalY + 2);
 
       // 8. Bottom Fixed Footer & Authorized Signatory
       doc.setDrawColor(226, 232, 240);
@@ -556,6 +607,10 @@ export function GSTInvoiceApp() {
   };
 
   const handleThemeDownloadClick = () => {
+    if (isThemeUnlocked) {
+      downloadRoyalPDF();
+      return;
+    }
     setPaymentError('');
     setPaymentReceipt(null);
     setShowUnlockModal(true);
@@ -571,7 +626,6 @@ export function GSTInvoiceApp() {
     setShowUnlockModal(false);
     if (paymentReceipt) {
       setPaymentReceipt(null);
-      setUnlockedThemes([]);
     }
   };
 
@@ -594,7 +648,9 @@ export function GSTInvoiceApp() {
         checkoutAbortRef.current = null;
         setIsProcessingPayment(false);
         setPaymentReceipt(receipt);
-        setUnlockedThemes([selectedThemeId]);
+        setUnlockedThemes((prev) =>
+          prev.includes(selectedThemeId) ? prev : [...prev, selectedThemeId]
+        );
         showToast(`✓ Payment Verified (${receipt.paymentId}) — Downloading GST PDF...`, 'success');
         setTimeout(() => {
           downloadRoyalPDF();
@@ -614,6 +670,10 @@ export function GSTInvoiceApp() {
   };
 
   const handlePrint = () => {
+    if (isThemeUnlocked) {
+      window.print();
+      return;
+    }
     setPaymentError('');
     setPaymentReceipt(null);
     setShowUnlockModal(true);
@@ -629,6 +689,7 @@ export function GSTInvoiceApp() {
     setCustomerGstin('');
     setCustomerPhone('9812345678');
     setCustomerAddress('Laxmi Nagar, Delhi');
+    setSupplyType('intra');
     setItems([
       { id: '1', description: 'Basmati Rice (5kg)', hsn: '1006', qty: 2, rate: 450, gstRate: 5 },
       { id: '2', description: 'Mustard Oil (1L)', hsn: '1514', qty: 3, rate: 160, gstRate: 5 },
@@ -692,18 +753,19 @@ export function GSTInvoiceApp() {
         {/* Form Container (Mobile Optimized) */}
         <div className="bg-white rounded-xl sm:rounded-2xl shadow-md border border-slate-200 p-3.5 sm:p-6 space-y-4 sm:space-y-6 no-print">
           {/* Header Action Row: New Bill & Reset Sample */}
-          <div className="flex items-center justify-between border-b pb-3 text-xs">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-b pb-3 text-xs">
             <div className="flex items-center gap-2">
               <span className="font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wide flex items-center gap-1.5">
                 <Receipt className="w-4 h-4 text-blue-600" />
                 <span>GST Tax Invoice Form</span>
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+
               <button
                 type="button"
                 onClick={handleNewInvoice}
-                className="flex items-center gap-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-lg transition"
+                className="flex items-center gap-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2.5 py-1.5 rounded-lg transition"
                 title="Create a new blank bill"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
@@ -712,7 +774,7 @@ export function GSTInvoiceApp() {
               <button
                 type="button"
                 onClick={handleResetSample}
-                className="text-[11px] text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg transition"
+                className="text-[11px] text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg transition"
                 title="Load demo data"
               >
                 <RotateCcw className="w-3 h-3" /> Sample
@@ -854,6 +916,36 @@ export function GSTInvoiceApp() {
                   />
                 </div>
               </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Tax Supply Type (CGST+SGST ya IGST)
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSupplyType('intra')}
+                    className={`py-1.5 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                      supplyType === 'intra'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    Intra-State (CGST + SGST)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSupplyType('inter')}
+                    className={`py-1.5 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                      supplyType === 'inter'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    Inter-State (IGST)
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -941,8 +1033,7 @@ export function GSTInvoiceApp() {
                           inputMode="decimal"
                           value={item.qty}
                           onChange={e => {
-                            const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
-                            updateItem(item.id, 'qty', raw);
+                            updateItem(item.id, 'qty', sanitizeDecimalInput(e.target.value));
                           }}
                           onBlur={() => {
                             const parsed = Number(item.qty);
@@ -964,8 +1055,7 @@ export function GSTInvoiceApp() {
                             }
                           }}
                           onChange={e => {
-                            const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
-                            updateItem(item.id, 'rate', raw);
+                            updateItem(item.id, 'rate', sanitizeDecimalInput(e.target.value));
                           }}
                           onBlur={() => {
                             const parsed = Number(item.rate);
@@ -1028,8 +1118,7 @@ export function GSTInvoiceApp() {
                       inputMode="decimal"
                       value={item.qty}
                       onChange={e => {
-                        const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
-                        updateItem(item.id, 'qty', raw);
+                        updateItem(item.id, 'qty', sanitizeDecimalInput(e.target.value));
                       }}
                       onBlur={() => {
                         const parsed = Number(item.qty);
@@ -1048,8 +1137,7 @@ export function GSTInvoiceApp() {
                         }
                       }}
                       onChange={e => {
-                        const raw = e.target.value.replace(/[^0-9.]/g, '').replace(/^0+(?=\d)/, '');
-                        updateItem(item.id, 'rate', raw);
+                        updateItem(item.id, 'rate', sanitizeDecimalInput(e.target.value));
                       }}
                       onBlur={() => {
                         const parsed = Number(item.rate);
@@ -1226,7 +1314,6 @@ export function GSTInvoiceApp() {
                     onClick={() => {
                       setShowUnlockModal(false);
                       setPaymentReceipt(null);
-                      setUnlockedThemes([]);
                     }}
                     className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl cursor-pointer transition"
                   >
@@ -1356,12 +1443,14 @@ export function GSTInvoiceApp() {
                 </button>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                 <button
                   type="button"
                   disabled={isGenerating}
                   onClick={() => {
                     if (!isThemeUnlocked) {
+                      setPaymentError('');
+                      setPaymentReceipt(null);
                       setShowUnlockModal(true);
                       return;
                     }
@@ -1370,6 +1459,7 @@ export function GSTInvoiceApp() {
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
+                    justifyContent: 'center',
                     gap: '5px',
                     padding: '9px 12px',
                     backgroundColor: '#0f172a',
@@ -1380,10 +1470,11 @@ export function GSTInvoiceApp() {
                     fontWeight: 800,
                     cursor: 'pointer',
                   }}
-                  title="Download Classic Standard GST Bill PDF (₹19)"
+                  className="flex-1 sm:flex-none"
+                  title="Download Classic Vector GST Bill PDF"
                 >
-                  <FileText className="w-4 h-4" />
-                  Classic Bill (₹19)
+                  <FileText className="w-4 h-4 shrink-0" />
+                  <span>{isThemeUnlocked ? 'Classic PDF' : 'Classic (₹19)'}</span>
                 </button>
 
                 <button
@@ -1393,6 +1484,7 @@ export function GSTInvoiceApp() {
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
+                    justifyContent: 'center',
                     gap: '6px',
                     padding: '9px 16px',
                     backgroundColor: isThemeUnlocked ? '#16a34a' : '#d97706',
@@ -1403,13 +1495,16 @@ export function GSTInvoiceApp() {
                     fontWeight: 900,
                     cursor: 'pointer',
                   }}
+                  className="flex-1 sm:flex-none"
                 >
-                  {isThemeUnlocked ? <Download className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
-                  {isGenerating
-                    ? 'Downloading...'
-                    : isThemeUnlocked
-                    ? 'Download Clean GST PDF'
-                    : 'Unlock GST Bill PDF (₹19)'}
+                  {isThemeUnlocked ? <Download className="w-4 h-4 shrink-0" /> : <Lock className="w-4 h-4 shrink-0" />}
+                  <span>
+                    {isGenerating
+                      ? 'Downloading...'
+                      : isThemeUnlocked
+                      ? 'Download Clean GST PDF'
+                      : 'Unlock GST Bill PDF (₹19)'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1461,7 +1556,7 @@ export function GSTInvoiceApp() {
           {/* Live A4 GST Tax Invoice Sheet (794px x 1123px) with Exact Mobile Fit & Zero Overflow */}
           <div
             ref={previewContainerRef}
-            className="a4-preview-outer w-full max-w-[794px] overflow-hidden flex justify-center"
+            className="a4-preview-outer w-full max-w-[794px] overflow-hidden flex flex-col items-center"
             onContextMenu={e => e.preventDefault()}
             onCopy={e => e.preventDefault()}
             onCut={e => e.preventDefault()}
@@ -1470,8 +1565,7 @@ export function GSTInvoiceApp() {
             <div
               style={{
                 width: `${Math.floor(794 * previewScale)}px`,
-                height: `${Math.ceil(sheetHeight * previewScale)}px`,
-                overflow: 'hidden',
+                height: `${Math.ceil(Math.max(1123, sheetHeight) * previewScale)}px`,
                 position: 'relative',
               }}
             >
@@ -1507,44 +1601,46 @@ export function GSTInvoiceApp() {
                     WebkitUserSelect: 'none',
                   }}
                 >
-                {/* Semi-Transparent Diagonal Watermark Overlay */}
-                <div
-                  ref={watermarkRef}
-                  data-watermark="true"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 30,
-                    pointerEvents: 'none',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'space-around',
-                    overflow: 'hidden',
-                    userSelect: 'none',
-                    WebkitUserSelect: 'none',
-                  }}
-                >
-                  {[0, 1, 2].map(idx => (
-                    <div
-                      key={idx}
-                      style={{
-                        transform: 'rotate(-35deg)',
-                        color: 'rgba(180, 83, 9, 0.16)',
-                        fontFamily: "'Cinzel', Georgia, serif",
-                        fontSize: '34px',
-                        fontWeight: 900,
-                        letterSpacing: '3px',
-                        whiteSpace: 'nowrap',
-                        textTransform: 'uppercase',
-                        pointerEvents: 'none',
-                        textAlign: 'center',
-                      }}
-                    >
-                      ROYAL PREVIEW ONLY • UNLOCK FOR ₹19
-                    </div>
-                  ))}
-                </div>
+                {/* Semi-Transparent Diagonal Watermark Overlay (Hidden once unlocked) */}
+                {!isThemeUnlocked && (
+                  <div
+                    ref={watermarkRef}
+                    data-watermark="true"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      zIndex: 30,
+                      pointerEvents: 'none',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'space-around',
+                      overflow: 'hidden',
+                      userSelect: 'none',
+                      WebkitUserSelect: 'none',
+                    }}
+                  >
+                    {[0, 1, 2].map(idx => (
+                      <div
+                        key={idx}
+                        style={{
+                          transform: 'rotate(-35deg)',
+                          color: 'rgba(180, 83, 9, 0.16)',
+                          fontFamily: "'Cinzel', Georgia, serif",
+                          fontSize: '34px',
+                          fontWeight: 900,
+                          letterSpacing: '3px',
+                          whiteSpace: 'nowrap',
+                          textTransform: 'uppercase',
+                          pointerEvents: 'none',
+                          textAlign: 'center',
+                        }}
+                      >
+                        ROYAL PREVIEW ONLY • UNLOCK FOR ₹19
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Inner Framed A4 GST Invoice */}
                 <div
@@ -1632,6 +1728,9 @@ export function GSTInvoiceApp() {
                             Customer GSTIN: {customerGstin}
                           </div>
                         )}
+                        <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', marginTop: customerPhone || customerGstin ? '4px' : '0' }}>
+                          Supply: {supplyType === 'inter' ? 'Inter-State (IGST)' : 'Intra-State (CGST + SGST)'}
+                        </div>
                       </div>
                     </div>
 
@@ -1667,11 +1766,32 @@ export function GSTInvoiceApp() {
                       </tbody>
                     </table>
 
-                    {/* Tax Breakdown & Grand Total */}
-                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    {/* Amount in Words & Tax Breakdown Box */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+                      <div
+                        style={{
+                          flex: 1,
+                          backgroundColor: activeTheme.bgColor,
+                          border: `1.5px solid ${activeTheme.borderColor}`,
+                          borderRadius: '8px',
+                          padding: '10px 14px',
+                          fontSize: '12px',
+                          color: '#334155',
+                          lineHeight: 1.45,
+                        }}
+                      >
+                        <div style={{ fontSize: '10.5px', fontWeight: 800, color: activeTheme.primaryColor, textTransform: 'uppercase', marginBottom: '4px' }}>
+                          Amount Chargeable (In Words)
+                        </div>
+                        <div style={{ fontWeight: 700, color: '#0f172a', fontStyle: 'italic' }}>
+                          {numberToIndianWords(grandTotal)}
+                        </div>
+                      </div>
+
                       <div
                         style={{
                           width: '300px',
+                          flexShrink: 0,
                           backgroundColor: activeTheme.bgColor,
                           border: `2px solid ${activeTheme.borderColor}`,
                           borderRadius: '8px',
@@ -1683,13 +1803,26 @@ export function GSTInvoiceApp() {
                           <span style={{ color: '#475569', fontWeight: 700 }}>Taxable Subtotal:</span>
                           <span style={{ fontWeight: 800, color: '#0f172a' }}>₹{subtotal.toFixed(2)}</span>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                          <span style={{ color: '#475569', fontWeight: 700 }}>CGST (50%):</span>
-                          <span style={{ fontWeight: 700, color: '#0f172a' }}>₹{(totalTax / 2).toFixed(2)}</span>
-                        </div>
+                        {supplyType === 'inter' ? (
+                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                            <span style={{ color: '#475569', fontWeight: 700 }}>IGST (Inter-State):</span>
+                            <span style={{ fontWeight: 700, color: '#0f172a' }}>₹{totalTax.toFixed(2)}</span>
+                          </div>
+                        ) : (
+                          <>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                              <span style={{ color: '#475569', fontWeight: 700 }}>CGST (Central Tax):</span>
+                              <span style={{ fontWeight: 700, color: '#0f172a' }}>₹{(totalTax / 2).toFixed(2)}</span>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                              <span style={{ color: '#475569', fontWeight: 700 }}>SGST (State Tax):</span>
+                              <span style={{ fontWeight: 700, color: '#0f172a' }}>₹{(totalTax / 2).toFixed(2)}</span>
+                            </div>
+                          </>
+                        )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                          <span style={{ color: '#475569', fontWeight: 700 }}>SGST (50%):</span>
-                          <span style={{ fontWeight: 700, color: '#0f172a' }}>₹{(totalTax / 2).toFixed(2)}</span>
+                          <span style={{ color: '#475569', fontWeight: 700 }}>Total GST Tax:</span>
+                          <span style={{ fontWeight: 800, color: '#0f172a' }}>₹{totalTax.toFixed(2)}</span>
                         </div>
                         <div
                           style={{
@@ -1714,9 +1847,11 @@ export function GSTInvoiceApp() {
                     style={{
                       borderTop: `2px solid ${activeTheme.borderColor}`,
                       paddingTop: '14px',
+                      marginTop: '20px',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'flex-end',
+                      gap: '16px',
                       fontSize: '11.5px',
                       color: '#475569',
                     }}
@@ -1728,8 +1863,8 @@ export function GSTInvoiceApp() {
                       <div>1. Goods once sold will not be taken back or exchanged.</div>
                       <div>2. Subject to local jurisdiction only.</div>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '26px' }}>
+                    <div style={{ textAlign: 'right', maxWidth: '240px', flexShrink: 0 }}>
+                      <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '26px', overflowWrap: 'anywhere' }}>
                         For {businessName || 'Authorized Business'}
                       </div>
                       <div style={{ fontWeight: 900, color: activeTheme.primaryColor, borderTop: `1px solid ${activeTheme.borderColor}`, paddingTop: '4px' }}>
@@ -1741,11 +1876,34 @@ export function GSTInvoiceApp() {
               </div>
             </div>
           </div>
-
-          <div className="no-print mt-4 flex justify-center">
-            <WhatsAppShareButton className="w-full sm:w-auto" />
           </div>
-        </div>
+
+          {/* Action Buttons Completely Below A4 Preview */}
+          <div className="no-print w-full max-w-[794px] mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              disabled={isGenerating}
+              onClick={handleThemeDownloadClick}
+              className={`w-full sm:flex-1 py-3 px-4 rounded-xl font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition cursor-pointer disabled:opacity-60 ${
+                isThemeUnlocked
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : 'bg-amber-600 hover:bg-amber-700'
+              }`}
+            >
+              {isThemeUnlocked ? <Download className="w-4 h-4 shrink-0" /> : <Lock className="w-4 h-4 shrink-0" />}
+              <span>
+                {isGenerating
+                  ? 'Downloading...'
+                  : isThemeUnlocked
+                  ? 'Download Clean GST PDF'
+                  : 'Unlock & Download GST PDF (₹19)'}
+              </span>
+            </button>
+
+            <div className="w-full sm:flex-1">
+              <WhatsAppShareButton fullWidth />
+            </div>
+          </div>
         </div>
 
         {/* --- SAVED INVOICES RECORD SECTION (Offline Storage - Cloud-Free) --- */}
@@ -1845,15 +2003,34 @@ export function GSTInvoiceApp() {
                       <span>Kholein &amp; Edit Karein</span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteSavedInvoice(inv.id, inv.invoiceNumber)}
-                      className="flex items-center gap-1 text-rose-500 hover:text-rose-700 font-semibold"
-                      title="Bill delete karein"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Hatao</span>
-                    </button>
+                    {pendingDeleteId === inv.id ? (
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleConfirmDeleteSavedInvoice(inv.id, inv.invoiceNumber)}
+                          className="text-rose-600 hover:text-rose-800 font-bold cursor-pointer"
+                        >
+                          Confirm Delete
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPendingDeleteId(null)}
+                          className="text-slate-500 hover:text-slate-700 font-semibold cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPendingDeleteId(inv.id)}
+                        className="flex items-center gap-1 text-rose-500 hover:text-rose-700 font-semibold cursor-pointer"
+                        title="Bill delete karein"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Hatao</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}

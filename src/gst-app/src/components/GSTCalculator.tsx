@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useId } from 'react';
+import jsPDF from 'jspdf';
 import type { GSTCategory, CalculationMode, TransactionType } from '../types/gst';
 import { calculateGST, formatINR, generateInvoiceSummaryText } from '../utils/gstCalculations';
 import { AdSlot } from './AdSlot';
@@ -15,6 +16,7 @@ import {
   ArrowRightLeft,
   ChevronRight,
   TrendingUp,
+  Download,
 } from 'lucide-react';
 
 interface GSTCalculatorProps {
@@ -159,6 +161,51 @@ export const GSTCalculator: React.FC<GSTCalculatorProps> = ({
 
   const handlePrint = () => {
     window.print();
+  };
+
+  const handleDownloadSlip = () => {
+    const doc = new jsPDF('p', 'mm', 'a4');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(15, 23, 42);
+    doc.text('GST Calculation Summary Slip', 16, 22);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(71, 85, 105);
+    doc.text(`Category: ${category.title}`, 16, 30);
+    doc.text(`Mode: ${mode === 'exclusive' ? 'GST Exclusive (+Tax)' : 'GST Inclusive (-Tax)'} | Rate: ${rate}%`, 16, 36);
+    doc.text(`Jurisdiction: ${transactionType === 'intra' ? 'Intra-State (CGST + SGST)' : 'Inter-State (IGST)'}`, 16, 42);
+
+    doc.setDrawColor(203, 213, 225);
+    doc.line(16, 48, 194, 48);
+
+    const rows: [string, string][] = [
+      ['Base / Taxable Value', formatINR(calculation.baseAmount)],
+      ...(transactionType === 'intra'
+        ? ([
+            [`CGST (${rate / 2}%)`, formatINR(calculation.cgstAmount)],
+            [`SGST (${rate / 2}%)`, formatINR(calculation.sgstAmount)],
+          ] as [string, string][])
+        : ([
+            [`IGST (${rate}%)`, formatINR(calculation.igstAmount)],
+          ] as [string, string][])),
+      ['Total GST Tax', formatINR(calculation.gstAmount)],
+      ['Final Invoice Amount', formatINR(calculation.totalAmount)],
+    ];
+
+    let y = 58;
+    rows.forEach(([label, value], idx) => {
+      const isLast = idx === rows.length - 1;
+      doc.setFont('helvetica', isLast ? 'bold' : 'normal');
+      doc.setFontSize(isLast ? 13 : 11);
+      doc.setTextColor(isLast ? 5 : 30, isLast ? 150 : 41, isLast ? 105 : 59);
+      doc.text(label, 16, y);
+      doc.text(value, 194, y, { align: 'right' });
+      y += 9;
+    });
+
+    doc.save(`GST_Calculation_Slip_${rate}pct.pdf`);
   };
 
   const handleReset = () => {
@@ -585,7 +632,16 @@ export const GSTCalculator: React.FC<GSTCalculatorProps> = ({
               </div>
             </div>
 
-            <div className="mt-3">
+            <div className="mt-3 space-y-2.5">
+              <button
+                type="button"
+                onClick={handleDownloadSlip}
+                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] cursor-pointer"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Download GST Slip (PDF)</span>
+              </button>
+
               <WhatsAppShareButton fullWidth />
             </div>
           </div>

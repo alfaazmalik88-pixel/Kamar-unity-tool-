@@ -3,15 +3,36 @@ import { ArrowLeft } from 'lucide-react';
 import GstRepoApp from '../gst-app/src/App';
 import SeoSection from '../components/common/SeoSection';
 import { GST_SEO_DATA } from '../data/toolSeoData';
+import type { PageRoute } from '../App';
 
 interface GstCalculatorProps {
   onBack: () => void;
+  activeRoute?: 'gst' | 'gstCalculator' | 'gstKhataBook';
+  onChangeRoute?: (route: PageRoute) => void;
 }
 
-export default function GstCalculator({ onBack }: GstCalculatorProps) {
+export default function GstCalculator({
+  onBack,
+  activeRoute = 'gst',
+  onChangeRoute,
+}: GstCalculatorProps) {
+  const controlledView: 'invoice' | 'calculator' | 'khatabook' =
+    activeRoute === 'gstCalculator'
+      ? 'calculator'
+      : activeRoute === 'gstKhataBook'
+      ? 'khatabook'
+      : 'invoice';
+
+  const handleViewChange = (view: 'invoice' | 'calculator' | 'khatabook') => {
+    if (!onChangeRoute) return;
+    if (view === 'calculator') onChangeRoute('gstCalculator');
+    else if (view === 'khatabook') onChangeRoute('gstKhataBook');
+    else onChangeRoute('gst');
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-900 text-slate-100">
-      <div className="no-print sticky top-0 z-40 bg-slate-950 text-white px-4 py-2.5 flex items-center justify-between border-b border-slate-800">
+      <div className="no-print relative z-30 bg-slate-950 text-white px-4 py-2.5 flex items-center justify-between border-b border-slate-800">
         <button
           type="button"
           onClick={onBack}
@@ -25,11 +46,11 @@ export default function GstCalculator({ onBack }: GstCalculatorProps) {
         </span>
       </div>
       <div className="flex-1">
-        <GstRepoApp />
+        <GstRepoApp controlledView={controlledView} onViewChange={handleViewChange} />
       </div>
-      {/* Dedicated 50 Blogs, FAQs & AdSense for GST Tool */}
+      {/* Dedicated Blogs, How-To & AdSense for GST Tool (FAQs rendered inside active view to prevent duplicates) */}
       <div className="px-4 pb-12 max-w-6xl mx-auto w-full">
-        <SeoSection data={GST_SEO_DATA} />
+        <SeoSection data={GST_SEO_DATA} hideFaqs />
       </div>
     </div>
   );

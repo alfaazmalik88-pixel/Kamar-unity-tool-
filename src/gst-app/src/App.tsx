@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { gstCategories, getCategoryBySlug, defaultCategory } from './data/gstCategories';
+import { Receipt } from 'lucide-react';
+import { getCategoryBySlug, defaultCategory } from './data/gstCategories';
 import type { GSTCategory } from './types/gst';
 import { Navbar } from './components/Navbar';
 import { CategoryHero } from './components/CategoryHero';
@@ -20,13 +21,18 @@ import { GSTInvoiceApp } from './components/GSTInvoiceApp';
 import { KhataBookApp } from './components/KhataBookApp';
 import { Footer } from './components/Footer';
 
-export default function App() {
+interface GstAppProps {
+  controlledView?: 'calculator' | 'invoice' | 'khatabook';
+  onViewChange?: (view: 'calculator' | 'invoice' | 'khatabook') => void;
+}
+
+export default function App({ controlledView, onViewChange }: GstAppProps = {}) {
   // Extract initial view/slug from pathname, URL hash, or query params
   const getInitialState = () => {
     try {
       const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
       const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-      if (hash === 'khata' || hash === 'khatabook') {
+      if (path === '/gst-khata-book' || path === '/khata-book' || hash === 'khata' || hash === 'khatabook') {
         return { view: 'khatabook' as const, slug: defaultCategory.slug };
       }
       if (
@@ -52,11 +58,22 @@ export default function App() {
     } catch {
       // ignore
     }
-    return { view: 'invoice' as const, slug: defaultCategory.slug };
+    return { view: controlledView || ('invoice' as const), slug: defaultCategory.slug };
   };
 
   const initial = getInitialState();
-  const [activeView, setActiveView] = useState<'calculator' | 'invoice' | 'khatabook'>(initial.view);
+  const [internalView, setInternalView] = useState<'calculator' | 'invoice' | 'khatabook'>(
+    controlledView || initial.view
+  );
+  const activeView = controlledView || internalView;
+  const setActiveView = useCallback(
+    (next: 'calculator' | 'invoice' | 'khatabook') => {
+      setInternalView(next);
+      onViewChange?.(next);
+    },
+    [onViewChange]
+  );
+
   const [currentSlug, setCurrentSlug] = useState<string>(initial.slug);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedHSN, setSelectedHSN] = useState<string | undefined>(undefined);
@@ -68,7 +85,7 @@ export default function App() {
     const handleUrlChange = () => {
       const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
       const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-      if (hash === 'khata' || hash === 'khatabook') {
+      if (path === '/gst-khata-book' || path === '/khata-book' || hash === 'khata' || hash === 'khatabook') {
         setActiveView('khatabook');
         return;
       }
@@ -98,34 +115,41 @@ export default function App() {
       window.removeEventListener('hashchange', handleUrlChange);
       window.removeEventListener('popstate', handleUrlChange);
     };
-  }, []);
+  }, [setActiveView]);
 
-  const handleChangeView = useCallback((view: 'calculator' | 'invoice' | 'khatabook') => {
-    setActiveView(view);
-    try {
-      if (view === 'invoice') {
-        window.history.pushState(null, '', '/gst-bill-maker');
-      } else if (view === 'calculator') {
-        window.history.pushState(null, '', '/gst-calculator-invoice');
-      } else if (view === 'khatabook') {
-        window.history.pushState(null, '', '/gst-bill-maker#khata');
+  const handleChangeView = useCallback(
+    (view: 'calculator' | 'invoice' | 'khatabook') => {
+      setActiveView(view);
+      if (onViewChange) return;
+      try {
+        if (view === 'invoice') {
+          window.history.pushState(null, '', '/gst-bill-maker');
+        } else if (view === 'calculator') {
+          window.history.pushState(null, '', '/gst-calculator-invoice');
+        } else if (view === 'khatabook') {
+          window.history.pushState(null, '', '/gst-khata-book');
+        }
+      } catch {
+        // ignore history errors
       }
-    } catch {
-      // ignore history errors
-    }
-  }, []);
+    },
+    [onViewChange, setActiveView]
+  );
 
   // Navigate to a new category slug and sync URL
-  const handleSelectCategory = useCallback((slug: string) => {
-    setActiveView('calculator');
-    setCurrentSlug(slug);
-    setSelectedHSN(undefined);
-    try {
-      window.history.pushState(null, '', `/gst-calculator-invoice#/${slug}`);
-    } catch {
-      // ignore
-    }
-  }, []);
+  const handleSelectCategory = useCallback(
+    (slug: string) => {
+      setActiveView('calculator');
+      setCurrentSlug(slug);
+      setSelectedHSN(undefined);
+      try {
+        window.history.replaceState(null, '', `/gst-calculator-invoice#/${slug}`);
+      } catch {
+        // ignore
+      }
+    },
+    [setActiveView]
+  );
 
   const handleApplyHSNRate = (rate: number, code: string) => {
     setSelectedHSN(code);
@@ -188,9 +212,30 @@ export default function App() {
               />
             </section>
 
-            {/* GST Bill Maker with 20 Royal Invoice Themes (1 Free B&W + 19 Royal Themes) */}
-            <section id="gst-bill-themes-section" aria-label="GST Bill Maker & 20 Themes">
-              <GSTInvoiceApp />
+            {/* Direct CTA to Open 20-Theme GST Bill Maker */}
+            <section
+              aria-label="GST Bill Maker"
+              className="rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-4 sm:p-5 border border-blue-800/60 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+            >
+              <div className="space-y-1">
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">
+                  20 Invoice Themes
+                </span>
+                <h2 className="text-base sm:text-lg font-extrabold tracking-tight">
+                  Need a Printable Tax Invoice (CGST / SGST / IGST) PDF?
+                </h2>
+                <p className="text-xs text-slate-300">
+                  Switch to GST Bill Maker to generate clean A4 Tax Invoices with 20 royal themes, HSN/SAC table &amp; Full HD PDF download.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleChangeView('invoice')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-md transition shrink-0 cursor-pointer"
+              >
+                <Receipt className="w-4 h-4" />
+                <span>Open GST Bill Maker</span>
+              </button>
             </section>
 
             {/* Category-Specific HSN / SAC Code Reference Table */}

@@ -916,7 +916,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
   };
 
   const handleDownloadClick = () => {
-    if (!activeMeta.isFree) {
+    if (!isUnlocked) {
       setPaymentError('');
       setPaymentReceipt(null);
       setShowPaymentModal(true);
@@ -935,7 +935,6 @@ export default function CvMaker({ onBack }: CvMakerProps) {
     setShowPaymentModal(false);
     if (paymentReceipt) {
       setPaymentReceipt(null);
-      setUnlockedTemplates([1]);
     }
   };
 
@@ -1020,7 +1019,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         return (
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', padding: '32px 36px', color: '#000000', fontFamily: 'Arial, Helvetica, sans-serif' }}>
             <div style={{ borderBottom: '2px solid #000000', paddingBottom: '12px', marginBottom: '16px' }}>
-              <h1 style={{ fontSize: '25px', fontWeight: 700, textTransform: 'uppercase' }}>{fullName || 'Your Name'}</h1>
+              <div role="heading" aria-level={2} style={{ fontSize: '25px', fontWeight: 700, textTransform: 'uppercase' }}>{fullName || 'Your Name'}</div>
               <div style={{ fontSize: '13.5px', fontWeight: 700, marginTop: '3px' }}>{jobTitle}</div>
               <div style={{ fontSize: '12px', marginTop: '5px' }}>
                 {[phone, email, location, portfolio].filter(Boolean).join('  |  ')}
@@ -1120,7 +1119,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             <div style={{ backgroundColor: '#0f172a', color: '#f8fafc', padding: '26px 18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
                 {renderPhotoCircle(84, '#38bdf8', '#1e293b', '#38bdf8')}
-                <h1 style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff', marginTop: '12px', marginBottom: '4px' }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff', marginTop: '12px', marginBottom: '4px' }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 600 }}>{jobTitle}</div>
               </div>
 
@@ -1220,7 +1219,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           <div style={{ display: 'grid', gridTemplateColumns: '534px 260px', minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff' }}>
             <div style={{ padding: '26px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <div style={{ borderBottom: '3px solid #059669', paddingBottom: '12px' }}>
-                <h1 style={{ fontSize: '26px', fontWeight: 900, color: '#064e3b' }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900, color: '#064e3b' }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: '#059669', marginTop: '2px' }}>{jobTitle}</div>
                 {summary && <p style={{ fontSize: '12px', color: '#374151', marginTop: '8px', lineHeight: 1.55 }}>{summary}</p>}
               </div>
@@ -1314,7 +1313,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff' }}>
             <div style={{ backgroundColor: '#be123c', color: '#ffffff', padding: '26px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h1 style={{ fontSize: '28px', fontWeight: 900 }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '28px', fontWeight: 900 }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '14px', color: '#fecdd3', fontWeight: 600, marginTop: '2px' }}>{jobTitle}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '11.5px', color: '#ffe4e6', marginTop: '10px' }}>
                   {phone && <span>☎ {phone}</span>}
@@ -1406,7 +1405,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 {renderPhotoCircle(72, '#c4b5fd', '#6d28d9', '#ffffff')}
                 <div>
-                  <h1 style={{ fontSize: '24px', fontWeight: 900 }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '24px', fontWeight: 900 }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '13px', color: '#ddd6fe', fontWeight: 600 }}>{jobTitle}</div>
                 </div>
               </div>
@@ -1490,7 +1489,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         return (
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff' }}>
             <div style={{ backgroundColor: '#d97706', color: '#ffffff', padding: '26px 28px' }}>
-              <h1 style={{ fontSize: '28px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px' }}>{fullName || 'Your Name'}</h1>
+              <div role="heading" aria-level={2} style={{ fontSize: '28px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px' }}>{fullName || 'Your Name'}</div>
               <div style={{ fontSize: '14px', fontWeight: 700, color: '#fef3c7', marginTop: '2px' }}>{jobTitle}</div>
             </div>
             <div style={{ backgroundColor: '#1e293b', color: '#fde68a', padding: '10px 28px', display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '11.5px', fontWeight: 600 }}>
@@ -1586,7 +1585,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         return (
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#fafaf9', padding: '32px 36px', fontFamily: 'Georgia, serif', color: '#1c1917' }}>
             <div style={{ textAlign: 'center', borderBottom: '3px double #0f766e', paddingBottom: '16px', marginBottom: '20px' }}>
-              <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#134e4a', letterSpacing: '1.5px', textTransform: 'uppercase' }}>{fullName || 'Your Name'}</h1>
+              <div role="heading" aria-level={2} style={{ fontSize: '28px', fontWeight: 700, color: '#134e4a', letterSpacing: '1.5px', textTransform: 'uppercase' }}>{fullName || 'Your Name'}</div>
               <div style={{ fontSize: '14px', fontStyle: 'italic', color: '#0f766e', marginTop: '4px' }}>{jobTitle}</div>
               <div style={{ fontSize: '11.5px', color: '#57534e', marginTop: '8px', fontFamily: 'sans-serif' }}>
                 {[phone, email, location, portfolio].filter(Boolean).join('   ◆   ')}
@@ -1652,7 +1651,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <div style={{ fontSize: '11px', fontFamily: 'monospace', color: '#f0abfc' }}>PROFESSIONAL RESUME</div>
-                  <h1 style={{ fontSize: '26px', fontWeight: 900, marginTop: '2px' }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900, marginTop: '2px' }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '13.5px', color: '#e879f9', fontWeight: 700 }}>{jobTitle}</div>
                 </div>
                 <div style={{ fontFamily: 'monospace', fontSize: '11px', color: '#d4d4d8', textAlign: 'right', lineHeight: 1.6 }}>
@@ -1724,7 +1723,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', display: 'flex', flexDirection: 'column' }}>
             <div style={{ backgroundColor: '#0e7490', color: '#ffffff', padding: '24px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h1 style={{ fontSize: '26px', fontWeight: 900 }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900 }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '13.5px', color: '#a5f3fc', fontWeight: 600 }}>{jobTitle}</div>
               </div>
               <div style={{ fontSize: '11.5px', textAlign: 'right', color: '#ecfeff', lineHeight: 1.6 }}>
@@ -1796,7 +1795,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             <div style={{ backgroundColor: '#c2410c', color: '#ffffff', padding: '24px 28px', display: 'flex', alignItems: 'center', gap: '18px' }}>
               {renderPhotoCircle(74, '#fed7aa', '#9a3412', '#ffffff')}
               <div>
-                <h1 style={{ fontSize: '26px', fontWeight: 900 }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900 }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '14px', color: '#ffedd5', fontWeight: 600 }}>{jobTitle}</div>
               </div>
             </div>
@@ -1878,7 +1877,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
               <div style={{ display: 'grid', gridTemplateColumns: '62% 38%', borderBottom: '2px solid #0f172a' }}>
                 <div style={{ padding: '20px', borderRight: '2px solid #0f172a' }}>
                   <div style={{ display: 'inline-block', backgroundColor: '#15803d', color: '#ffffff', fontSize: '10px', fontWeight: 800, padding: '2px 8px', textTransform: 'uppercase', marginBottom: '6px' }}>Curriculum Vitae</div>
-                  <h1 style={{ fontSize: '26px', fontWeight: 900, color: '#0f172a' }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900, color: '#0f172a' }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '14px', fontWeight: 700, color: '#15803d' }}>{jobTitle}</div>
                 </div>
                 <div style={{ padding: '20px', backgroundColor: '#f0fdf4', fontSize: '11px', lineHeight: 1.7, color: '#14532d', fontFamily: 'monospace', wordBreak: 'break-word' }}>
@@ -1952,7 +1951,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                   {renderPhotoCircle(74, '#be185d', '#fdf2f8', '#be185d')}
                   <div>
-                    <h1 style={{ fontSize: '24px', fontWeight: 900, color: '#831843' }}>{fullName || 'Your Name'}</h1>
+                    <div role="heading" aria-level={2} style={{ fontSize: '24px', fontWeight: 900, color: '#831843' }}>{fullName || 'Your Name'}</div>
                     <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#db2777' }}>{jobTitle}</div>
                   </div>
                 </div>
@@ -2025,7 +2024,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
         return (
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', padding: '28px' }}>
             <div style={{ textAlign: 'center', backgroundColor: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '12px', padding: '20px', marginBottom: '22px' }}>
-              <h1 style={{ fontSize: '26px', fontWeight: 900, color: '#0c4a6e' }}>{fullName || 'Your Name'}</h1>
+              <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900, color: '#0c4a6e' }}>{fullName || 'Your Name'}</div>
               <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0284c7', marginTop: '2px' }}>{jobTitle}</div>
               <div style={{ fontSize: '11.5px', color: '#0369a1', marginTop: '6px' }}>
                 {[phone, email, location, portfolio].filter(Boolean).join('  •  ')}
@@ -2086,7 +2085,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           <div style={{ display: 'grid', gridTemplateColumns: '265px 529px', minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff' }}>
             <div style={{ backgroundColor: '#1a2e05', color: '#f7fee7', padding: '26px 18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <div>
-                <h1 style={{ fontSize: '22px', fontWeight: 900, color: '#bef264' }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '22px', fontWeight: 900, color: '#bef264' }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '12px', color: '#ecfccb', marginTop: '2px' }}>{jobTitle}</div>
               </div>
 
@@ -2165,7 +2164,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             <div style={{ padding: '26px 32px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '2px solid #6b21a8', paddingBottom: '12px', marginBottom: '18px' }}>
                 <div>
-                  <h1 style={{ fontSize: '26px', fontWeight: 900, color: '#3b0764' }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900, color: '#3b0764' }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#7e22ce' }}>{jobTitle}</div>
                 </div>
                 <div style={{ fontSize: '11px', color: '#581c87', textAlign: 'right' }}>
@@ -2220,7 +2219,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', padding: '24px 28px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: '16px', borderBottom: '4px solid #dc2626', paddingBottom: '16px', marginBottom: '18px' }}>
               <div>
-                <h1 style={{ fontSize: '24px', fontWeight: 900, color: '#991b1b', textTransform: 'uppercase' }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '24px', fontWeight: 900, color: '#991b1b', textTransform: 'uppercase' }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '13px', fontWeight: 700, color: '#dc2626' }}>{jobTitle}</div>
               </div>
               {renderPhotoCircle(70, '#dc2626', '#fef2f2', '#991b1b')}
@@ -2286,7 +2285,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           <div style={{ minHeight: '1123px', width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff' }}>
             <div style={{ backgroundColor: '#1c1917', color: '#ffffff', padding: '22px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h1 style={{ fontSize: '26px', fontWeight: 900, color: '#facc15' }}>{fullName || 'Your Name'}</h1>
+                <div role="heading" aria-level={2} style={{ fontSize: '26px', fontWeight: 900, color: '#facc15' }}>{fullName || 'Your Name'}</div>
                 <div style={{ fontSize: '13px', color: '#fef08a', fontWeight: 600 }}>{jobTitle}</div>
               </div>
               <div style={{ fontSize: '11px', color: '#e7e5e4', textAlign: 'right' }}>
@@ -2346,7 +2345,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             <div style={{ border: '3px solid #d97706', padding: '4px', minHeight: '1085px', boxSizing: 'border-box' }}>
               <div style={{ border: '1px solid #f59e0b', minHeight: '1070px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ backgroundColor: '#0f172a', color: '#ffffff', padding: '24px 28px', textAlign: 'center', borderBottom: '3px solid #f59e0b' }}>
-                  <h1 style={{ fontSize: '28px', fontWeight: 900, color: '#fbbf24', letterSpacing: '1px', textTransform: 'uppercase' }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '28px', fontWeight: 900, color: '#fbbf24', letterSpacing: '1px', textTransform: 'uppercase' }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '13.5px', color: '#fde68a', fontWeight: 600, marginTop: '3px' }}>{jobTitle}</div>
                   <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '8px' }}>
                     {[phone, email, location, portfolio].filter(Boolean).join('   |   ')}
@@ -2411,7 +2410,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             <div style={{ padding: '26px 28px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #0d9488', paddingBottom: '14px' }}>
                 <div>
-                  <h1 style={{ fontSize: '28px', fontWeight: 900, color: '#134e4a' }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '28px', fontWeight: 900, color: '#134e4a' }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '14px', fontWeight: 700, color: '#0d9488' }}>{jobTitle}</div>
                   <div style={{ fontSize: '11.5px', color: '#475569', marginTop: '6px' }}>
                     {[phone, email, location, portfolio].filter(Boolean).join('  •  ')}
@@ -2476,7 +2475,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <span style={{ backgroundColor: 'rgba(255,255,255,0.2)', padding: '3px 10px', borderRadius: '12px', fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase' }}>Professional Resume</span>
-                  <h1 style={{ fontSize: '30px', fontWeight: 900, marginTop: '6px' }}>{fullName || 'Your Name'}</h1>
+                  <div role="heading" aria-level={2} style={{ fontSize: '30px', fontWeight: 900, marginTop: '6px' }}>{fullName || 'Your Name'}</div>
                   <div style={{ fontSize: '14px', color: '#ffe4e6', fontWeight: 700 }}>{jobTitle}</div>
                 </div>
                 {renderPhotoCircle(80, '#ffffff', '#be123c', '#ffffff')}
@@ -2668,7 +2667,6 @@ export default function CvMaker({ onBack }: CvMakerProps) {
                   onClick={() => {
                     setShowPaymentModal(false);
                     setPaymentReceipt(null);
-                    setUnlockedTemplates([1]);
                   }}
                   style={{
                     width: '100%',
@@ -3419,7 +3417,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
                   }}
                 >
                   {renderUniqueDesignerTemplate()}
-                  {!activeMeta.isFree && (
+                  {!isUnlocked && (
                     <div
                       ref={watermarkRef}
                       data-watermark="true"
@@ -3465,8 +3463,30 @@ export default function CvMaker({ onBack }: CvMakerProps) {
             </div>
           </div>
 
-          <div className="no-print w-full max-w-[794px] mt-3 flex justify-center">
-            <WhatsAppShareButton className="w-full sm:w-auto" />
+          <div className="no-print w-full max-w-[794px] mt-3 space-y-2.5">
+            <button
+              type="button"
+              disabled={isGeneratingPdf}
+              onClick={handleDownloadClick}
+              className={`w-full py-3 px-4 rounded-xl font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition cursor-pointer disabled:opacity-60 ${
+                isUnlocked
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : 'bg-amber-600 hover:bg-amber-700'
+              }`}
+            >
+              {isUnlocked ? <Download className="w-4 h-4 shrink-0" /> : <Lock className="w-4 h-4 shrink-0" />}
+              <span>
+                {isGeneratingPdf
+                  ? 'Downloading...'
+                  : activeMeta.isFree
+                  ? 'Download Free CV PDF'
+                  : isUnlocked
+                  ? 'Download Clean CV PDF'
+                  : 'Unlock & Download PDF (₹19)'}
+              </span>
+            </button>
+
+            <WhatsAppShareButton fullWidth />
           </div>
         </div>
       </div>

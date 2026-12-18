@@ -768,11 +768,22 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
                 ))}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-xs text-slate-500">
-                  Preview ready! Doston ke saath yeh free Photo PDF tool share karein:
-                </span>
-                <WhatsAppShareButton className="w-full sm:w-auto" />
+              <div className="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
+                <button
+                  type="button"
+                  disabled={pages.length === 0 || isGenerating}
+                  onClick={handleGeneratePdf}
+                  className="w-full py-3 px-4 rounded-xl font-extrabold text-sm text-white bg-amber-600 hover:bg-amber-700 disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition cursor-pointer"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>
+                    {isGenerating
+                      ? 'Creating PDF...'
+                      : `Download Free PDF (${pages.length} Pages)`}
+                  </span>
+                </button>
+
+                <WhatsAppShareButton fullWidth />
               </div>
             </div>
           )}

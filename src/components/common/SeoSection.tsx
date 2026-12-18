@@ -32,7 +32,9 @@ export interface SeoSectionData {
     | 'photopdf'
     | 'cv'
     | 'gst'
-    | 'biodata';
+    | 'biodata'
+    | 'landConverter'
+    | 'khatauni';
   title: string;
   subtitle: string;
   howToSteps: { step: number; title: string; desc: string }[];
@@ -47,9 +49,10 @@ interface SeoSectionProps {
   data: SeoSectionData;
   onNavigate?: (page: PageRoute) => void;
   onScrollToTool?: () => void;
+  hideFaqs?: boolean;
 }
 
-export default function SeoSection({ data, onNavigate, onScrollToTool }: SeoSectionProps) {
+export default function SeoSection({ data, onNavigate, onScrollToTool, hideFaqs = false }: SeoSectionProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [blogSearchQuery, setBlogSearchQuery] = useState('');
   const [visibleBlogCount, setVisibleBlogCount] = useState<number>(6);
@@ -310,43 +313,45 @@ export default function SeoSection({ data, onNavigate, onScrollToTool }: SeoSect
       )}
 
       {/* 6. TOOL-SPECIFIC FAQ ACCORDION */}
-      <div className="rounded-xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
-        <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base">
-          <HelpCircle className="w-4 h-4 text-sky-600" />
-          <h3>Aksar Puche Jane Wale Sawal — Hinglish FAQs ({data.faqs.length})</h3>
-        </div>
+      {!hideFaqs && (
+        <div className="rounded-xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base">
+            <HelpCircle className="w-4 h-4 text-sky-600" />
+            <h3>Aksar Puche Jane Wale Sawal — Hinglish FAQs ({data.faqs.length})</h3>
+          </div>
 
-        <div className="space-y-2.5">
-          {data.faqs.map((faq, index) => {
-            const isOpen = openFaqIndex === index;
-            return (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-200 bg-[#F8FAFC] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="w-full flex items-center justify-between p-4 text-left font-bold text-xs sm:text-sm text-slate-900 hover:text-sky-700 transition-colors cursor-pointer"
+          <div className="space-y-2.5">
+            {data.faqs.map((faq, index) => {
+              const isOpen = openFaqIndex === index;
+              return (
+                <div
+                  key={index}
+                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] overflow-hidden"
                 >
-                  <span className="pr-4">{faq.question}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-sky-600 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    className="w-full flex items-center justify-between p-4 text-left font-bold text-xs sm:text-sm text-slate-900 hover:text-sky-700 transition-colors cursor-pointer"
+                  >
+                    <span className="pr-4">{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-sky-600 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
 
-                {isOpen && (
-                  <div className="px-4 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 bg-white">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  {isOpen && (
+                    <div className="px-4 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 bg-white">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 7. In-Content Cross-Linking CTA Box */}
       {data.ctaText && data.ctaTarget && (
