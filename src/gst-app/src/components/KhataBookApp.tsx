@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import WhatsAppShareButton from '../../../components/common/WhatsAppShareButton';
+import DateInputDDMMYYYY from '../../../components/common/DateInputDDMMYYYY';
 import {
   BookOpen,
   Plus,
@@ -442,7 +443,7 @@ export function KhataBookApp() {
       doc.setTextColor(100, 116, 139);
       doc.setFont('helvetica', 'bold');
       doc.text('GRAHAK KHATA STATEMENT (खाता पर्ची)', 12, 14);
-      const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const today = formatDateDDMMYYYY(getTodayLocalIso());
       doc.text(`Tarikh: ${today}`, pageWidth - 55, 14);
 
       doc.setDrawColor(226, 232, 240);
@@ -571,7 +572,7 @@ export function KhataBookApp() {
 
     const balInfo = customerBalances[customer.id] || { balance: 0, totalGave: 0, totalGot: 0 };
     const pendingAmount = balInfo.balance;
-    const todayStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const todayStr = formatDateDDMMYYYY(getTodayLocalIso());
 
     // Collect all items from transactions
     const allItems: string[] = [];
@@ -1127,7 +1128,7 @@ export function KhataBookApp() {
   const copyReminderMessage = async (customer: KhataCustomer) => {
     const balInfo = customerBalances[customer.id];
     const pendingAmount = balInfo ? balInfo.balance : 0;
-    const todayStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const todayStr = formatDateDDMMYYYY(getTodayLocalIso());
     const msg =
       pendingAmount > 0
         ? `Namaste ${customer.name} ji,\nYeh ${shopName} ki taraf se yaad dilaane ke liye hai ki aapka kul baaki hisab Rs. ${formatINR(pendingAmount, { showSymbol: false })} banta hai (${todayStr}).\nKripya baaki rashi ka bhugtan karein. Dhanyawad!`
@@ -2494,11 +2495,11 @@ export function KhataBookApp() {
               {/* DATE & NOTE */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Tarikh (Date)</label>
-                  <input
-                    type="date"
+                  <label className="block font-semibold text-slate-700 mb-1">Tarikh (DD-MM-YYYY)</label>
+                  <DateInputDDMMYYYY
                     value={txDate}
-                    onChange={e => setTxDate(e.target.value)}
+                    onChange={setTxDate}
+                    ariaLabel="Transaction Date in DD-MM-YYYY format"
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white text-xs"
                   />
                 </div>

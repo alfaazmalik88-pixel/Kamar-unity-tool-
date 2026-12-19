@@ -104,11 +104,11 @@ export function generateInvoiceSummaryText(
   categoryTitle?: string,
   hsnCode?: string
 ): string {
-  const dateStr = new Date().toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  const dateStr = `${dd}-${mm}-${yyyy}`;
 
   const lines = [
     `══════════════════════════════════════`,

@@ -34,7 +34,8 @@ export interface SeoSectionData {
     | 'gst'
     | 'biodata'
     | 'landConverter'
-    | 'khatauni';
+    | 'khatauni'
+    | 'corporateInvoice';
   title: string;
   subtitle: string;
   howToSteps: { step: number; title: string; desc: string }[];
@@ -59,9 +60,13 @@ export default function SeoSection({ data, onNavigate, onScrollToTool, hideFaqs 
 
   useEffect(() => {
     if (data.toolId && data.toolId !== 'gst') {
-      applyPageSeoMeta(data.toolId as PageRoute, null);
+      applyPageSeoMeta(
+        data.toolId as PageRoute,
+        null,
+        !hideFaqs && data.faqs && data.faqs.length > 0 ? data.faqs : undefined
+      );
     }
-  }, [data.toolId]);
+  }, [data.toolId, data.faqs, hideFaqs]);
 
   const toolBlogs: ToolBlogItem[] = useMemo(() => {
     if (!data.toolId) return [];

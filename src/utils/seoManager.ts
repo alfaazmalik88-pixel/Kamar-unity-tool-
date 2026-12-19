@@ -21,7 +21,7 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   home: {
     title: 'FastUtility – Free GST Bill Maker, Sarkari Exam, Land & PDF Tools 2027',
     description:
-      'FastUtility offers 16 fast browser-native tools for 2027: GST Bill Maker PDF, Indian Land Area Converter, Khatauni Hectare & Hissa Calculator, Passport Photo & Signature Resizer (20KB-50KB), Shaadi Bio-Data PDF, ATS Resume Builder & UPI QR Maker.',
+      'FastUtility offers 17 fast browser-native tools for 2027: Corporate Invoice Generator & Work Tracker, GST Bill Maker PDF, Indian Land Area Converter, Khatauni Hectare & Hissa Calculator, Passport Photo & Signature Resizer (20KB-50KB), Shaadi Bio-Data PDF, ATS Resume Builder & UPI QR Maker.',
     keywords:
       'fastutility, gst bill maker online 2027, indian land area converter, khatauni calculator hectare hissa, bigha biswa katha gaj converter, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
     canonicalPath: '/',
@@ -117,6 +117,15 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     canonicalPath: '/gst-khata-book',
     displayPath: 'viralclipai.in/gst-khata-book',
   },
+  corporateInvoice: {
+    title: 'Corporate Invoice Generator & Work Tracker (A4 PDF) | FastUtility',
+    description:
+      'Create strict A4 corporate invoices and track labour, material, work status, payments received, and balance due for contractors, plumbers, electricians, and small businesses. Auto-saved locally with no login required.',
+    keywords:
+      'corporate invoice generator, contractor invoice maker a4, plumber electrician bill format, work tracker invoice pdf, labour material invoice india, balance due invoice tracker, fastutility corporate invoice',
+    canonicalPath: '/corporate-invoice-generator',
+    displayPath: 'viralclipai.in/corporate-invoice-generator',
+  },
   biodata: {
     title: 'Free Shaadi Bio-Data Maker Online PDF 2027 | FastUtility',
     description:
@@ -189,11 +198,11 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     displayPath: 'viralclipai.in/land-blogs',
   },
   blogs: {
-    title: '60 Sarkari Exam, Land, Business & Creator Hinglish Guides 2027 | FastUtility',
+    title: '85 Sarkari Exam, Land, Business & Creator Hinglish Guides 2027 | FastUtility',
     description:
-      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 60 unique Hinglish step-by-step guides covering UPSC, SSC, IBPS, Land & Khatauni conversion, UPI QR codes, Cash Memos, GST billing, CV, Biodata & Creator Tools.',
+      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 85 unique Hinglish step-by-step guides (5 per tool across all 17 tools) covering Corporate Invoices, Reels Safe Zone, YouTube Thumbnails, Script Timer, IG Captions, Stylish Fonts, UPSC, SSC, Land, Khatauni, GST, CV & Biodata.',
     keywords:
-      'fastutility blogs 2027, viralclipai.in blogs 2027, sarkari exam photo size guide 2027, land area bigha khatauni guide, upi qr code guide 2027, gst invoice rules india 2027, shadi biodata tips 2027',
+      'fastutility blogs 2027, viralclipai.in blogs 2027, corporate invoice contractor guide, reels safe zone guide, youtube thumbnail size guide, reels script timer guide, instagram caption formatter, bgmi stylish fonts, sarkari exam photo size guide 2027, land area bigha khatauni guide',
     canonicalPath: '/blogs',
     displayPath: 'viralclipai.in/blogs',
   },
@@ -208,7 +217,7 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   about: {
     title: 'About Us – Privacy-First Browser Utility Hub | FastUtility',
     description:
-      'Learn about FastUtility, offering 16 fast, 100% browser-native tools for GST billing, Land & Khatauni calculation, Sarkari exams, PDF documents, and social creators with complete client-side privacy.',
+      'Learn about FastUtility, offering 17 fast, 100% browser-native tools for corporate invoicing, GST billing, Land & Khatauni calculation, Sarkari exams, PDF documents, and social creators with complete client-side privacy.',
     keywords: 'about fastutility, browser utility hub india, client-side tools india, gst bill maker india',
     canonicalPath: '/about',
     displayPath: 'viralclipai.in/about',
@@ -262,6 +271,7 @@ const PATH_TO_ROUTE_MAP: Record<string, PageRoute> = {
   '/gst-calculator-invoice': 'gstCalculator',
   '/gst-khata-book': 'gstKhataBook',
   '/khata-book': 'gstKhataBook',
+  '/corporate-invoice-generator': 'corporateInvoice',
   '/marriage-biodata-maker': 'biodata',
   '/tools/reels-safe-zone-checker': 'reelsSafeZone',
   '/tools/youtube-thumbnail-downloader': 'ytThumbnail',
@@ -386,7 +396,10 @@ export function navigateToPortalPage(page: PageRoute) {
 }
 
 function setOrUpdateMeta(attr: 'name' | 'property', key: string, content: string) {
-  const allMatching = document.querySelectorAll(`meta[${attr}="${key}"]`);
+  const targetKey = key.toLowerCase();
+  const allMatching = Array.from(document.head.querySelectorAll(`meta[${attr}]`)).filter(
+    (meta) => (meta.getAttribute(attr) || '').toLowerCase() === targetKey
+  );
   if (allMatching.length > 1) {
     for (let i = 1; i < allMatching.length; i++) {
       allMatching[i].remove();
@@ -473,7 +486,11 @@ function deduplicateHeadMetaTags() {
   });
 }
 
-export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | null) {
+export function applyPageSeoMeta(
+  page: PageRoute,
+  activeBlog?: ToolBlogItem | null,
+  extraFaqs?: { question: string; answer: string }[]
+) {
   deduplicateHeadMetaTags();
 
   if (activeBlog) {
@@ -530,7 +547,7 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
           {
             '@type': 'ListItem',
             position: 2,
-            name: '60 Hinglish Guides',
+            name: '85 Hinglish Guides',
             item: `${PRIMARY_ORIGIN}/blogs`,
           },
           {
@@ -544,6 +561,36 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
             position: 4,
             name: activeBlog.title,
             item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `${activeBlog.targetExamOrUseCase} ke lye exact file size aur dimension kya hona chahiye?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `Official notification ke mutabik ${activeBlog.targetExamOrUseCase} me required dimensions ${activeBlog.requiredSpecs.dimensions} aur file size limit ${activeBlog.requiredSpecs.fileSize} (${activeBlog.requiredSpecs.fileFormat} format) rakhi gayi hai. Background niyam: ${activeBlog.requiredSpecs.bgColor}.`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `Kya FastUtility (viralclipai.in${toolPath}) par meri photo ya document server par upload hota hai?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Bilkul nahi. FastUtility 100% browser-native HTML5 Canvas technology par kaam karta hai. Aapki photo, signature ya document aapke mobile/computer browser ke andar hi process hota hai aur kisi external server par save nahi hota.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `Agar file size ${activeBlog.requiredSpecs.fileSize} se kam ya zyada ho jaye to kya form reject ho sakta hai?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `Haan, online recruitment aur official portals par automatic validation laga hota hai. Isliye ${activeBlog.toolName} tool me exact target KB aur dimension preset select karke hi final file download karein.`,
+            },
           },
         ],
       },
@@ -629,7 +676,7 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
     },
   ];
 
-  // Attach FAQPage Schema for Home, Land/Khatauni, GST, and Creator Tool pages
+  // Attach FAQPage Schema for Home, Land/Khatauni, GST, Creator, and SeoSection Tool pages
   const faqEntries: { question: string; answer: string }[] | null =
     page in CREATOR_TOOLS_SEO_DATA
       ? CREATOR_TOOLS_SEO_DATA[page as CreatorToolRouteId].faqs
@@ -643,6 +690,8 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
       ? KHATA_BOOK_FAQS.map((f) => ({ question: f.q, answer: f.a }))
       : page === 'home'
       ? HOME_FAQS
+      : extraFaqs && extraFaqs.length > 0
+      ? extraFaqs
       : null;
 
   if (faqEntries && faqEntries.length > 0) {
@@ -661,4 +710,48 @@ export function applyPageSeoMeta(page: PageRoute, activeBlog?: ToolBlogItem | nu
   }
 
   setSingleJsonLd(jsonLdSchemas);
+}
+
+/**
+ * Unified head meta updater for sub-views with dynamic categories (e.g. GST calculator)
+ * so every page uses the exact same deduplication, OG/Twitter image, and JSON-LD pipeline.
+ */
+export function applyCustomSeoMeta(params: {
+  title: string;
+  description: string;
+  keywords: string;
+  canonicalPath: string;
+  jsonLdSchemas: unknown[];
+}) {
+  deduplicateHeadMetaTags();
+
+  const canonicalUrl =
+    params.canonicalPath === '/'
+      ? `${PRIMARY_ORIGIN}/`
+      : `${PRIMARY_ORIGIN}${params.canonicalPath}`;
+
+  document.title = params.title;
+  setOrUpdateMeta('name', 'description', params.description);
+  setOrUpdateMeta('name', 'keywords', params.keywords);
+  setOrUpdateMeta('property', 'og:title', params.title);
+  setOrUpdateMeta('property', 'og:description', params.description);
+  setOrUpdateMeta('property', 'og:type', 'website');
+  setOrUpdateMeta('property', 'og:url', canonicalUrl);
+  setOrUpdateMeta('property', 'og:site_name', BRAND_NAME);
+  setOrUpdateMeta('property', 'og:image', `${PRIMARY_ORIGIN}/logo.png`);
+  setOrUpdateMeta('name', 'twitter:card', 'summary_large_image');
+  setOrUpdateMeta('name', 'twitter:title', params.title);
+  setOrUpdateMeta('name', 'twitter:description', params.description);
+  setOrUpdateMeta('name', 'twitter:image', `${PRIMARY_ORIGIN}/logo.png`);
+  setOrUpdateCanonical(canonicalUrl);
+  setSingleJsonLd([
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: BRAND_NAME,
+      url: PRIMARY_ORIGIN,
+      logo: `${PRIMARY_ORIGIN}/logo-mark.png`,
+    },
+    ...params.jsonLdSchemas,
+  ]);
 }

@@ -1,4 +1,4 @@
-// 60 Total High-Authority, In-Depth Hinglish Guides
+// 85 Total High-Authority, In-Depth Hinglish Guides (17 Tools × 5 Blogs Each)
 // AdSense & Google SEO friendly - Zero spam, zero duplicate metadata
 import { LAND_CONVERTER_BLOG_ITEMS, KHATAUNI_BLOG_ITEMS } from './landToolBlogs';
 
@@ -20,7 +20,8 @@ export interface ToolBlogItem {
     | 'igCaption'
     | 'stylishFont'
     | 'landConverter'
-    | 'khatauni';
+    | 'khatauni'
+    | 'corporateInvoice';
   toolName: string;
   title: string;
   slug: string;
@@ -876,6 +877,86 @@ const reelsSafeZoneBlogs: RawTopic[] = [
     ],
     cta: '9:16 Safe Zone Overlay Check Karein',
   },
+  {
+    title: 'YouTube Shorts UI Safe Area Guide: Subtitles Aur Subscribe Button Kahan Rakhein',
+    category: 'YouTube Shorts Editing',
+    target: 'YouTube Shorts 1080x1920 Vertical Video',
+    dim: '1080 × 1920 px (Center Safe Box ~820 × 1160 px)',
+    size: 'Clean MP4 Upload Preview',
+    format: 'MP4 / MOV / PNG Frame',
+    excerpt: 'YouTube Shorts me video title, channel handle aur Remix button ke neeche captions cut hone se bachane ke liye exact safe zone placement rules.',
+    points: [
+      'Bottom 380px–420px area YouTube Shorts title aur sound bar ke liye reserved rehta hai',
+      'Right side edge se 120px–150px margin chhodne par Like, Dislike aur Share icons safe rehte hain',
+      'Export karne se pehle mobile preview overlay check karke zero cropping confirm karein',
+    ],
+    contentParagraphs: [
+      'YouTube Shorts ke UI layout me bottom par lamba video title, channel name aur Subscribe pill hota hai jo captions ko cover kar deta hai.',
+      'Agar aap capcut ya premiere pro me bold subtitles bilkul neeche rakhte hain, to viewer use padh nahi pata aur video swipe kar deta hai.',
+      'FastUtility Reels Safe Zone Checker me YouTube Shorts mode select karke apna video ya screenshot dalen aur exact safe zone boundary verify karein.',
+    ],
+    cta: 'YouTube Shorts Safe Zone Check Karein',
+  },
+  {
+    title: 'Instagram Reels Cover Image 4:5 aur 1:1 Profile Grid Crop Rules',
+    category: 'Instagram Grid Branding',
+    target: 'Instagram Reels Cover & Profile Grid',
+    dim: '1080 × 1920 Cover · 1080 × 1350 Feed · 1080 × 1080 Grid',
+    size: 'Under 4 MB High-Sharpness JPG/PNG',
+    format: 'PNG / JPG Cover Image',
+    excerpt: 'Instagram profile grid par Reels cover photo ka title ya face cut na ho, iske liye 9:16 cover me 4:5 aur 1:1 safe crop rules samjhein.',
+    points: [
+      'Reels full view 9:16 hota hai lekin profile grid me center 4:5 ya 1:1 portion hi dikhta hai',
+      'Cover title aur main face hamesha middle vertical center band ke andar rakhein',
+      'Clean grid alignment se profile visit karne walon ka follow rate badhta hai',
+    ],
+    contentParagraphs: [
+      'Bahut se creators sundar 9:16 Reels cover banate hain lekin jaise hi Reel post hoti hai, profile grid me unka aadha title gayab ho jata hai.',
+      'Iska karan yeh hai ki Instagram Feed 4:5 crop dikhata hai aur kai purane views 1:1 square center crop use karte hain.',
+      'Apne Reels cover ko upload karne se pehle FastUtility Safe Zone Checker me daalkar center safe framing zaroor check karein.',
+    ],
+    cta: 'Reels Cover Safe Framing Dekhein',
+  },
+  {
+    title: 'Client UGC Aur Paid Ads Reels Me Logo, CTA Aur Price Offer Safe Placement',
+    category: 'Ads & Brand Reels',
+    target: 'Meta Reels Ads, Sponsored Posts & UGC',
+    dim: '1080 × 1920 px (Meta Ads Safe Margin)',
+    size: 'Top 14% · Bottom 35% Keep Clear',
+    format: 'MP4 Video Ad Creative',
+    excerpt: 'Instagram aur Facebook Reels Ads me Sponsored tag, Shop Now button aur offer price overlap hone se bachane ke liye official Meta safe zone margins.',
+    points: [
+      'Paid Reels Ads me bottom par extra Sponsored CTA button aata hai jo organic se zyada jagah leta hai',
+      'Brand logo top-center ya upper-middle safe area me rakhne se header icons se nahi takrata',
+      'Clear readable CTA text CTR improve karta hai aur ad disapproval risk kam karta hai',
+    ],
+    contentParagraphs: [
+      'Paid Reels ads chalate waqt niche "Learn More" ya "Shop Now" button aur brand caption band dono ek saath video ke neeche dikhte hain.',
+      'Agar aapka discount price ya WhatsApp number neeche ke 35% hisse me aa jaye, to audience ko main offer dikhta hi nahi aur ad budget waste hota hai.',
+      'FastUtility Safe Zone Checker ka use karke har client ad creative aur UGC video export karne se pehle 10 second me safe margin verify karein.',
+    ],
+    cta: 'Ad Creative Safe Zone Test Karein',
+  },
+  {
+    title: 'CapCut, VN Aur Premiere Pro Ke Liye 9:16 Safe Zone Transparent Guide Tips',
+    category: 'Video Editing Workflow',
+    target: 'CapCut, VN Editor, Alight Motion & Premiere Pro',
+    dim: '1080 × 1920 Transparent Guide Layer',
+    size: 'Lightweight PNG Overlay Workflow',
+    format: 'PNG Overlay / Live Browser Preview',
+    excerpt: 'Mobile aur PC video editors (CapCut, VN, Premiere Pro) me har baar bina guess kiye exact caption aur sticker safe zones kaise set karein.',
+    points: [
+      'Edit complete karne ke baad final MP4 frame browser me upload karke turant audit karein',
+      'Auto-captions ko vertical Y-axis ke center-lower zone me lock rakhein',
+      '100% browser processing se aapka unreleased video kisi server par upload nahi hota',
+    ],
+    contentParagraphs: [
+      'Har video editor me ruler lines alag tarike se kaam karti hain, isliye export ke baad hi pata chalta hai ki captions UI icons se takra rahe hain.',
+      'Aap apna draft frame ya video directly browser-based FastUtility Safe Zone Checker me drag-and-drop karke real-time Instagram, Shorts aur TikTok icons ke sath compare kar sakte hain.',
+      'Koi software plugin install karne ki zaroorat nahi hai aur aapki unpublished Reels video files puri tarah private aapke device par rehti hain.',
+    ],
+    cta: 'Video Safe Zone Preview Open Karein',
+  },
 ];
 
 const ytThumbnailBlogs: RawTopic[] = [
@@ -898,6 +979,86 @@ const ytThumbnailBlogs: RawTopic[] = [
       'FastUtility YouTube Thumbnail Downloader se aap bina kisi login ke standard aur maxres cover JPG direct save kar sakte hain.',
     ],
     cta: 'HD YouTube Thumbnail Download Karein',
+  },
+  {
+    title: 'YouTube MaxResDefault vs HQ vs SD Thumbnail Quality Me Kya Fark Hota Hai',
+    category: 'Thumbnail Resolution Guide',
+    target: 'YouTube Video Covers & Reference Boards',
+    dim: '1280×720 (MaxRes) · 640×480 (SD) · 480×360 (HQ)',
+    size: 'HD JPG Instant Extraction',
+    format: 'JPG / JPEG Images',
+    excerpt: 'YouTube har video ke liye multiple thumbnail sizes store karta hai — jaanein MaxRes, SD, HQ aur MQ me se kaunsa size kab download karna chahiye.',
+    points: [
+      'MaxResDefault (1280×720) sharpest 16:9 HD version hota hai jo Smart TV aur blog embeds ke liye best hai',
+      'SD (640×480) aur HQ (480×360) tab kaam aate hain jab original uploader ne HD cover upload na kiya ho',
+      'FastUtility downloader ek saath saare available sizes preview karke 1-click save deta hai',
+    ],
+    contentParagraphs: [
+      'Jab aap kisi YouTube video ka URL paste karte hain, to YouTube ke servers alag-alag resolutions ke thumbnail files rakhte hain.',
+      'Purane videos ya low-res uploads me kabhi-kabhi 1280×720 MaxRes available nahi hota; aise case me SD (640×480) ya HQ (480×360) clean fallback deta hai.',
+      'FastUtility YouTube Thumbnail Downloader me link paste karte hi sabhi available resolutions ek clean screen par mil jate hain.',
+    ],
+    cta: 'Sabhi Thumbnail Sizes Preview Karein',
+  },
+  {
+    title: 'YouTube Shorts Video Link Se HD Cover Thumbnail Kaise Nikalein',
+    category: 'YouTube Shorts Tools',
+    target: 'YouTube Shorts URLs (youtube.com/shorts/...)',
+    dim: '16:9 & Vertical Frame Extract Support',
+    size: 'Direct JPG Download (No Watermark)',
+    format: 'JPG Image',
+    excerpt: 'youtube.com/shorts/ aur youtu.be short links se video thumbnail aur cover image bina kisi app ke mobile browser me turant save karein.',
+    points: [
+      'Normal watch?v=, youtu.be/ aur youtube.com/shorts/ teeno link formats support hote hain',
+      'Kisi extra Chrome extension ya login password ki zaroorat nahi padti',
+      'Downloaded image apne presentation, reference study ya social post me use karein',
+    ],
+    contentParagraphs: [
+      'Bahut se thumbnail tools sirf purane youtube.com/watch?v= links pe kaam karte hain aur Shorts URLs par error de dete hain.',
+      'FastUtility YouTube Thumbnail Downloader modern youtu.be short links, mobile m.youtube.com links aur Shorts links sabhi se exact video ID nikal leta hai.',
+      'Bas YouTube app se Share -> Copy Link karein, tool me paste karein aur clean HD JPG seedhe apni gallery me save karein.',
+    ],
+    cta: 'Shorts Thumbnail Download Karein',
+  },
+  {
+    title: 'High CTR YouTube Thumbnail Design Rules: Text, Face Aur Color Contrast Tips',
+    category: 'YouTube Growth & CTR',
+    target: 'Gaming, Tech, Education & Vlog Channels',
+    dim: '1280 × 720 px (Keep Bottom-Right Clear for Timestamp)',
+    size: 'Under 2 MB Fast-Loading JPG',
+    format: 'JPG / PNG Design Export',
+    excerpt: 'Mobile screen par bhi thumbnail turant samajh aaye iske liye big bold text, expressive face aur bottom-right timestamp safe margin ke pro rules.',
+    points: [
+      'Thumbnail par maximum 3 se 5 bold readable words likhein — lamba sentence avoid karein',
+      'Bottom-right corner hamesha khali rakhein kyunki wahan YouTube video duration badge lagta hai',
+      'Competitor HD thumbnails reference study karke apna unique color contrast banayein',
+    ],
+    contentParagraphs: [
+      'YouTube traffic ka 70% se zyada hissa mobile screen se aata hai jahan thumbnail bahut chhota dikhta hai.',
+      'Isliye small text ya crowded backgrounds par CTR gir jata hai. Ek clean subject, high-contrast background aur 3–4 words ka curiosity hook best perform karta hai.',
+      'Top channels ke thumbnails ka layout study karne ke liye aap FastUtility se unke MaxRes HD covers preview karke color aur text balance analyze kar sakte hain.',
+    ],
+    cta: 'HD Thumbnail Reference Download Karein',
+  },
+  {
+    title: 'YouTube Thumbnail Blog Embed, WhatsApp Aur Website Ke Liye Compress Rules',
+    category: 'Web & Social Sharing',
+    target: 'Bloggers, News Portals & Course Creators',
+    dim: '1280 × 720 px (16:9 Featured Image Ratio)',
+    size: '100 KB–300 KB Optimized Web JPG',
+    format: 'JPG / WebP',
+    excerpt: 'Downloaded YouTube thumbnail ko apni website article, Telegram channel aur WhatsApp preview me fast loading ke liye sahi size me kaise use karein.',
+    points: [
+      '1280×720 aspect ratio OpenGraph (og:image) aur WordPress featured image ke liye bilkul ideal hai',
+      'Thumbnail use karte waqt original creator ko credit dena aur copyright rules follow karna zaroori hai',
+      'Zaroorat ho to FastUtility Photo Resizer se file KB ko aur light compress kar sakte hain',
+    ],
+    contentParagraphs: [
+      'Agar aap educational blogger ya community admin hain aur apne article ya Telegram group me kisi video ka visual cover lagana chahte hain, to clean JPG screenshot se kahin better lagta hai.',
+      'YouTube ka 1280×720 thumbnail bina play icon watermark ke clean frame deta hai jo Google Discover aur WhatsApp share card dono me crisp dikhta hai.',
+      'Dhyan rakhein ki downloaded thumbnails reference, review, commentary aur personal use ke liye hi use karein aur original creators ke rights ka samman karein.',
+    ],
+    cta: 'Clean YouTube Cover Save Karein',
   },
 ];
 
@@ -922,6 +1083,86 @@ const scriptTimerBlogs: RawTopic[] = [
     ],
     cta: 'Script Timing & Word Count Check Karein',
   },
+  {
+    title: '30 Second High-Retention Hook Script Formula: First 3 Seconds Me Audience Kaise Rokein',
+    category: 'Hook & Retention Strategy',
+    target: '30s Reels, Shorts & Product Explainer Videos',
+    dim: '65–75 Total Words (~28–32 Seconds)',
+    size: 'Hook 7–10 Words · Body 45 Words · CTA 12 Words',
+    format: 'Short-Form Script Blueprint',
+    excerpt: '30 second ki viral Reel ke liye hook, problem, solution aur CTA ka exact word breakdown taaki viewer video poora dekhe aur replay kare.',
+    points: [
+      'Shuruat ke 3 seconds me greeting ("Hello dosto") skip karke seedha main promise bolna best hai',
+      '30s video ke liye 135 WPM normal pace par lagbhag 68 words ideal length hoti hai',
+      'Script Timer ki 30s progress bar se recording se pehle exact trim kar lein',
+    ],
+    contentParagraphs: [
+      'Aaj kal viewers pehle 2 se 3 seconds me decide kar lete hain ki Reel dekhni hai ya scroll karni hai.',
+      'Ek tight 30-second script me koi filler line nahi honi chahiye: 1 strong hook line, 2 crisp value points aur 1 quick save/follow call-to-action kaafi hota hai.',
+      'Apni script ko FastUtility Reels Script Timer me paste karein aur 30s target select karke redundant words turant cut karein.',
+    ],
+    cta: '30s Hook Script Measure Karein',
+  },
+  {
+    title: '110 vs 135 vs 160 WPM Speaking Speed: Kaunsi Voiceover Pace Best Hai',
+    category: 'Voiceover & Podcast Pacing',
+    target: 'Hindi, Hinglish & English Voiceovers',
+    dim: 'Slow 110 · Normal 135 · Fast 160 WPM',
+    size: 'Instant Duration Switching Per Pace',
+    format: 'Script Timing Calculator',
+    excerpt: 'Storytelling, educational tutorial aur fast tech Shorts ke liye kaunsi speaking speed (WPM) choose karni chahiye aur time kaise change hota hai.',
+    points: [
+      '110 WPM (Slow): Emotional storytelling, motivation aur documentary voiceovers ke liye best',
+      '135 WPM (Normal): Educational Hinglish reels, news explainers aur tutorials ke liye natural pace',
+      '160 WPM (Fast): High-energy hooks, gaming clips aur quick top-3 listicles ke liye perfect',
+    ],
+    contentParagraphs: [
+      'Ek hi 150-word script agar storytelling tone me boli jaye to 80 seconds lagti hai, lekin fast energetic Shorts style me 56 seconds me khatam ho jati hai.',
+      'Isliye recording se pehle sirf word count dekhna kaafi nahi hota — aapko apni delivery style ke hisab se exact WPM timing calculate karni chahiye.',
+      'FastUtility Reels Script Timer me aap 1 tap se 110, 135 aur 160 WPM switch karke real-time speaking duration compare kar sakte hain.',
+    ],
+    cta: 'WPM Speed Compare Karein',
+  },
+  {
+    title: '90 Second Instagram Reel Script Word Limit Aur Mid-Video Re-Hook Tips',
+    category: 'Long-Form Reels Strategy',
+    target: '60s–90s Educational & Case Study Reels',
+    dim: '190–215 Words (Normal 135 WPM Pace)',
+    size: '90s Progress Bar Limit Check',
+    format: 'Structured Script Plan',
+    excerpt: '90 second ki detailed Reel ya tutorial script likhte waqt max word limit kitni rakhein aur 30th second par retention drop kaise rokein.',
+    points: [
+      '135 WPM par 90 seconds ke liye lagbhag 200 words comfortable sweet spot hota hai',
+      'Har 20–25 second me ek mini re-hook ya visual pattern interrupt add karein',
+      'Pause aur B-roll beats ke liye 5–8 seconds ka buffer hamesha khali chhodein',
+    ],
+    contentParagraphs: [
+      'Instagram Reels aur YouTube Shorts par ab 90 seconds aur usse bade explainer videos bhi chalte hain, lekin lamba script bina structure ke boring ho sakta hai.',
+      'Best formula yeh hai ki 200 words ko 3 micro-chapters me tod dein aur recording ke waqt natural pauses ke liye 5–7 second ka space chhod dein.',
+      'FastUtility Script Timer ki 90s progress bar aapko turant warning de deti hai jab script target length se upar jaane lage.',
+    ],
+    cta: '90s Reel Script Time Karein',
+  },
+  {
+    title: 'Hinglish YouTube Video Voiceover Script Aur Teleprompter Prep Guide',
+    category: 'Voiceover Production',
+    target: 'YouTube Voiceover Artists & Faceless Channels',
+    dim: 'Word Count + Character Count + Read Time',
+    size: 'Browser-Only Private Script Workspace',
+    format: 'Plain Text / Copy Ready',
+    excerpt: 'Faceless YouTube channels aur client voiceover scripts ke liye exact minutes:seconds estimate, reading pause tips aur word count planning.',
+    points: [
+      '5 minute ke YouTube video ke liye lagbhag 650 se 700 Hinglish words chahiye hote hain',
+      'Har full stop aur comma par subtle pause add karne se studio-like clarity aati hai',
+      'Aapki script kisi cloud server par upload nahi hoti — 100% browser me private rehti hai',
+    ],
+    contentParagraphs: [
+      'Freelance voiceover artists aur faceless YouTube creators ko aksar exact length estimate chahiye hota hai taaki video editing timeline pehle se plan ho sake.',
+      'Words aur characters ko manually count karna time-consuming hota hai, khaaskar jab Hinglish aur Hindi mixed scripts ho.',
+      'FastUtility Reels Script Timer instant word count, character count aur estimated speaking time dikha kar aapka pre-production workflow super fast bana deta hai.',
+    ],
+    cta: 'Voiceover Script Duration Nikalein',
+  },
 ];
 
 const igCaptionBlogs: RawTopic[] = [
@@ -945,6 +1186,86 @@ const igCaptionBlogs: RawTopic[] = [
     ],
     cta: 'Clean Instagram Caption Format Karein',
   },
+  {
+    title: 'Instagram Caption 2200 Character Limit Aur First 125 Characters Hook Rule',
+    category: 'Instagram SEO & Copywriting',
+    target: 'Instagram Posts, Carousels & Reels Captions',
+    dim: '2,200 Max Characters · First 125 Visible',
+    size: 'Live Character & Hashtag Counter',
+    format: 'Clean Copy-Paste Caption',
+    excerpt: 'Instagram caption ka sirf pehla line (...more se pehle) audience ko rokta hai — jaanein 125 character hook rule aur 2200 limit ka sahi use.',
+    points: [
+      'Feed me "...more" button se pehle sirf lagbhag 100–125 characters hi dikhte hain',
+      'Important keyword aur benefit pehli line me likhne se read-more clicks aur search reach badhti hai',
+      'Live counter se post karne se pehle limit exceed hone se bachein',
+    ],
+    contentParagraphs: [
+      'Instagram search ab captions ke keywords ko index karta hai, isliye saaf structured caption post ki reach badhane me seedha help karta hai.',
+      'Lekin agar pehli 2 lines interesting na ho to reader "...more" click hi nahi karta aur baaki value waste ho jati hai.',
+      'FastUtility Instagram Caption Formatter me apna draft likh kar clean paragraphs aur exact character limit 1 second me verify karein.',
+    ],
+    cta: 'Caption Character Limit Check Karein',
+  },
+  {
+    title: 'Instagram Hashtag Strategy 2027: Caption Me Ya First Comment Me Dalein',
+    category: 'Hashtag & Reach Guide',
+    target: 'Reels, Carousels & Creator Accounts',
+    dim: '3–8 Relevant Niche Hashtags (Max 30 Allowed)',
+    size: 'Clean Separated Hashtag Block',
+    format: 'Formatted Caption + Hashtags',
+    excerpt: 'Spammy 30 hashtags ke bajaye 3 se 8 laser-targeted hashtags aur clean invisible spacing ke saath Instagram caption layout kaise banayein.',
+    points: [
+      'Focused 3–8 niche hashtags broad random tags se better topic clarity dete hain',
+      'Hashtags ko hamesha main caption se 2 blank lines neeche separate block me rakhein',
+      'Repeated copy-paste identical hashtag blocks avoid karein taaki reach consistent rahe',
+    ],
+    contentParagraphs: [
+      'Bahut saare unrelated hashtags dalne se algorithm confused ho jata hai ki aapki Reel kis audience ko dikhani hai.',
+      'Modern creator strategy me caption me natural Hindi/English keywords likhna aur neeche clean gap dekar 5 se 8 relevant hashtags lagana best kaam karta hai.',
+      'FastUtility Caption Formatter aapke CTA aur hashtag block ke beech invisible blank lines preserve karta hai bina dots ya hyphens lagaye.',
+    ],
+    cta: 'Hashtag Spacing Clean Karein',
+  },
+  {
+    title: 'Instagram Bio 150 Characters Me Clean Aesthetic Layout Kaise Banayein',
+    category: 'Profile Bio Optimization',
+    target: 'Creator, Business & Personal Instagram Profiles',
+    dim: 'Strict 150 Characters Limit · 3–4 Clean Lines',
+    size: 'Copy-Ready Centered or Left-Aligned Bio',
+    format: 'Unicode Text / Bio Ready',
+    excerpt: 'Sirf 150 characters ke Instagram bio me apna role, value promise, location aur CTA bina line merge hue clean kaise likhein.',
+    points: [
+      'Line 1: Aap kya karte hain (Niche keyword) · Line 2: Audience ko kya milega',
+      'Line 3: Trust proof / Contact · Line 4: Link ke upar clear CTA arrow',
+      'Bio save karne par extra blank lines delete na ho iske liye formatted spacing use karein',
+    ],
+    contentParagraphs: [
+      'Jab koi viewer aapki viral Reel dekh kar profile par aata hai, to agle 3 seconds me bio padh kar hi Follow button dabata hai.',
+      'Agar bio ek hi lambi line me chipka hua ho, to wo messy lagta hai aur professional impression kharab hota hai.',
+      'FastUtility Caption Formatter se aap apna 150-character bio clean multi-line breaks ke saath format karke seedha Instagram Edit Profile me paste kar sakte hain.',
+    ],
+    cta: 'Instagram Bio Format Karein',
+  },
+  {
+    title: 'LinkedIn, Threads Aur Facebook Posts Ke Liye Clean Spacing Formatting Guide',
+    category: 'Cross-Platform Formatting',
+    target: 'LinkedIn, Threads, Facebook & X Posts',
+    dim: 'Universal Invisible Line-Break Unicode',
+    size: 'Fast 1-Tap Format & Copy',
+    format: 'Cross-Platform Clean Text',
+    excerpt: 'Ek hi well-formatted caption ko Instagram ke saath Threads, Facebook aur LinkedIn par bina weird formatting bugs ke kaise reuse karein.',
+    points: [
+      'White-space wale short 1–2 line paragraphs mobile screen par padhne me aasan hote hain',
+      'Invisible Unicode break characters Android aur iOS dono browsers/apps me safely kaam karte hain',
+      'Ek click me format karke copy karein aur multiple social platforms par save time karein',
+    ],
+    contentParagraphs: [
+      'Cross-posting karte waqt har app apni alag paragraph rules lagata hai — kai baar mobile par clean dikhne wala post dusre platform par single block ban jata hai.',
+      'Short readable lines aur crisp paragraph spacing dwell time aur comments dono ko improve karti hai.',
+      'FastUtility Caption Formatter 100% client-side kaam karta hai, isliye aap apne unreleased brand drafts bhi bina privacy chinta ke format kar sakte hain.',
+    ],
+    cta: 'Multi-Platform Caption Format Karein',
+  },
 ];
 
 const stylishFontBlogs: RawTopic[] = [
@@ -959,7 +1280,7 @@ const stylishFontBlogs: RawTopic[] = [
     points: [
       'Standard keyboards me special aesthetic letters aur symbols nahi hote',
       'Unicode standard ke Mathematical Alphanumeric symbols har Android aur iOS device par render hote hain',
-      'FastUtility Stylish Font Maker se 50+ fancy font styles 1-click me copy karein',
+      'FastUtility Stylish Font Maker se 30+ fancy font styles 1-click me copy karein',
     ],
     contentParagraphs: [
       'BGMI, Free Fire aur Instagram par unique name aur bio likhna sabhi gamers aur creators ko pasand hota hai.',
@@ -968,9 +1289,198 @@ const stylishFontBlogs: RawTopic[] = [
     ],
     cta: 'Stylish Nickname & Font Generate Karein',
   },
+  {
+    title: 'BGMI Pro Clan Name Aur Symbol Rename Card Rules (Invalid Character Fix)',
+    category: 'BGMI Naming Rules',
+    target: 'BGMI Clan Names, Duo Names & Rename Card',
+    dim: 'Max 14 Characters (Symbol Safe Check)',
+    size: 'Zero-Box Supported Symbols Only',
+    format: 'BGMI Compatible Unicode',
+    excerpt: 'BGMI Rename Card waste hone se bachayein — jaanein kaunse stylish symbols aur clan tags allowed hain aur "Invalid Name" error kaise fix karein.',
+    points: [
+      'BGMI me special heavy emojis allowed nahi hote — sirf clean Unicode frames aur letters use karein',
+      'Har nickname maximum 14 characters limit ke andar hona chahiye (spaces aur symbols gin kar)',
+      'FastUtility ke BGMI Pro Name Frames me pehle se tested clan-safe patterns milte hain',
+    ],
+    contentParagraphs: [
+      'BGMI me Rename Card mehenga hota hai, isliye name change karte waqt "Contains invalid character" ya blank box ([?]) dikhna bahut frustrating hota hai.',
+      'Aam font websites se copy kiye gaye rare glyphs game engine reject kar deta hai ya friends ke phone me tod deta hai.',
+      'FastUtility Stylish Font Generator ke dedicated BGMI Pro Frames clean, widely supported symbols use karte hain jo lagbhag sabhi Android aur iOS phones par sharp dikhte hain.',
+    ],
+    cta: 'BGMI Clan & Nickname Banayein',
+  },
+  {
+    title: 'Instagram Bio Stylish Fonts: Aesthetic Cursive, Bold Serif Aur Small Caps Guide',
+    category: 'Instagram Typography',
+    target: 'Instagram Bios, Display Names & Highlights',
+    dim: 'Readable Unicode Font Pairs',
+    size: 'Instant 1-Tap Copy Per Style',
+    format: 'Unicode Text Styles',
+    excerpt: 'Apne Instagram Display Name, Bio aur Story Highlight covers ko clean readable cursive, bold serif aur small caps fonts se standout kaise banayein.',
+    points: [
+      'Poore bio ko fancy font me likhne ke bajaye sirf main Name ya 1–2 highlight words style karein',
+      'Bold Sans aur Small Caps fonts sabse zyada clean, readable aur professional dikhte hain',
+      'Screen reader accessibility ke liye important search keywords simple text me hi rakhein',
+    ],
+    contentParagraphs: [
+      'Over-styled Instagram bio padhne me mushkil lag sakta hai aur searchable username keywords bhi weak kar deta hai.',
+      'Best creator approach yeh hai ki sirf aapka Display Name ya short tagline tasteful Bold Serif ya Small Caps Unicode style me ho aur baaki info simple crisp text me rahe.',
+      'FastUtility Stylish Font Generator me 30 clean Unicode fonts aur 10 ready Instagram Bio templates 1-tap copy ke sath milte hain.',
+    ],
+    cta: 'Instagram Bio Fonts Copy Karein',
+  },
+  {
+    title: 'WhatsApp About, Status Aur Group Names Ke Liye Fancy Unicode Text Tricks',
+    category: 'WhatsApp & Messaging Tricks',
+    target: 'WhatsApp Status, About, Channel & Group Names',
+    dim: 'Copy-Paste Text + Built-in Markdown',
+    size: 'Instant Mobile-Friendly Generator',
+    format: 'Plain Unicode Text',
+    excerpt: 'WhatsApp channel name, family group title aur About bio me stylish cursive, gothic aur double-struck fonts bina app install kiye kaise lagayein.',
+    points: [
+      'WhatsApp native bold (*text*) sirf chat messages me chalta hai — Group Name aur About me Unicode fonts lagte hain',
+      'Unicode text kisi bhi WhatsApp version par bina recipient ke app install kiye dikhta hai',
+      'Heavy zalgo glitches avoid karein taaki chat list clean aur readable rahe',
+    ],
+    contentParagraphs: [
+      'WhatsApp messages me aap asterisk (*) ya underscore (_) se bold/italic kar sakte hain, lekin Profile Name, About aur Group Titles par wo kaam nahi karta.',
+      'Wahan stylish look dene ka sabse aasan tarika hai clean Unicode fonts generate karke seedha copy-paste kar dena.',
+      'FastUtility browser tool se aap 2 second me apna pasandida style banakar WhatsApp Channel, Community ya Group Title me paste kar sakte hain.',
+    ],
+    cta: 'WhatsApp Stylish Text Banayein',
+  },
+  {
+    title: 'Unicode Stylish Fonts Kaam Kaise Karte Hain? Box Error (□□□) Fix Karne Ka Tarika',
+    category: 'Unicode Compatibility FAQ',
+    target: 'Android, iOS, Windows & Gaming Apps',
+    dim: 'BMP & Mathematical Alphanumeric Unicode Blocks',
+    size: '100% Universal Safe Font Check',
+    format: 'Standard UTF-8 Characters',
+    excerpt: 'Kisi phone par fancy font sahi dikhta hai aur dusre par khali dabbe (□□□) kyun aate hain? Janein Unicode compatibility rules aur fix.',
+    points: [
+      'Stylish fonts asli font files nahi hote balki Unicode standard ke special letter symbols hote hain',
+      'Purane Android devices ya strict game engines kuch exotic symbol blocks render nahi kar pate',
+      'Bold, Italic, Script, Monospace aur Small Caps sabse zyada universal compatibility dete hain',
+    ],
+    contentParagraphs: [
+      'Jab aap koi stylish font copy karke Instagram ya BGMI me paste karte hain, to aap asal me standard ASCII letters ke bajaye Unicode symbols bhej rahe hote hain.',
+      'Agar samne wale ke device font pack me wo specific glyph nahi hai, to screen par square box (□□□) ya question mark dikhta hai.',
+      'FastUtility Stylish Font Generator sirf clean aur widely supported Unicode styles rakhta hai taaki aapka naam aur bio maximum devices par bilkul exact render ho.',
+    ],
+    cta: 'Safe Unicode Fonts Try Karein',
+  },
 ];
 
-// Full 50 High-Authority Articles Dataset (14 Tools Covered)
+// 15. CORPORATE INVOICE GENERATOR & WORK TRACKER (5 Top Guides)
+const corporateInvoiceBlogs: RawTopic[] = [
+  {
+    title: 'Contractor, Plumber aur Electrician Ke Liye Corporate Invoice Format A4 PDF Kaise Banayein',
+    category: 'Contractor Billing',
+    target: 'Plumbers, Electricians, Painters & Site Contractors',
+    dim: 'Strict A4 Portrait (210mm x 297mm · 794px)',
+    size: '1-Page Crisp HD PDF & Direct Print',
+    format: 'A4 PDF / WhatsApp Summary',
+    bg: 'Pure White Bordered Corporate Layout',
+    excerpt: 'Apni company ke naam, owner phone, GSTIN (optional) aur BILL TO site address ke saath strict A4 Corporate Invoice PDF bina login ke mobile se banayein.',
+    points: [
+      'Company Profile ek baar save karein — har naye invoice par auto-fill ho jata hai',
+      'Meta box me auto Invoice Number (INV-101), Date aur Work Status clearly dikhta hai',
+      'Download / Print PDF aur WhatsApp Summary buttons hamesha A4 preview ke niche rehte hain',
+    ],
+    contentParagraphs: [
+      'Chote contractors, plumbers, electricians, carpenters aur civil workers ko clients se payment lene ke liye ek saaf-suthra corporate invoice chahiye hota hai jo A4 paper par bilkul professional dikhe.',
+      'FastUtility ke Corporate Invoice Generator me aap apni company ka naam, tagline, owner name, phone number, address aur optional GSTIN sirf ek baar enter karte hain jo browser ke localStorage me offline save rehta hai.',
+      'Har bill par upar bada bold INVOICE heading, bordered company header, BILL TO client & site box, S.No se Amount tak clear table, payment summary aur Authorized Signatory line automatically ready ho jati hai.',
+    ],
+    cta: 'Free Corporate A4 Invoice Banayein',
+  },
+  {
+    title: 'Bina Quantity (Fixed Rate) Wala Work Invoice aur Theka Bill Kaise Banayein',
+    category: 'Fixed Rate Billing',
+    target: 'Lump-Sum Theka Work & Fixed Contract Rates',
+    dim: 'No-Qty Fixed Rate Mode (100% Flexible)',
+    size: 'Instant Auto-Total & Balance Calculation',
+    format: 'A4 Bordered Corporate Table PDF',
+    bg: 'White Table (Fixed Label in Qty Column)',
+    excerpt: 'Theka ya lump-sum kaam me jab quantity nahi hoti, tab No Qty (Fixed) mode se seedha fixed rate aur work detail dalkar accurate bill kaise banayein.',
+    points: [
+      'Har line item par With Qty aur No Qty (Fixed) ka 1-tap toggle milta hai',
+      'Qty khali chhodne par bhi system automatic Fixed Rate maan kar amount calculate karta hai',
+      'Work Type dropdown aur Work Detail se saaf dikhta hai ki kis chij ka kaam hua hai',
+    ],
+    contentParagraphs: [
+      'Bahut se plumbing, wiring, painting aur repair jobs me kaam per-piece ya per-day ke bajaye seedhe fixed theka rate (lump-sum) par tay hota hai.',
+      'Normal bill tools me jab quantity khali chhodo to total zero ho jata hai. Is tool me aap No Qty (Fixed) button dabakar ya Qty blank chhodkar seedha apna fixed contract rate dal sakte hain.',
+      'A4 invoice table me Quantity column me automatically Fixed likha hua aata hai aur Work Type / Work For box me clearly mention rehta hai ki kis chij ka kaam hua hai, jaise Bathroom Plumbing ya Hall Concealed Wiring.',
+    ],
+    cta: 'Fixed Rate Work Invoice Banayein',
+  },
+  {
+    title: 'Percentage (%) Work Completion Billing: 25%, 50%, 75% Kaam Ka Bill Kaise Nikalein',
+    category: 'Stage-Wise Progress Billing',
+    target: 'Milestone & Running Work Progress Bills',
+    dim: '0% to 100% Custom Completion Tracker',
+    size: 'Auto Full Value vs Billed Work-Done Math',
+    format: 'A4 Progress Invoice with Status Bar',
+    bg: 'Live Progress Indicator in Meta Box',
+    excerpt: 'Adha ya stage-wise kaam hone par 25%, 50% ya 75% completion ke hisab se exact running bill amount aur remaining balance kaise calculate karein.',
+    points: [
+      'Invoice level par 25%, 50%, 75%, 100% quick presets se Work Status aur progress bar update hota hai',
+      'Har individual item ke liye alag se Done (%) set karke running bill nikal sakte hain',
+      'A4 summary box me Full Contract Value aur Subtotal (Work Done) dono alag-alag dikhte hain',
+    ],
+    contentParagraphs: [
+      'Lambe site works me contractor ko poora kaam khatam hone ka intezar nahi karna padta — jaise hi 25%, 50% ya 75% kaam poora hota hai, stage-wise running bill dena padta hai.',
+      'FastUtility Corporate Invoice Tracker me aap poore invoice par overall Work Done (%) set kar sakte hain aur har item ke liye alag Done (%) value bhi dal sakte hain.',
+      'Agar ₹20,000 ke plumbing kaam ka 50% hua hai, to bill apne aap ₹10,000 (Work Done) calculate karta hai aur neeche Full Contract Value ₹20,000 dikhakar client ke saath complete transparency rakhta hai.',
+    ],
+    cta: 'Percentage (%) Work Bill Banayein',
+  },
+  {
+    title: 'Advance, Part Payment aur Balance Due Track Kaise Karein (Payment History Guide)',
+    category: 'Payment Tracking',
+    target: 'Site Advance, Cash, UPI & Bank Receipts',
+    dim: 'Multi-Entry Payment Ledger Table on A4',
+    size: 'Auto Received vs Balance Due KPI Tracker',
+    format: 'Printable A4 Receipt & Ledger',
+    bg: 'Highlighted Balance Due & PAID Badge',
+    excerpt: 'Client se mila hua Advance, Cash, UPI aur Bank Transfer payment history me save karke exact remaining Balance Due aur total baki hisab kaise dekhein.',
+    points: [
+      'Har invoice me alag-alag date par Cash, UPI ya Bank mode ke sath multiple entries jodein',
+      'Top KPI dashboard par sabhi invoices ka Total Billed, Received aur Balance Due ek jagah dikhta hai',
+      'Poora payment milne par Balance Due box automatically green PAID state dikhata hai',
+    ],
+    contentParagraphs: [
+      'Contracting kaam me payment aksar tukdon me milta hai — shuruat me Advance, beech me material ya stage payment, aur kaam khatam hone par final settlement.',
+      'Corporate Invoice Tracker me neeche di gayi Payment History table me aap har payment ki Date, Mode (Cash / UPI / Bank), Note (jaise Advance ya 2nd Installment) aur Amount save kar sakte hain.',
+      'Jaise hi aap koi entry add karte hain, Total Paid / Received aur Balance Due (₹) A4 bill ke summary box aur aapke saved invoices dashboard dono me instantly update ho jate hain.',
+    ],
+    cta: 'Advance & Balance Due Track Karein',
+  },
+  {
+    title: 'WhatsApp Par Invoice Summary Kaise Bhejein aur Offline Company Data Safe Rakhein',
+    category: 'Mobile Workflow & Privacy',
+    target: 'Mobile Contractors & Small Business Owners',
+    dim: 'Responsive Mobile-First A4 Scale (No Clip)',
+    size: '100% Client-Side localStorage Backup',
+    format: 'Clean Text Summary + Full HD PDF',
+    bg: 'Zero Login & Zero Cloud Server Upload',
+    excerpt: 'Mobile se seedha client ke WhatsApp par Company Name, Work Status, Total, Paid aur Balance Due summary bhejein bina login ya data leak ke.',
+    points: [
+      'Share Invoice Summary on WhatsApp button se client ke number par ready formatted message khulta hai',
+      'Copy WhatsApp Summary Text option se SMS ya email par bhi 1-tap share kar sakte hain',
+      'Sabhi company profiles, saved invoices aur payment records aapke phone browser me private rehte hain',
+    ],
+    contentParagraphs: [
+      'Site se seedha client ko bill ki jankari bhejne ke liye heavy accounting software ki zaroorat nahi hoti — ek clean WhatsApp message aur crisp A4 PDF sabse tez aur bharosemand tarika hai.',
+      'A4 preview ke bilkul niche diye gaye Share Invoice Summary on WhatsApp button ko dabane par Company Name, Invoice No, Work For, Work Status (%), Grand Total, Total Paid aur Balance Due ka formatted text automatically ready ho jata hai.',
+      'Kyunki yeh tool 100% browser localStorage par chalta hai, aapko koi login ya password banane ki zaroorat nahi padti. Apne browser ka site data clear karne se pehle zaroori invoices ko PDF ke roop me download karke phone me safe rakhein.',
+    ],
+    cta: 'Invoice Banakar WhatsApp Share Karein',
+  },
+];
+
+// Full 85 High-Authority Articles Dataset (17 Tools × 5 Blogs Each)
 export const ALL_TOOL_BLOGS: Record<ToolBlogItem['toolId'], ToolBlogItem[]> = {
   resizer: buildToolBlogs('resizer', 'Photo & Sign Resizer', resizerBlogs),
   dop: buildToolBlogs('dop', 'Name & Date on Photo (DOP)', dopBlogs),
@@ -988,9 +1498,14 @@ export const ALL_TOOL_BLOGS: Record<ToolBlogItem['toolId'], ToolBlogItem[]> = {
   stylishFont: buildToolBlogs('stylishFont', 'Stylish Font Generator', stylishFontBlogs),
   landConverter: LAND_CONVERTER_BLOG_ITEMS,
   khatauni: KHATAUNI_BLOG_ITEMS,
+  corporateInvoice: buildToolBlogs(
+    'corporateInvoice',
+    'Corporate Invoice Generator & Work Tracker',
+    corporateInvoiceBlogs
+  ),
 };
 
-// Flattened helper to search or retrieve all 60 blogs
+// Flattened helper to search or retrieve all 85 blogs
 export const ALL_BLOG_LIST: ToolBlogItem[] = Object.values(ALL_TOOL_BLOGS).flat();
 
 export function getBlogsByTool(toolId: ToolBlogItem['toolId']): ToolBlogItem[] {

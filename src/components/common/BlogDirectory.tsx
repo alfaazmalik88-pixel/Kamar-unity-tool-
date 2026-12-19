@@ -119,7 +119,7 @@ export default function BlogDirectory({
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Sabhi 16 Tools</span>
+                <span>Sabhi 17 Tools</span>
               </button>
             </div>
           </div>

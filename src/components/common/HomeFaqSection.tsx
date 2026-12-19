@@ -8,9 +8,9 @@ export interface HomeFaqItem {
 
 export const HOME_FAQS: HomeFaqItem[] = [
   {
-    question: 'Kya FastUtility (viralclipai.in) ke sabhi 16 tools mobile aur computer par bina login ke chalte hain?',
+    question: 'Kya FastUtility (viralclipai.in) ke sabhi 17 tools mobile aur computer par bina login ke chalte hain?',
     answer:
-      'Haan! FastUtility ke sabhi 16 tools—Photo & Signature Resizer, DOP Maker, GST Bill Maker, Land Area Converter, Khatauni Calculator, Cash Memo, CV Maker, Shaadi Biodata aur Creator Tools—100% browser-based hain aur bina account ya login ke turant kaam karte hain.',
+      'Haan! FastUtility ke sabhi 17 tools—Corporate Invoice & Work Tracker, Photo & Signature Resizer, DOP Maker, GST Bill Maker, Land Area Converter, Khatauni Calculator, Cash Memo, CV Maker, Shaadi Biodata aur Creator Tools—100% browser-based hain aur bina account ya login ke turant kaam karte hain.',
   },
   {
     question: 'Kya meri upload ki gayi photo, signature ya Khatauni details server par save hoti hain?',

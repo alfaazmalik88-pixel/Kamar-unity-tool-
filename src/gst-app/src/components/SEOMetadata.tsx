@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import type { GSTCategory } from '../types/gst';
+import { applyCustomSeoMeta } from '../../../utils/seoManager';
 
 interface SEOMetadataProps {
   category: GSTCategory;
@@ -60,45 +61,6 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
     // Invoice (/gst-bill-maker) and Khata Book (/gst-khata-book) SEO are managed centrally by seoManager.ts
     if (activeView !== 'calculator') return;
 
-    const allTitles = document.head.querySelectorAll('title');
-    allTitles.forEach((t, idx) => {
-      if (idx > 0) t.remove();
-    });
-
-    // Helper to update or create meta tags (ensuring zero duplicates)
-    const setMetaTag = (attr: 'name' | 'property', key: string, content: string) => {
-      const allElements = document.querySelectorAll(`meta[${attr}="${key}"]`);
-      if (allElements.length > 1) {
-        for (let i = 1; i < allElements.length; i++) {
-          allElements[i].remove();
-        }
-      }
-      let element = allElements[0];
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attr, key);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    // Helper for canonical link (ensuring zero duplicates)
-    const setCanonicalLink = (url: string) => {
-      const allCanonicals = document.querySelectorAll('link[rel="canonical"]');
-      if (allCanonicals.length > 1) {
-        for (let i = 1; i < allCanonicals.length; i++) {
-          allCanonicals[i].remove();
-        }
-      }
-      let canonicalLink = allCanonicals[0];
-      if (!canonicalLink) {
-        canonicalLink = document.createElement('link');
-        canonicalLink.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalLink);
-      }
-      canonicalLink.setAttribute('href', url);
-    };
-
     const baseOrigin = 'https://viralclipai.in';
     const hsnList = category.hsnCodeList.slice(0, 4).map(h => `HSN ${h.code}`).join(', ');
     const pageTitle = `${category.title} – Online Vyapar & GST Calculator 2027 | FastUtility`;
@@ -112,34 +74,6 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       ...category.faqs.map(f => ({ q: f.question, a: f.answer })),
     ];
     const breadcrumbName = category.title;
-
-    // 1. Update Document Title
-    document.title = pageTitle;
-
-    // 2. Standard Meta Tags
-    setMetaTag('name', 'description', metaDescription);
-    setMetaTag('name', 'keywords', metaKeywords);
-
-    // 3. OpenGraph Tags
-    setMetaTag('property', 'og:title', pageTitle);
-    setMetaTag('property', 'og:description', metaDescription);
-    setMetaTag('property', 'og:type', 'website');
-    setMetaTag('property', 'og:url', canonicalUrl);
-    setMetaTag('property', 'og:site_name', 'FastUtility');
-
-    // 4. Twitter Tags
-    setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', pageTitle);
-    setMetaTag('name', 'twitter:description', metaDescription);
-
-    // 5. Canonical Link
-    setCanonicalLink(canonicalUrl);
-
-    // 6. Single JSON-LD Structured Data Injection (remove any duplicate ld+json scripts)
-    const allLdScripts = document.querySelectorAll('script[type="application/ld+json"]');
-    allLdScripts.forEach((s, idx) => {
-      if (idx > 0) s.remove();
-    });
 
     const softwareApplicationSchema = {
       '@context': 'https://schema.org',
@@ -195,18 +129,17 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       ],
     };
 
-    let primaryScript = allLdScripts[0] as HTMLScriptElement | undefined;
-    if (!primaryScript) {
-      primaryScript = document.createElement('script');
-      primaryScript.type = 'application/ld+json';
-      document.head.appendChild(primaryScript);
-    }
-    primaryScript.id = 'pseo-json-ld';
-    primaryScript.textContent = JSON.stringify([
-      softwareApplicationSchema,
-      faqPageSchema,
-      breadcrumbSchema,
-    ]);
+    applyCustomSeoMeta({
+      title: pageTitle,
+      description: metaDescription,
+      keywords: metaKeywords,
+      canonicalPath: '/gst-calculator-invoice',
+      jsonLdSchemas: [
+        softwareApplicationSchema,
+        faqPageSchema,
+        breadcrumbSchema,
+      ],
+    });
   }, [category, activeView]);
 
   return null;

@@ -7,6 +7,7 @@ import {
   type RazorpayPaymentReceipt,
 } from '../../../utils/razorpayCheckout';
 import WhatsAppShareButton from '../../../components/common/WhatsAppShareButton';
+import DateInputDDMMYYYY from '../../../components/common/DateInputDDMMYYYY';
 import { numberToIndianWords } from '../utils/gstCalculations';
 import {
   Plus,
@@ -859,12 +860,12 @@ export function GSTInvoiceApp() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">
-                    Date ({formatDateDDMMYYYY(invoiceDate) || 'DD-MM-YYYY'})
+                    Date (DD-MM-YYYY)
                   </label>
-                  <input
-                    type="date"
+                  <DateInputDDMMYYYY
                     value={invoiceDate}
-                    onChange={e => setInvoiceDate(e.target.value)}
+                    onChange={setInvoiceDate}
+                    ariaLabel="Invoice Date in DD-MM-YYYY format"
                     className="w-full border rounded-lg p-2 text-xs sm:text-sm bg-slate-50 focus:bg-white"
                   />
                 </div>
@@ -1973,7 +1974,7 @@ export function GSTInvoiceApp() {
                           #{inv.invoiceNumber}
                         </span>
                         <span className="text-[10px] bg-slate-200 text-slate-700 font-medium px-1.5 py-0.2 rounded">
-                          {inv.invoiceDate}
+                          {formatDateDDMMYYYY(inv.invoiceDate)}
                         </span>
                       </div>
                       <p className="text-xs font-semibold text-slate-800 mt-1">

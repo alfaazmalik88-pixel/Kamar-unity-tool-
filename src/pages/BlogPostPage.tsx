@@ -28,6 +28,7 @@ import {
   Type,
   Compass,
   Calculator,
+  FileSpreadsheet,
 } from 'lucide-react';
 import {
   ALL_BLOG_LIST,
@@ -67,6 +68,7 @@ const TOOL_ICONS: Record<
   stylishFont: Type,
   landConverter: Compass,
   khatauni: Calculator,
+  corporateInvoice: FileSpreadsheet,
 };
 
 export const BLOG_TOOL_THEMES: Record<
@@ -258,6 +260,17 @@ export const BLOG_TOOL_THEMES: Record<
     accentText: 'text-teal-800',
     iconBox: 'bg-teal-50 text-teal-700 border-teal-200',
     badgeBg: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
+  },
+  corporateInvoice: {
+    name: 'Corporate Invoice Generator & Work Tracker',
+    shortName: 'Corporate Invoice',
+    spec: 'A4 PDF · % & Fixed',
+    path: 'viralclipai.in/corporate-invoice-generator',
+    topBar: 'bg-slate-900',
+    btnStyle: 'bg-slate-900 hover:bg-slate-800 text-white',
+    accentText: 'text-slate-800',
+    iconBox: 'bg-slate-100 text-slate-900 border-slate-300',
+    badgeBg: 'bg-slate-500/20 text-slate-200 border-slate-500/30',
   },
 };
 

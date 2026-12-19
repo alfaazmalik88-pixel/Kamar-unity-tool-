@@ -27,6 +27,7 @@ import {
   ArrowUpRight,
   Compass,
   Calculator,
+  FileSpreadsheet,
 } from 'lucide-react';
 
 // Core Functional Tools
@@ -56,6 +57,7 @@ import YoutubeThumbnailDownloader from './components/tools/creator/YoutubeThumbn
 import ReelsScriptTimer from './components/tools/creator/ReelsScriptTimer';
 import InstagramCaptionFormatter from './components/tools/creator/InstagramCaptionFormatter';
 import StylishFontGenerator from './components/tools/creator/StylishFontGenerator';
+import CorporateInvoiceTracker from './components/tools/CorporateInvoiceTracker';
 import LandApp from './land-app/LandApp';
 import {
   applyPageSeoMeta,
@@ -77,6 +79,7 @@ export type PageRoute =
   | 'gst'
   | 'gstCalculator'
   | 'gstKhataBook'
+  | 'corporateInvoice'
   | 'biodata'
   | 'reelsSafeZone'
   | 'ytThumbnail'
@@ -433,6 +436,25 @@ export const ALL_10_TOOLS: ToolCardDef[] = [
     accentText: 'text-teal-700',
     tagline: 'Convert 4-decimal Khatauni Hectare Raqba into Bigha/Biswa/Gaj and calculate Hissa / Batwara shares.',
     features: ['4-Decimal Hectare Raqba', 'Hissa / Batwara Share Split', '5 Official Bhulekh Portals', '1-Click WhatsApp Summary'],
+  },
+  {
+    id: 'corporateInvoice',
+    index: '17',
+    name: 'Corporate Invoice Generator & Work Tracker',
+    shortName: 'Corporate Invoice',
+    urlSlug: 'viralclipai.in/corporate-invoice-generator',
+    categoryGroup: 'business',
+    categoryLabel: 'Business & Billing',
+    badge: '100% Free',
+    priceTag: 'free',
+    specSummary: 'A4 Corporate · Work & Payment Tracker',
+    icon: FileSpreadsheet,
+    topBarColor: 'bg-slate-900',
+    iconBoxStyle: 'bg-slate-100 text-slate-900 border-slate-300 group-hover:bg-slate-900 group-hover:text-white',
+    btnStyle: 'bg-slate-900 hover:bg-slate-800 text-white',
+    accentText: 'text-slate-800',
+    tagline: 'Strict A4 corporate invoice for contractors, plumbers & electricians with saved company profile and payment tracker.',
+    features: ['Auto-Saved Company Profile', 'Labour & Material Line Items', 'Payment History & Balance Due', 'A4 PDF Print & WhatsApp Summary'],
   },
 ];
 
@@ -1176,7 +1198,7 @@ export default function App() {
           </div>
         )}
 
-        {/* 2A. DEDICATED 50 BLOG PAGES DIRECTORY VIEW (/blogs) */}
+        {/* 2A. DEDICATED BLOG PAGES DIRECTORY VIEW (/blogs) */}
         {activePage === 'blogs' && (
           <BlogDirectory
             initialToolId={selectedBlogToolFilter}
@@ -1248,6 +1270,9 @@ export default function App() {
             activeRoute={activePage}
             onChangeRoute={(nextRoute) => setActivePage(nextRoute)}
           />
+        )}
+        {activePage === 'corporateInvoice' && (
+          <CorporateInvoiceTracker onNavigate={(page) => setActivePage(page)} />
         )}
         {activePage === 'biodata' && <ShaadiBiodata onBack={() => setActivePage('home')} />}
 
@@ -1477,6 +1502,14 @@ export default function App() {
                     className="hover:text-sky-400 transition-colors cursor-pointer"
                   >
                     GST Tax Calculator &amp; Invoice (₹19)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setActivePage('corporateInvoice')}
+                    className="hover:text-sky-400 transition-colors cursor-pointer text-left"
+                  >
+                    Corporate Invoice &amp; Work Tracker (Free)
                   </button>
                 </li>
                 <li>

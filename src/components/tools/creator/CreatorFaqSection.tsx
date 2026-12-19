@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { ChevronDown, CheckCircle2, HelpCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, CheckCircle2, HelpCircle, ArrowRight, BookOpen } from 'lucide-react';
 import {
   CREATOR_TOOLS_SEO_DATA,
   CreatorToolRouteId,
 } from '../../../data/creatorToolsSeoData';
+import { ALL_TOOL_BLOGS } from '../../../data/toolBlogs';
+import { navigateToBlogPage } from '../../../utils/seoManager';
 import { PageRoute } from '../../../App';
 import WhatsAppShareButton from '../../common/WhatsAppShareButton';
 
@@ -22,6 +24,7 @@ const CREATOR_QUICK_LINKS: { id: CreatorToolRouteId; label: string; path: string
 
 export default function CreatorFaqSection({ toolId, onNavigate }: CreatorFaqSectionProps) {
   const data = CREATOR_TOOLS_SEO_DATA[toolId];
+  const toolBlogs = ALL_TOOL_BLOGS[toolId] || [];
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
@@ -101,6 +104,56 @@ export default function CreatorFaqSection({ toolId, onNavigate }: CreatorFaqSect
           })}
         </div>
       </section>
+
+      {/* Dedicated 5 Standalone Hinglish Blog Guides for This Tool */}
+      {toolBlogs.length > 0 && (
+        <section
+          aria-labelledby="creator-blogs-heading"
+          className="rounded-xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xs"
+        >
+          <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-4">
+            <h2
+              id="creator-blogs-heading"
+              className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2"
+            >
+              <BookOpen className="w-4 h-4 text-orange-600 shrink-0" />
+              <span>{toolBlogs.length} Hinglish Guides for This Tool</span>
+            </h2>
+            <span className="text-xs font-mono text-slate-500 tabular-nums">
+              {toolBlogs.length} Standalone Pages
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {toolBlogs.map((blog) => (
+              <a
+                key={blog.id}
+                href={`/blog/${blog.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToBlogPage(blog.slug);
+                }}
+                className="p-3.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 flex flex-col justify-between gap-2 transition-colors group"
+              >
+                <div className="space-y-1">
+                  <span className="text-[11px] font-bold text-orange-600 block">
+                    {blog.category}
+                  </span>
+                  <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-sky-800 leading-snug line-clamp-2">
+                    {blog.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    {blog.excerpt}
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-sky-700 inline-flex items-center gap-1 pt-1">
+                  <span>Guide Padhein</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Cross-Link Strip to Other 4 Creator Tools */}
       {onNavigate && (

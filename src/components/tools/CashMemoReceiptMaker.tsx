@@ -19,6 +19,7 @@ import {
 import SeoSection, { SeoSectionData } from '../common/SeoSection';
 import AdSlot from '../common/AdSlot';
 import WhatsAppShareButton from '../common/WhatsAppShareButton';
+import DateInputDDMMYYYY from '../common/DateInputDDMMYYYY';
 import { PageRoute } from '../../App';
 
 const SEO_DATA: SeoSectionData = {
@@ -651,12 +652,13 @@ export default function CashMemoReceiptMaker({ onNavigate, onOpenRazorpay }: Cas
 
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-400 mb-1">
-                    Date ({formatDateDDMMYYYY(receiptDate)})
+                    Date (DD-MM-YYYY)
                   </label>
-                  <input
-                    type="date"
+                  <DateInputDDMMYYYY
                     value={receiptDate}
-                    onChange={(e) => setReceiptDate(e.target.value)}
+                    onChange={setReceiptDate}
+                    iconClassName="text-slate-400"
+                    ariaLabel="Receipt Date in DD-MM-YYYY format"
                     className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
                   />
                 </div>
