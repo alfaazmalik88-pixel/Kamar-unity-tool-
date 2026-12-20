@@ -637,7 +637,7 @@ export default function App() {
               Fast<span className="text-orange-500">Utility</span>
             </span>
             <span className="text-[10px] sm:text-[11px] font-semibold text-sky-300/90 bg-[#162B48] border border-sky-500/30 px-1.5 sm:px-2 py-0.5 rounded-md">
-              viralclipai.in
+              by ViralClipAI.in
             </span>
           </span>
         </button>
@@ -809,7 +809,7 @@ export default function App() {
                     <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-sky-300">
                       <span className="inline-flex items-center gap-1 font-bold text-orange-400">
                         <Wrench className="w-3.5 h-3.5" />
-                        FastUtility
+                        FastUtility by ViralClipAI.in
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums text-slate-200">{ALL_10_TOOLS.length} Standalone Tools</span>
@@ -1352,7 +1352,7 @@ export default function App() {
                   <span className="font-extrabold text-white text-base">
                     Fast<span className="text-orange-500">Utility</span>
                   </span>
-                  <span className="text-[11px] font-semibold text-sky-300">viralclipai.in</span>
+                  <span className="text-[11px] font-semibold text-sky-300">by ViralClipAI.in</span>
                 </div>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">

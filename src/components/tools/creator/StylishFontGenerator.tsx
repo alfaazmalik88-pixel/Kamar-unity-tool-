@@ -60,6 +60,15 @@ const SMALL_CAPS_MAP: Record<string, string> = {
   s: 'ꜱ', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ',
 };
 
+const AESTHETIC_FANCY_MAP: Record<string, string> = {
+  a: 'α', b: 'в', c: '¢', d: '∂', e: 'є', f: 'ƒ', g: 'g', h: 'н', i: 'ι',
+  j: 'נ', k: 'к', l: 'ℓ', m: 'm', n: 'η', o: 'σ', p: 'ρ', q: 'q', r: 'я',
+  s: 'ѕ', t: 'т', u: 'υ', v: 'ν', w: 'ω', x: 'χ', y: 'у', z: 'z',
+  A: 'A', B: 'B', C: 'C', D: 'D', E: 'E', F: 'F', G: 'G', H: 'H', I: 'I',
+  J: 'J', K: 'K', L: 'L', M: 'M', N: 'N', O: 'O', P: 'P', Q: 'Q', R: 'R',
+  S: 'S', T: 'T', U: 'U', V: 'V', W: 'W', X: 'X', Y: 'Y', Z: 'Z',
+};
+
 const SUPERSCRIPT_MAP: Record<string, string> = {
   a: 'ᵃ', b: 'ᵇ', c: 'ᶜ', d: 'ᵈ', e: 'ᵉ', f: 'ᶠ', g: 'ᵍ', h: 'ʰ', i: 'ⁱ',
   j: 'ʲ', k: 'ᵏ', l: 'ˡ', m: 'ᵐ', n: 'ⁿ', o: 'ᵒ', p: 'ᵖ', q: 'ᑫ', r: 'ʳ',
@@ -258,94 +267,99 @@ interface UnicodeFontDef {
 }
 
 const TOP_30_FONTS: UnicodeFontDef[] = [
-  // Original Top 10
+  // Top Featured Styles
   {
     id: 'small-caps',
     index: '01',
-    name: 'Small Caps',
+    name: 'Unicode Small Caps',
     tag: 'Most Popular for Bio',
     transform: (t) => mapByCharTable(t, SMALL_CAPS_MAP, true),
   },
   {
-    id: 'bold-serif',
+    id: 'aesthetic-fancy-text',
     index: '02',
+    name: 'Aesthetic Fancy Text',
+    tag: 'Kнαmσѕнι Style',
+    transform: (t) => mapByCharTable(t, AESTHETIC_FANCY_MAP),
+  },
+  {
+    id: 'bold-serif',
+    index: '03',
     name: 'Bold Serif',
     transform: (t) => mapMathRange(t, 0x1d400, 0x1d41a, 0x1d7ce),
   },
   {
     id: 'bold-sans',
-    index: '03',
+    index: '04',
     name: 'Bold Sans',
     transform: (t) => mapMathRange(t, 0x1d5d4, 0x1d5ee, 0x1d7ec),
   },
   {
     id: 'cursive-script',
-    index: '04',
+    index: '05',
     name: 'Cursive / Script',
     tag: 'Instagram Aesthetic',
     transform: (t) => mapMathRange(t, 0x1d4d0, 0x1d4ea),
   },
   {
     id: 'gothic-fraktur',
-    index: '05',
+    index: '06',
     name: 'Gothic / Fraktur',
     transform: (t) => mapMathRange(t, 0x1d56c, 0x1d586),
   },
   {
     id: 'double-struck',
-    index: '06',
+    index: '07',
     name: 'Double-Struck',
     transform: (t) =>
       mapMathRange(t, 0x1d538, 0x1d552, 0x1d7d8, DOUBLE_STRUCK_UPPER_EXCEPTIONS),
   },
   {
     id: 'monospace-aesthetic',
-    index: '07',
+    index: '08',
     name: 'Monospace / Aesthetic',
     transform: (t) => mapMathRange(t, 0x1d670, 0x1d68a, 0x1d7f6),
   },
   {
     id: 'wide-aesthetic',
-    index: '08',
+    index: '09',
     name: 'Wide Aesthetic',
     transform: toWideAesthetic,
   },
   {
     id: 'bubble-circled',
-    index: '09',
+    index: '10',
     name: 'Bubble / Circled',
     transform: toBubbleCircled,
   },
   {
     id: 'bold-italic',
-    index: '10',
+    index: '11',
     name: 'Bold Italic',
     transform: (t) => mapMathRange(t, 0x1d468, 0x1d482),
   },
-
-  // 20 Newly Added Popular Instagram & BGMI Fonts (#11 – #30)
   {
     id: 'italic-serif',
-    index: '11',
+    index: '12',
     name: 'Italic Serif',
     transform: (t) => mapMathRange(t, 0x1d434, 0x1d44e, undefined, undefined, ITALIC_LOWER_EXCEPTIONS),
   },
   {
     id: 'sans-italic',
-    index: '12',
+    index: '13',
     name: 'Sans Italic',
     transform: (t) => mapMathRange(t, 0x1d608, 0x1d622),
   },
   {
     id: 'bold-sans-italic',
-    index: '13',
+    index: '14',
     name: 'Bold Sans Italic',
     tag: 'Pro Gaming Look',
     transform: (t) => mapMathRange(t, 0x1d63c, 0x1d656),
   },
   {
     id: 'light-script',
-    index: '14',
+    index: '15',
     name: 'Light Calligraphy',
     tag: 'Instagram Bio Favorite',
     transform: (t) =>
@@ -360,105 +374,105 @@ const TOP_30_FONTS: UnicodeFontDef[] = [
   },
   {
     id: 'classic-fraktur',
-    index: '15',
+    index: '16',
     name: 'Classic Old English',
     transform: (t) => mapMathRange(t, 0x1d504, 0x1d51e, undefined, FRAKTUR_UPPER_EXCEPTIONS),
   },
   {
     id: 'clean-sans',
-    index: '16',
+    index: '17',
     name: 'Clean Minimal Sans',
     transform: (t) => mapMathRange(t, 0x1d5a0, 0x1d5ba, 0x1d7e2),
   },
   {
     id: 'dark-bubble',
-    index: '17',
+    index: '18',
     name: 'Dark Bubble',
     transform: (t) => mapEnclosedUpper(t, 0x1f150),
   },
   {
     id: 'square-box',
-    index: '18',
+    index: '19',
     name: 'Square Box',
     transform: (t) => mapEnclosedUpper(t, 0x1f130),
   },
   {
     id: 'dark-square',
-    index: '19',
+    index: '20',
     name: 'Dark Square Tile',
     transform: (t) => mapEnclosedUpper(t, 0x1f170),
   },
   {
     id: 'parenthesized',
-    index: '20',
+    index: '21',
     name: 'Parenthesized',
     transform: toParenthesized,
   },
   {
     id: 'tiny-superscript',
-    index: '21',
+    index: '22',
     name: 'Tiny / Superscript',
     tag: 'Cute Bio Style',
     transform: (t) => mapByCharTable(t, SUPERSCRIPT_MAP),
   },
   {
     id: 'underline-style',
-    index: '22',
+    index: '23',
     name: 'Underlined Text',
     transform: (t) => withCombiningMark(t, '\u0332'),
   },
   {
     id: 'double-underline',
-    index: '23',
+    index: '24',
     name: 'Double Underline',
     transform: (t) => withCombiningMark(t, '\u0333'),
   },
   {
     id: 'strikethrough',
-    index: '24',
+    index: '25',
     name: 'Strikethrough',
     transform: (t) => withCombiningMark(t, '\u0336'),
   },
   {
     id: 'slash-through',
-    index: '25',
+    index: '26',
     name: 'Slash Through',
     transform: (t) => withCombiningMark(t, '\u0338'),
   },
   {
     id: 'spaced-aesthetic',
-    index: '26',
+    index: '27',
     name: 'Spaced Aesthetic',
     transform: toSpacedLetters,
   },
   {
     id: 'dotted-small-caps',
-    index: '27',
+    index: '28',
     name: 'Dotted Small Caps',
     transform: toDottedSmallCaps,
   },
   {
     id: 'greek-pro',
-    index: '28',
+    index: '29',
     name: 'Greek / Pro Style',
     tag: 'BGMI Favorite',
     transform: (t) => mapByCharTable(t, GREEK_STYLE_MAP),
   },
   {
     id: 'cute-kawaii',
-    index: '29',
+    index: '30',
     name: 'Cute / Soft Aesthetic',
     transform: (t) => mapByCharTable(t, CUTE_AESTHETIC_MAP, true),
   },
   {
     id: 'upside-down',
-    index: '30',
+    index: '31',
     name: 'Upside Down Flip',
     transform: toUpsideDown,
   },
 ];
 
-const QUICK_SAMPLES = ['The King', 'Instagram Bio', 'Shadow OP', 'Aarav'];
+const QUICK_SAMPLES = ['Khamoshi', 'The King', 'Instagram Bio', 'Shadow OP', 'Aarav'];
 
 interface StylishFontGeneratorProps {
   onNavigate?: (page: PageRoute) => void;
@@ -528,7 +542,7 @@ export default function StylishFontGenerator({ onNavigate }: StylishFontGenerato
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
           <span className="font-bold text-indigo-700">Creator Tools</span>
           <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">30 Unicode Fonts</span>
+          <span className="font-mono tabular-nums">{TOP_30_FONTS.length} Unicode Fonts</span>
           <span aria-hidden="true">·</span>
           <span className="text-pink-700 font-semibold">10 Instagram Styles</span>
           <span aria-hidden="true">·</span>
@@ -683,7 +697,7 @@ export default function StylishFontGenerator({ onNavigate }: StylishFontGenerato
             <span className="text-[11px] text-slate-500">
               {activeFrame
                 ? `Applied: ${activeFrame.label} · Tap again to clear`
-                : 'Tap any Instagram or BGMI style to wrap all 30 fonts'}
+                : `Tap any Instagram or BGMI style to wrap all ${TOP_30_FONTS.length} fonts`}
             </span>
           </div>
 
@@ -710,10 +724,10 @@ export default function StylishFontGenerator({ onNavigate }: StylishFontGenerato
       </section>
 
       {/* Top 30 Stylish Unicode Font Cards */}
-      <section aria-label="30 Stylish Unicode Fonts for Instagram and BGMI" className="mt-6 space-y-3">
+      <section aria-label={`${TOP_30_FONTS.length} Stylish Unicode Fonts for Instagram and BGMI`} className="mt-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <span className="font-extrabold uppercase tracking-wider text-slate-900">
-            30 Stylish Fonts ({activeFrame ? activeFrame.label : 'Clean Text'})
+            {TOP_30_FONTS.length} Stylish Fonts ({activeFrame ? activeFrame.label : 'Clean Text'})
           </span>
           <span className="font-mono tabular-nums text-slate-500">
             1-Tap Copy · 100% Client-Side

@@ -128,7 +128,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     <span>About FastUtility · viralclipai.in</span>
                   </div>
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    About FastUtility
+                    About FastUtility (by ViralClipAI.in)
                   </h1>
                   <p className="text-sm text-slate-600">
                     A fast, privacy-first utility hub built for Indian students, job seekers, small shopkeepers, families, and content creators.
@@ -277,7 +277,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     Privacy Policy
                   </h1>
                   <p className="text-xs text-slate-500">
-                    Official Domain: https://viralclipai.in · Brand: FastUtility · Effective: 2026
+                    Official Domain: https://viralclipai.in · Brand: FastUtility (by ViralClipAI) · Effective: 2026
                   </p>
                 </header>
 
@@ -389,7 +389,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     Terms &amp; Conditions
                   </h1>
                   <p className="text-xs text-slate-500">
-                    Official Domain: https://viralclipai.in · Brand: FastUtility · Effective: 2026
+                    Official Domain: https://viralclipai.in · Brand: FastUtility (by ViralClipAI) · Effective: 2026
                   </p>
                 </header>
 
