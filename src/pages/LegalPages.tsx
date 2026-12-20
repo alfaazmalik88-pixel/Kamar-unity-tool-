@@ -128,7 +128,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     <span>About FastUtility · viralclipai.in</span>
                   </div>
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    About FastUtility (by ViralClipAI.in)
+                    About FastUtility
                   </h1>
                   <p className="text-sm text-slate-600">
                     A fast, privacy-first utility hub built for Indian students, job seekers, small shopkeepers, families, and content creators.
@@ -141,10 +141,9 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                   </h2>
                   <p>
                     <strong>FastUtility</strong> (hosted at{' '}
-                    <strong className="text-slate-900">https://viralclipai.in</strong> as a{' '}
-                    <strong>ViralClipAI</strong> utility hub) brings together 17 essential everyday
-                    tools in one clean, fast-loading web application—without forcing signups, app
-                    installations, or intrusive popups.
+                    <strong className="text-slate-900">https://viralclipai.in</strong>) brings together
+                    17 essential everyday tools in one clean, fast-loading web application—without
+                    forcing signups, app installations, or intrusive popups.
                   </p>
                   <p>
                     Whether you are compressing a passport photo to 20KB–50KB for SSC/UPSC exams,
@@ -177,26 +176,6 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     </p>
                   </div>
                 </div>
-
-                <section className="space-y-2 pt-2">
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-                    Part of the ViralClipAI Ecosystem
-                  </h2>
-                  <p>
-                    FastUtility is operated under the ViralClipAI ecosystem. Looking for AI-powered
-                    short-form video clipping and Roman Hinglish captioning? Visit our companion
-                    creator platform at{' '}
-                    <a
-                      href="https://viralclipai.pro/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sky-700 hover:text-sky-900 font-bold underline inline-flex items-center gap-0.5"
-                    >
-                      ViralClipAI.pro <ExternalLink className="w-3 h-3" />
-                    </a>
-                    .
-                  </p>
-                </section>
               </>
             )}
 
@@ -298,7 +277,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     Privacy Policy
                   </h1>
                   <p className="text-xs text-slate-500">
-                    Official Domain: https://viralclipai.in · Brand: FastUtility (by ViralClipAI) · Effective: 2026
+                    Official Domain: https://viralclipai.in · Brand: FastUtility · Effective: 2026
                   </p>
                 </header>
 
@@ -410,7 +389,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     Terms &amp; Conditions
                   </h1>
                   <p className="text-xs text-slate-500">
-                    Official Domain: https://viralclipai.in · Brand: FastUtility (by ViralClipAI) · Effective: 2026
+                    Official Domain: https://viralclipai.in · Brand: FastUtility · Effective: 2026
                   </p>
                 </header>
 
@@ -466,7 +445,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                   <p>
                     You retain 100% ownership of all photos, text, invoices, CVs, and biodata PDFs
                     that you create using FastUtility. The site design, templates, and software code
-                    remain the intellectual property of <strong>FastUtility / ViralClipAI</strong>.
+                    remain the intellectual property of <strong>FastUtility</strong>.
                   </p>
                 </section>
 

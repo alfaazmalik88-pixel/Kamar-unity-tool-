@@ -1,6 +1,7 @@
 export const RAZORPAY_PUBLIC_KEY =
-  (typeof import.meta !== 'undefined' && (import.meta.env as Record<string, string>)?.VITE_RAZORPAY_KEY_ID) ||
-  'rzp_live_Tj8CEld1m32qDU';
+  (typeof import.meta !== 'undefined' &&
+    (import.meta.env as Record<string, string | undefined>)?.VITE_RAZORPAY_KEY_ID?.trim()) ||
+  '';
 const RAZORPAY_CHECKOUT_SCRIPT_SRC = 'https://checkout.razorpay.com/v1/checkout.js';
 const RAZORPAY_LOGO_URL = 'https://viralclipai.in/logo-mark.png';
 
@@ -129,6 +130,12 @@ export async function startRazorpayCheckout({
   onError,
 }: StartRazorpayCheckoutParams): Promise<void> {
   try {
+    if (!RAZORPAY_PUBLIC_KEY) {
+      throw new Error(
+        'Razorpay payment key is not configured. Please add your new VITE_RAZORPAY_KEY_ID in environment settings.'
+      );
+    }
+
     const amountPaise = Math.round(amountInr * 100);
 
     await ensureRazorpayScriptLoaded();
