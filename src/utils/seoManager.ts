@@ -19,9 +19,9 @@ export interface PageMetaConfig {
 
 export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
   home: {
-    title: 'FastUtility – Free Online Invoice, GST, Biodata & Exam Photo Tools',
+    title: 'FastUtility – Free Online Exam, Business & Creator Tools',
     description:
-      'Free browser-based Indian utility tools by FastUtility (viralclipai.in) — Corporate Invoice & Work Tracker, GST Bill Generator, Marriage Biodata Maker, Resume/CV Maker, Photo Resizer & Khatauni Calculator.',
+      'Free browser-based Indian utility tools by FastUtility — GST Bill, Corporate Invoice, Marriage Biodata, Resume Maker, Sarkari Age & Photo Resizer, Khatauni Calculator & Creator tools.',
     keywords:
       'fastutility, gst bill maker online 2027, indian land area converter, khatauni calculator hectare hissa, bigha biswa katha gaj converter, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
     canonicalPath: '/',
