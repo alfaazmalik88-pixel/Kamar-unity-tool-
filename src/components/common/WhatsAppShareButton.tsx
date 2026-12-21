@@ -8,15 +8,44 @@ interface WhatsAppShareButtonProps {
   className?: string;
 }
 
-const buildWhatsAppShareUrl = (currentUrl: string): string => {
-  const safeUrl = currentUrl || 'https://viralclipai.in';
-  const message = `Maine is website se 1 minute mein apna kaam kar liya (bilkul free preview & clean PDF)! Tum bhi try karo: ${safeUrl}`;
+const CANONICAL_ORIGIN = 'https://viralclipai.in';
+
+const getCurrentToolUrlAndTitle = (): { url: string; toolName: string } => {
+  if (typeof window === 'undefined') {
+    return { url: `${CANONICAL_ORIGIN}/`, toolName: '' };
+  }
+
+  let url = '';
+  const canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  const canonicalHref = canonicalEl?.getAttribute('href')?.trim();
+  if (canonicalHref && /^https?:\/\//i.test(canonicalHref)) {
+    url = canonicalHref;
+  } else if (window.location.pathname && window.location.pathname !== '/') {
+    url = `${CANONICAL_ORIGIN}${window.location.pathname}`;
+  } else {
+    url = window.location.href || `${CANONICAL_ORIGIN}/`;
+  }
+
+  const isHome = url === `${CANONICAL_ORIGIN}/` || url === CANONICAL_ORIGIN;
+  const rawTitle = (document.title || '').trim();
+  const toolName = !isHome
+    ? rawTitle.replace(/\s*\|\s*FastUtility.*$/i, '').trim()
+    : '';
+
+  return { url, toolName };
+};
+
+const buildWhatsAppShareUrl = (currentUrl: string, toolName = ''): string => {
+  const safeUrl = currentUrl || `${CANONICAL_ORIGIN}/`;
+  const message = toolName
+    ? `Yeh free tool try karo — *${toolName}*: ${safeUrl}`
+    : `Maine is website se 1 minute mein apna kaam kar liya (bilkul free preview & clean PDF)! Tum bhi try karo: ${safeUrl}`;
   return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
 };
 
-const getSafeCurrentUrl = (): string => {
-  if (typeof window === 'undefined') return 'https://viralclipai.in';
-  return window.location.href;
+const getLatestShareUrl = (): string => {
+  const { url, toolName } = getCurrentToolUrlAndTitle();
+  return buildWhatsAppShareUrl(url, toolName);
 };
 
 function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -39,25 +68,30 @@ export default function WhatsAppShareButton({
   size = 'md',
   className = '',
 }: WhatsAppShareButtonProps) {
-  const [shareUrl, setShareUrl] = useState<string>(() =>
-    buildWhatsAppShareUrl(getSafeCurrentUrl())
-  );
+  const [shareUrl, setShareUrl] = useState<string>(() => getLatestShareUrl());
 
   useEffect(() => {
     const syncUrl = () => {
-      setShareUrl(buildWhatsAppShareUrl(getSafeCurrentUrl()));
+      setShareUrl(getLatestShareUrl());
     };
     syncUrl();
+    window.addEventListener('fastutility:routechange', syncUrl);
     window.addEventListener('popstate', syncUrl);
     window.addEventListener('hashchange', syncUrl);
     return () => {
+      window.removeEventListener('fastutility:routechange', syncUrl);
       window.removeEventListener('popstate', syncUrl);
       window.removeEventListener('hashchange', syncUrl);
     };
   }, []);
 
-  const handlePrepareUrl = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const freshUrl = buildWhatsAppShareUrl(getSafeCurrentUrl());
+  const handlePrepareUrl = (
+    e:
+      | React.MouseEvent<HTMLAnchorElement>
+      | React.TouchEvent<HTMLAnchorElement>
+      | React.FocusEvent<HTMLAnchorElement>
+  ) => {
+    const freshUrl = getLatestShareUrl();
     e.currentTarget.href = freshUrl;
     setShareUrl(freshUrl);
   };
@@ -73,6 +107,9 @@ export default function WhatsAppShareButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={handlePrepareUrl}
+      onMouseEnter={handlePrepareUrl}
+      onTouchStart={handlePrepareUrl}
+      onFocus={handlePrepareUrl}
       className={`inline-flex items-center justify-center font-bold text-white bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#1AA851] shadow-sm transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap no-underline ${sizeClasses} ${
         fullWidth ? 'w-full' : ''
       } ${variant === 'button' ? className : ''}`}
@@ -102,6 +139,9 @@ export default function WhatsAppShareButton({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handlePrepareUrl}
+            onMouseEnter={handlePrepareUrl}
+            onTouchStart={handlePrepareUrl}
+            onFocus={handlePrepareUrl}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#1AA851] shadow-sm transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap no-underline"
             aria-label={label}
           >

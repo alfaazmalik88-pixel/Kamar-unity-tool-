@@ -928,7 +928,11 @@ Online Age Calculator: https://onlineagecalculator.app`;
   const whatsappShareUrl = useMemo(() => {
     if (!result || !eligibilityStatus) return "#";
     const examName = selectedExamObj ? selectedExamObj.name : "Sarkari Exam";
-    const appUrl = typeof window !== "undefined" ? window.location.href : "https://onlineagecalculator.app";
+    const appUrl =
+      typeof document !== "undefined"
+        ? document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.getAttribute("href")?.trim() ||
+          "https://viralclipai.in/sarkari-age-calculator"
+        : "https://viralclipai.in/sarkari-age-calculator";
 
     let outcomeText = "";
     if (attemptsInfo) {

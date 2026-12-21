@@ -25,6 +25,7 @@ interface LegalPagesProps {
 }
 
 const SUPPORT_EMAIL = 'support@viralclipai.in';
+const SECONDARY_SUPPORT_EMAIL = 'fastutility@zohomail.in';
 
 const TRUST_NAV_LINKS: { id: LegalPageRoute; label: string; path: string }[] = [
   { id: 'about', label: 'About Us', path: '/about' },
@@ -35,22 +36,22 @@ const TRUST_NAV_LINKS: { id: LegalPageRoute; label: string; path: string }[] = [
 ];
 
 export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedEmailKey, setCopiedEmailKey] = useState<'primary' | 'secondary' | null>(null);
 
-  const handleCopyEmail = async () => {
+  const handleCopyEmail = async (email: string, key: 'primary' | 'secondary') => {
     try {
-      await navigator.clipboard.writeText(SUPPORT_EMAIL);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      await navigator.clipboard.writeText(email);
+      setCopiedEmailKey(key);
+      setTimeout(() => setCopiedEmailKey((prev) => (prev === key ? null : prev)), 2000);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = SUPPORT_EMAIL;
+      ta.value = email;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      setCopiedEmailKey(key);
+      setTimeout(() => setCopiedEmailKey((prev) => (prev === key ? null : prev)), 2000);
     }
   };
 
@@ -196,10 +197,11 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                 </header>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Primary Official Support Email */}
                   <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                      <Mail className="w-4 h-4 text-sky-600" />
-                      <span>Official Support Email</span>
+                      <Mail className="w-4 h-4 text-sky-600 shrink-0" />
+                      <span>Official Support Email (Primary)</span>
                     </div>
                     <a
                       href={`mailto:${SUPPORT_EMAIL}`}
@@ -207,13 +209,16 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     >
                       {SUPPORT_EMAIL}
                     </a>
+                    <p className="text-xs text-slate-600">
+                      For Razorpay PDF downloads, billing &amp; technical support
+                    </p>
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
-                        onClick={handleCopyEmail}
+                        onClick={() => handleCopyEmail(SUPPORT_EMAIL, 'primary')}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B192C] hover:bg-[#162B48] text-white text-xs font-bold cursor-pointer transition-colors"
                       >
-                        {copiedEmail ? (
+                        {copiedEmailKey === 'primary' ? (
                           <>
                             <Check className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Email Copied</span>
@@ -234,21 +239,63 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  {/* Secondary Direct Desk Email */}
+                  <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                      <Clock className="w-4 h-4 text-emerald-600" />
-                      <span>Support Hours &amp; Portal Details</span>
+                      <Mail className="w-4 h-4 text-sky-600 shrink-0" />
+                      <span>FastUtility Direct Desk (Secondary)</span>
                     </div>
-                    <p className="text-sm font-bold text-slate-900">
-                      Monday – Saturday, 10:00 AM – 7:00 PM IST
-                    </p>
+                    <a
+                      href={`mailto:${SECONDARY_SUPPORT_EMAIL}`}
+                      className="block text-base sm:text-lg font-extrabold text-sky-700 hover:text-sky-900 break-all"
+                    >
+                      {SECONDARY_SUPPORT_EMAIL}
+                    </a>
                     <p className="text-xs text-slate-600">
-                      Most support and Razorpay payment/refund emails receive a reply within 24 hours.
+                      For general tool feedback, suggestions &amp; direct replies
                     </p>
-                    <p className="text-xs font-mono text-sky-700 font-semibold pt-1">
-                      Website: https://viralclipai.in
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyEmail(SECONDARY_SUPPORT_EMAIL, 'secondary')}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B192C] hover:bg-[#162B48] text-white text-xs font-bold cursor-pointer transition-colors"
+                      >
+                        {copiedEmailKey === 'secondary' ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>Email Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>Copy Email</span>
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={`mailto:${SECONDARY_SUPPORT_EMAIL}?subject=FastUtility%20Feedback%20%26%20Inquiry`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors"
+                      >
+                        <span>Send Email</span>
+                      </a>
+                    </div>
                   </div>
+                </div>
+
+                <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                    <Clock className="w-4 h-4 text-emerald-600" />
+                    <span>Support Hours &amp; Portal Details</span>
+                  </div>
+                  <p className="text-sm font-bold text-slate-900">
+                    Monday – Saturday, 10:00 AM – 7:00 PM IST
+                  </p>
+                  <p className="text-xs text-slate-600">
+                    Most support and Razorpay payment/refund emails receive a reply within 24 hours.
+                  </p>
+                  <p className="text-xs font-mono text-sky-700 font-semibold pt-1">
+                    Website: https://viralclipai.in
+                  </p>
                 </div>
 
                 <section className="rounded-xl bg-amber-50/70 border border-amber-200 p-4 sm:p-5 space-y-1.5 text-xs sm:text-sm text-amber-950">

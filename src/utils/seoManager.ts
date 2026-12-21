@@ -365,6 +365,7 @@ export function syncBrowserUrl(page: PageRoute, blogSlug?: string | null, replac
       } else {
         window.history.pushState({ page, blogSlug: blogSlug || null }, '', targetUrl);
       }
+      window.dispatchEvent(new Event('fastutility:routechange'));
     } catch {
       // Ignore history API restrictions in sandboxed environments
     }
@@ -428,6 +429,9 @@ function setOrUpdateCanonical(url: string) {
     document.head.appendChild(link);
   }
   link.setAttribute('href', url);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('fastutility:routechange'));
+  }
 }
 
 function setSingleJsonLd(schemaObj: unknown) {
