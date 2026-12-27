@@ -26,6 +26,7 @@ interface ShaadiBiodataProps {
 }
 
 type LayoutVariant =
+  | 'free-minimal-word'
   | 'royal-ornate-frame'
   | 'royal-left-pillar'
   | 'royal-right-pillar'
@@ -62,15 +63,15 @@ const BIODATA_TEMPLATES: BiodataTemplate[] = [
   {
     id: 1,
     category: 'royal',
-    name: 'Royal 1 (₹49)',
-    subtitle: 'Shahi Black & White Heritage Frame',
-    isFree: false,
-    price: 49,
+    name: 'Basic Royal B&W (100% Free)',
+    subtitle: 'Minimal Clean Word-Style Format (Free Download)',
+    isFree: true,
+    price: 0,
     primaryColor: '#111827',
     secondaryColor: '#374151',
     bgColor: '#ffffff',
-    borderColor: '#111827',
-    variant: 'royal-ornate-frame',
+    borderColor: '#333333',
+    variant: 'free-minimal-word',
   },
   {
     id: 2,
@@ -584,7 +585,7 @@ const BIODATA_TEMPLATES: BiodataTemplate[] = [
 ];
 
 export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
-  const [selectedTemplateId, setSelectedTemplateId] = useState<number>(2);
+  const [selectedTemplateId, setSelectedTemplateId] = useState<number>(1);
   const [themeTab, setThemeTab] = useState<'royal' | 'classic'>('royal');
   const [unlockedTemplates, setUnlockedTemplates] = useState<number[]>([]);
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false);
@@ -1501,6 +1502,276 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
 
   const renderBiodataSheetContent = () => {
     const { variant, primaryColor, secondaryColor, bgColor, borderColor } = activeTemplate;
+
+    // ================= 100% FREE MINIMAL WORD-DOC STYLE TEMPLATE (Template 1) =================
+    if (activeTemplate.isFree || variant === 'free-minimal-word') {
+      const renderFreeSectionHeader = (title: string) => (
+        <div
+          style={{
+            marginTop: '10px',
+            marginBottom: '6px',
+            borderBottom: '1px solid #333333',
+            paddingBottom: '3px',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '11.5px',
+              fontWeight: 800,
+              color: '#111827',
+              textTransform: 'uppercase',
+              letterSpacing: '0.8px',
+            }}
+          >
+            {title}
+          </span>
+        </div>
+      );
+
+      const hasPhoto = Boolean(photoDataUrl) && photoStyleOverride !== 'none';
+
+      return (
+        <div
+          style={{
+            minHeight: '1123px',
+            backgroundColor: '#ffffff',
+            padding: '24px 28px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            fontFamily: "'Segoe UI', Arial, sans-serif",
+          }}
+        >
+          <div
+            style={{
+              border: '1px solid #333333',
+              padding: '22px 26px 14px 26px',
+              minHeight: '1075px',
+              boxSizing: 'border-box',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              backgroundColor: '#ffffff',
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {/* Simple Title Header — No Crest, No Floral Frame */}
+              <div
+                style={{
+                  textAlign: 'center',
+                  borderBottom: '1px solid #333333',
+                  paddingBottom: '8px',
+                  marginBottom: '4px',
+                }}
+              >
+                {topHeaderInvocation && (
+                  <div
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: '#374151',
+                      marginBottom: '2px',
+                      letterSpacing: '0.5px',
+                    }}
+                  >
+                    {topHeaderInvocation}
+                  </div>
+                )}
+                <div
+                  role="heading"
+                  aria-level={2}
+                  style={{
+                    fontSize: '22px',
+                    fontWeight: 900,
+                    color: '#111827',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1.5px',
+                    fontFamily: "'Segoe UI', Arial, sans-serif",
+                  }}
+                >
+                  MARRIAGE BIO-DATA
+                </div>
+              </div>
+
+              {/* 1. PERSONAL DETAILS with Plain Square Photo Box */}
+              <div>
+                {renderFreeSectionHeader('PERSONAL DETAILS')}
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    gap: '16px',
+                    alignItems: 'flex-start',
+                  }}
+                >
+                  <div style={{ flex: 1 }}>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '140px 1fr',
+                        rowGap: '3.5px',
+                        fontSize: '11.5px',
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      {personalRows.map((row, idx) => (
+                        <React.Fragment key={idx}>
+                          <div style={{ fontWeight: 700, color: '#374151' }}>{row.label}</div>
+                          <div style={{ fontWeight: 600, color: '#111827', wordBreak: 'break-word' }}>
+                            : &nbsp;{row.value}
+                          </div>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  </div>
+
+                  {hasPhoto && (
+                    <div
+                      style={{
+                        width: '125px',
+                        height: '155px',
+                        border: '1px solid #333333',
+                        padding: '2px',
+                        backgroundColor: '#ffffff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        overflow: 'hidden',
+                        boxSizing: 'border-box',
+                      }}
+                    >
+                      <img
+                        src={photoDataUrl}
+                        alt={fullName || 'Candidate Photo'}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          display: 'block',
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 2. EDUCATION & CAREER */}
+              <div>
+                {renderFreeSectionHeader('EDUCATION & CAREER')}
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    columnGap: '20px',
+                    rowGap: '3.5px',
+                    fontSize: '11.5px',
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {careerRows.map((row, idx) => (
+                    <div key={idx} style={{ display: 'grid', gridTemplateColumns: '135px 1fr' }}>
+                      <div style={{ fontWeight: 700, color: '#374151' }}>{row.label}</div>
+                      <div style={{ fontWeight: 600, color: '#111827', wordBreak: 'break-word' }}>
+                        : &nbsp;{row.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 3. FAMILY DETAILS */}
+              <div>
+                {renderFreeSectionHeader('FAMILY DETAILS')}
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    columnGap: '20px',
+                    rowGap: '3.5px',
+                    fontSize: '11.5px',
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {familyRows.map((row, idx) => (
+                    <div key={idx} style={{ display: 'grid', gridTemplateColumns: '135px 1fr' }}>
+                      <div style={{ fontWeight: 700, color: '#374151' }}>{row.label}</div>
+                      <div style={{ fontWeight: 600, color: '#111827', wordBreak: 'break-word' }}>
+                        : &nbsp;{row.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Partner Expectations (if any) */}
+              {partnerExpectations && (
+                <div>
+                  {renderFreeSectionHeader('PARTNER EXPECTATIONS')}
+                  <p
+                    style={{
+                      fontSize: '11px',
+                      color: '#1f2937',
+                      lineHeight: 1.45,
+                      fontWeight: 500,
+                      margin: '2px 0 0 0',
+                    }}
+                  >
+                    {partnerExpectations}
+                  </p>
+                </div>
+              )}
+
+              {/* 4. CONTACT DETAILS */}
+              <div>
+                {renderFreeSectionHeader('CONTACT DETAILS')}
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    columnGap: '20px',
+                    rowGap: '3.5px',
+                    fontSize: '11.5px',
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {contactRows.map((row, idx) => (
+                    <div key={idx} style={{ display: 'grid', gridTemplateColumns: '135px 1fr' }}>
+                      <div style={{ fontWeight: 700, color: '#374151' }}>{row.label}</div>
+                      <div style={{ fontWeight: 600, color: '#111827', wordBreak: 'break-word' }}>
+                        : &nbsp;{row.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 4. Tiny, Light-Grey Footer Line ONLY for Free PDF */}
+            <div
+              style={{
+                textAlign: 'center',
+                marginTop: 'auto',
+                paddingTop: '8px',
+                borderTop: '1px solid #e5e7eb',
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '9px',
+                  color: '#9ca3af',
+                  letterSpacing: '0.4px',
+                  fontWeight: 500,
+                }}
+              >
+                Created with viralclipai.in
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    }
 
     // ================= OLD CLASSIC THEMES (21–40) =================
     if (variant === 'classic-frame') {
@@ -2748,8 +3019,8 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                 >
                   <strong>Selected Theme:</strong> {activeTemplate.name} — {activeTemplate.subtitle}
                   <div style={{ marginTop: '4px' }}>
-                    • Both <strong>Black &amp; White Themes</strong> and <strong>Royal &amp; Old Classic Colorful Themes</strong> are <strong>₹49 Only</strong>.
-                    <br />• Pay ₹49 via Razorpay (UPI, Cards, NetBanking) with no login required to instantly download your watermark-free A4 PDF.
+                    • <strong>Basic Clean Format</strong> is <strong>100% Free</strong>. <strong>Royal Shahi Palace Themes</strong> are <strong>₹49 Only</strong>.
+                    <br />• Pay ₹49 via Razorpay (UPI, Cards, NetBanking) with no login required to instantly download your royal watermark-free A4 PDF.
                   </div>
                 </div>
 
@@ -2856,10 +3127,10 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
           <div>
             <h1 style={{ fontSize: '16px', fontWeight: 800, color: '#fde68a', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Crown className="w-4 h-4 text-amber-400" />
-              Marriage Biodata Maker — 20 Royal Shahi + 20 Old Classic Themes (B&amp;W and Color @ ₹49)
+              Free Marriage Biodata Maker — 100% Free Basic &amp; 40 Royal Shahi Themes
             </h1>
             <p style={{ fontSize: '11.5px', color: '#cbd5e1' }}>
-              Includes Both Black &amp; White and Royal Palace Themes • All Themes Paid (₹49 Each)
+              Free Online Shadi Biodata Maker • Basic Format 100% Free (No Watermark) • Premium Royal Palace Themes @ ₹49
             </p>
           </div>
         </div>
@@ -3468,9 +3739,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                     {activeTemplate.name} — {activeTemplate.subtitle}
                   </span>
                   {isUnlocked ? (
-                    <span style={{ backgroundColor: '#16a34a', padding: '1px 7px', borderRadius: '6px', fontSize: '10.5px' }}>UNLOCKED</span>
+                    <span style={{ backgroundColor: '#16a34a', padding: '1.5px 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 800 }}>
+                      {activeTemplate.isFree ? '100% FREE' : 'UNLOCKED'}
+                    </span>
                   ) : (
-                    <span style={{ backgroundColor: '#d97706', padding: '1px 7px', borderRadius: '6px', fontSize: '10.5px' }}>₹49</span>
+                    <span style={{ backgroundColor: '#d97706', padding: '1.5px 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 800 }}>₹49</span>
                   )}
                 </div>
 
@@ -3519,9 +3792,11 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                   {isUnlocked ? <Download className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
                   {isGeneratingPdf
                     ? 'Downloading...'
+                    : activeTemplate.isFree
+                    ? 'Free PDF Download (No Watermark)'
                     : isUnlocked
                     ? 'Download Clean PDF'
-                    : 'Unlock PDF (₹49)'}
+                    : 'Unlock Royal PDF (₹49)'}
                 </button>
 
                 {isUnlocked && (
@@ -3582,14 +3857,18 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
                       fontSize: '10.5px',
                       fontWeight: 800,
                       cursor: 'pointer',
-                      border: active ? '2px solid #fde68a' : '1px solid #475569',
+                      border: active
+                        ? '2px solid #fde68a'
+                        : tpl.isFree
+                        ? '1.5px solid #22c55e'
+                        : '1px solid #475569',
                       backgroundColor: active ? tpl.primaryColor : '#0f172a',
-                      color: active ? '#fde68a' : '#ffffff',
+                      color: active ? '#fde68a' : tpl.isFree ? '#4ade80' : '#ffffff',
                       textAlign: 'center',
                     }}
-                    title={`${tpl.name}: ${tpl.subtitle}${noPhotoAuto ? ' (Traditional No-Photo Default)' : ''}`}
+                    title={`${tpl.name}: ${tpl.subtitle}${tpl.isFree ? ' (100% Free Download)' : ''}${noPhotoAuto ? ' (Traditional No-Photo Default)' : ''}`}
                   >
-                    {noPhotoAuto ? `📄 ${displayNum}` : `${iconChar} ${displayNum}`}
+                    {tpl.isFree ? `🆓 ${displayNum}` : noPhotoAuto ? `📄 ${displayNum}` : `${iconChar} ${displayNum}`}
                   </button>
                 );
               })}
@@ -3610,37 +3889,56 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               <div>
                 <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#fde68a', marginBottom: '5px' }}>
                   🖼️ Photo Frame Style (या बिना फोटो के):
+                  {activeTemplate.isFree && (
+                    <span style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 600, marginLeft: '6px' }}>
+                      (Free me Square Box / No Photo)
+                    </span>
+                  )}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                   {[
-                    { id: 'auto', label: '✨ Auto (Theme)' },
+                    { id: 'auto', label: activeTemplate.isFree ? '🔲 Square Box' : '✨ Auto (Theme)' },
                     { id: 'none', label: '🚫 No Photo (बिना फोटो)' },
-                    { id: 'jharokha', label: '🕌 Jharokha Arch' },
-                    { id: 'medallion', label: '⭕ Royal Circle' },
-                    { id: 'oval', label: '🪞 Oval Cameo' },
-                    { id: 'octagon', label: '💎 Octagon Gem' },
-                    { id: 'shield', label: '🛡️ Royal Shield' },
-                    { id: 'double-gold', label: '🖼️ Double Gold' },
-                    { id: 'polaroid', label: '📸 Classic Card' },
+                    { id: 'jharokha', label: '🕌 Jharokha Arch', paidOnly: true },
+                    { id: 'medallion', label: '⭕ Royal Circle', paidOnly: true },
+                    { id: 'oval', label: '🪞 Oval Cameo', paidOnly: true },
+                    { id: 'octagon', label: '💎 Octagon Gem', paidOnly: true },
+                    { id: 'shield', label: '🛡️ Royal Shield', paidOnly: true },
+                    { id: 'double-gold', label: '🖼️ Double Gold', paidOnly: true },
+                    { id: 'polaroid', label: '📸 Classic Card', paidOnly: true },
                   ].map((opt) => {
-                    const active = photoStyleOverride === opt.id;
+                    const isLocked = activeTemplate.isFree && opt.paidOnly;
+                    const active = !isLocked && photoStyleOverride === opt.id;
                     return (
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => setPhotoStyleOverride(opt.id as typeof photoStyleOverride)}
+                        onClick={() => {
+                          if (isLocked) {
+                            setShowPaymentModal(true);
+                            setPaymentError('Decorative photo frames are exclusive to ₹49 Royal Themes. Choose a Royal theme to unlock!');
+                            return;
+                          }
+                          setPhotoStyleOverride(opt.id as typeof photoStyleOverride);
+                        }}
                         style={{
                           padding: '3px 7px',
                           borderRadius: '5px',
                           fontSize: '10px',
                           fontWeight: 700,
                           cursor: 'pointer',
-                          border: active ? '1.5px solid #f59e0b' : '1px solid #334155',
-                          backgroundColor: active ? '#78350f' : '#1e293b',
-                          color: active ? '#fde68a' : '#cbd5e1',
+                          opacity: isLocked ? 0.6 : 1,
+                          border: active
+                            ? '1.5px solid #f59e0b'
+                            : isLocked
+                            ? '1px dashed #64748b'
+                            : '1px solid #334155',
+                          backgroundColor: active ? '#78350f' : isLocked ? '#0f172a' : '#1e293b',
+                          color: active ? '#fde68a' : isLocked ? '#94a3b8' : '#cbd5e1',
                         }}
+                        title={isLocked ? '₹49 Royal Themes me available hai' : opt.label}
                       >
-                        {opt.label}
+                        {isLocked ? `🔒 ${opt.label}` : opt.label}
                       </button>
                     );
                   })}
@@ -3650,37 +3948,56 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
               <div>
                 <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#fde68a', marginBottom: '5px' }}>
                   🕉️ Top Sacred / Royal Icon (ऊपर का चिन्ह बदलें):
+                  {activeTemplate.isFree && (
+                    <span style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 600, marginLeft: '6px' }}>
+                      (Free me Simple Text Title)
+                    </span>
+                  )}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                   {[
-                    { id: 'auto', label: '✨ Auto (Theme)' },
-                    { id: 'ganesh', label: '🐘 Ganesh Ji' },
-                    { id: 'kalash', label: '🏺 Mangal Kalash' },
-                    { id: 'om', label: '🕉️ Sacred Om' },
-                    { id: 'swastik', label: '卐 Shubh Swastik' },
-                    { id: 'lotus', label: '🪷 Kamal Lotus' },
-                    { id: 'crescent', label: '☪️ Crescent Star' },
-                    { id: 'ekonkar', label: 'ੴ Ek Onkar' },
-                    { id: 'crown', label: '👑 Shahi Taj' },
+                    { id: 'auto', label: activeTemplate.isFree ? '✨ Simple Title' : '✨ Auto (Theme)' },
+                    { id: 'ganesh', label: '🐘 Ganesh Ji', paidOnly: true },
+                    { id: 'kalash', label: '🏺 Mangal Kalash', paidOnly: true },
+                    { id: 'om', label: '🕉️ Sacred Om', paidOnly: true },
+                    { id: 'swastik', label: '卐 Shubh Swastik', paidOnly: true },
+                    { id: 'lotus', label: '🪷 Kamal Lotus', paidOnly: true },
+                    { id: 'crescent', label: '☪️ Crescent Star', paidOnly: true },
+                    { id: 'ekonkar', label: 'ੴ Ek Onkar', paidOnly: true },
+                    { id: 'crown', label: '👑 Shahi Taj', paidOnly: true },
                   ].map((opt) => {
-                    const active = emblemOverride === opt.id;
+                    const isLocked = activeTemplate.isFree && opt.paidOnly;
+                    const active = !isLocked && emblemOverride === opt.id;
                     return (
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => setEmblemOverride(opt.id as typeof emblemOverride)}
+                        onClick={() => {
+                          if (isLocked) {
+                            setShowPaymentModal(true);
+                            setPaymentError('Custom Sacred and Royal icons are exclusive to ₹49 Royal Themes. Choose a Royal theme to unlock!');
+                            return;
+                          }
+                          setEmblemOverride(opt.id as typeof emblemOverride);
+                        }}
                         style={{
                           padding: '3px 7px',
                           borderRadius: '5px',
                           fontSize: '10px',
                           fontWeight: 700,
                           cursor: 'pointer',
-                          border: active ? '1.5px solid #f59e0b' : '1px solid #334155',
-                          backgroundColor: active ? '#78350f' : '#1e293b',
-                          color: active ? '#fde68a' : '#cbd5e1',
+                          opacity: isLocked ? 0.6 : 1,
+                          border: active
+                            ? '1.5px solid #f59e0b'
+                            : isLocked
+                            ? '1px dashed #64748b'
+                            : '1px solid #334155',
+                          backgroundColor: active ? '#78350f' : isLocked ? '#0f172a' : '#1e293b',
+                          color: active ? '#fde68a' : isLocked ? '#94a3b8' : '#cbd5e1',
                         }}
+                        title={isLocked ? '₹49 Royal Themes me available hai' : opt.label}
                       >
-                        {opt.label}
+                        {isLocked ? `🔒 ${opt.label}` : opt.label}
                       </button>
                     );
                   })}

@@ -254,14 +254,14 @@ export const GST_SEO_DATA: SeoSectionData = {
 
 export const BIODATA_SEO_DATA: SeoSectionData = {
   toolId: 'biodata',
-  title: 'Marriage Biodata Maker (Traditional Hindu, Islamic & Modern Royal Themes ₹49)',
+  title: 'Free Marriage Biodata Maker Online (100% Free Basic & Royal Themes)',
   subtitle:
-    'Shadi ke lye sundar sanskarik matrimonial biodata banayein. Shubh symbol, photo, kundali, gotra, family background aur royal decorative borders ke sath.',
+    'Shadi aur rishte ke liye 100% free matrimonial biodata banayein. Shubh symbol, photo, kundali, gotra, family details aur free high-resolution A4 PDF download karein bina kisi watermark ke.',
   howToSteps: [
     {
       step: 1,
       title: 'Matrimonial Theme Chunein',
-      desc: 'Traditional Hindu (Ganesha/Floral), Islamic (Bismillah/Mehrab), ya Modern Corporate Minimalist theme select karein.',
+      desc: 'Basic Free Clean B&W theme, Traditional Hindu (Ganesha/Floral), Islamic (Bismillah/Mehrab), ya Modern theme select karein.',
     },
     {
       step: 2,
@@ -275,23 +275,28 @@ export const BIODATA_SEO_DATA: SeoSectionData = {
     },
     {
       step: 4,
-      title: 'Photo Attach Karein & PDF Download Karein (₹49)',
-      desc: 'Ek sundar portrait photo upload karein aur ₹49 me high-definition watermark-free royal PDF download karein.',
+      title: 'Free PDF Download Karein (Basic Free / Royal ₹49)',
+      desc: 'Ek sundar portrait photo upload karein aur Basic clean format 100% free me ya royal theme ₹49 me watermark-free download karein.',
     },
   ],
   keyBenefits: [
+    { title: '100% Free Basic Format', desc: 'Bina watermark ka printable A4 PDF direct free download bina login ke.' },
     { title: 'Sanskarik Shubh Headers', desc: 'Shree Ganeshaya Namah, Bismillah ya secular shubh prateek.' },
     { title: 'Kundali & Astrology Columns', desc: 'Rashi, Nakshatra, Charan, Gotra, Nadi aur Gan ke organized fields.' },
     { title: 'Royal Ornate Decorative Borders', desc: 'Shahi darbar, ornate gold frames aur floral borders jo WhatsApp par impressive lagte hain.' },
-    { title: '₹49 Full Unlocked PDF', desc: 'Bina watermark ka high-definition A4 PDF jo printing aur family sharing ke lye ready hai.' },
   ],
   specifications: [
-    { label: 'Theme Variants', value: 'Hindu Royal, Islamic Nikah, Modern' },
+    { label: 'Basic Theme', value: '100% Free PDF (No Watermark)' },
+    { label: 'Theme Variants', value: 'Hindu Royal, Islamic Nikah, Classic' },
     { label: 'Export Resolution', value: 'A4 Vector High-Definition PDF' },
-    { label: 'Watermark Removal', value: '₹49 One-Time Instant Unlock' },
-    { label: 'Data Security', value: '100% Client-Side Local Storage' },
+    { label: 'Royal Themes Unlock', value: '₹49 One-Time Instant Access' },
   ],
   faqs: [
+    {
+      question: 'Kya FastUtility par marriage biodata download karna bilkul free hai?',
+      answer:
+        'Haan, Basic clean format bilkul 100% free hai jise aap bina kisi watermark ke high-resolution A4 PDF me download kar sakte hain. Royal Shahi palace themes ke liye optional ₹49 unlock charge hai.',
+    },
     {
       question: 'Shadi ke biodata me kaun-kaun si baatein likhna zaroori hai?',
       answer:
@@ -306,11 +311,6 @@ export const BIODATA_SEO_DATA: SeoSectionData = {
       question: 'Kya religious header ko change kiya ja sakta hai?',
       answer:
         'Haan, aap "Shree Ganeshay Namah", "Om Namah Shivay", "Bismillah ir-Rahman ir-Rahim" ya simple English heading me se koi bhi chun sakte hain.',
-    },
-    {
-      question: '₹49 ka payment karne ke baad PDF kaise milti hai?',
-      answer:
-        'Payment successful hote hi aapki watermark-free royal A4 PDF turant aapke phone ya computer me download ho jati hai.',
     },
   ],
 };

@@ -1,6 +1,7 @@
 // 85 Total High-Authority, In-Depth Hinglish Guides (17 Tools × 5 Blogs Each)
 // AdSense & Google SEO friendly - Zero spam, zero duplicate metadata
 import { LAND_CONVERTER_BLOG_ITEMS, KHATAUNI_BLOG_ITEMS } from './landToolBlogs';
+import { getDefaultBg, getToolTailoredParagraphs } from './blogConfigHelper';
 
 export interface ToolBlogItem {
   id: string;
@@ -68,15 +69,20 @@ function buildToolBlogs(
       .replace(/(^-|-$)/g, '')}`;
 
     const fullParagraphs = [...item.contentParagraphs];
+    const [tailoredP3, tailoredP4] = getToolTailoredParagraphs(
+      toolId,
+      toolName,
+      item.target,
+      item.dim,
+      item.size,
+      item.format
+    );
+
     if (fullParagraphs.length < 3) {
-      fullParagraphs.push(
-        `FastUtility (viralclipai.in) ke ${toolName} tool me aap bina kisi heavy software ya cyber cafe ke ghar baithe apne mobile ya computer browser me hi ${item.target} ke mutabik exact ${item.dim} aur ${item.size} (${item.format}) format 1 click me taiyar kar sakte hain.`
-      );
+      fullParagraphs.push(tailoredP3);
     }
     if (fullParagraphs.length < 4) {
-      fullParagraphs.push(
-        `Final file download karne ke baad ek baar file properties check kar lein ki size (${item.size}) aur format (${item.format}) official niyam ke hisab se set hai. Hamara 100% browser-based engine aapki file ko kisi server par upload nahi karta, isliye aapka personal data aur documents poori tarah safe rehte hain.`
-      );
+      fullParagraphs.push(tailoredP4);
     }
 
     return {
@@ -94,7 +100,7 @@ function buildToolBlogs(
         dimensions: item.dim,
         fileSize: item.size,
         fileFormat: item.format,
-        bgColor: item.bg || 'Safed (Pure White) / Light Background',
+        bgColor: item.bg || getDefaultBg(toolId),
       },
       keyTakeaways: item.points,
       fullContent: fullParagraphs,
@@ -653,9 +659,10 @@ const cvBlogs: RawTopic[] = [
     title: 'Resume Objective vs Professional Summary: 2026-2027 Me Kya Likhein?',
     category: 'Resume Writing',
     target: 'Experienced & Freshers',
-    dim: 'Executive A4 Header',
-    size: 'Vector PDF',
+    dim: 'Standard 1-Page A4 Layout',
+    size: 'Crisp Vector PDF',
     format: 'PDF',
+    bg: 'Clean Monochrome B&W / Executive Theme',
     excerpt: 'Purane 1990s ke objective statements band karein. 3-line ki strong value-driven professional summary likhne ka formula.',
     points: ['Purane generic lines jaise "Seeking a challenging role" se bachein', 'Apni top 2-3 skills aur target goal ko 3 lines me batayein', 'Keyword optimization se recruiter ka attention turant payein'],
     contentParagraphs: [
@@ -702,10 +709,10 @@ const gstBlogs: RawTopic[] = [
     title: 'GST Inclusive vs Exclusive Formula: Kaise Calculate Karein In Hindi',
     category: 'Tax Calculations',
     target: 'Business Owners & Accountants',
-    dim: 'Tax Invoice Format',
-    size: 'Calculation Guide',
-    format: 'PDF / Calculator',
-    bg: '₹19 Watermark-Free Export',
+    dim: 'Tax Invoice Standard Format',
+    size: 'Auto-Split Calculation',
+    format: 'A4 Tax Invoice PDF',
+    bg: 'Official Compliant Tax Invoice Layout',
     excerpt: 'Base Price par GST jodna (Exclusive) aur Total MRP se GST alag karna (Inclusive) ka exact mathematical formula.',
     points: ['Exclusive formula: Base Price x GST Rate / 100', 'Inclusive formula: Total Amount x GST Rate / (100 + GST Rate)', 'CGST aur SGST me 50-50 split 1 second me nikalein'],
     contentParagraphs: [
@@ -785,7 +792,7 @@ const biodataBlogs: RawTopic[] = [
     dim: 'Royal A4 Decorative Portrait',
     size: 'High Definition Vector PDF',
     format: 'PDF',
-    bg: '₹49 Royal Decorative Theme',
+    bg: 'Royal Traditional Decorative Frame',
     excerpt: 'Shadi ke biodata me shubh symbol, kundali, gotra, family background aur partner expectations likhne ka sanskarik format.',
     points: ['Pura naam, DOB, height, education aur job package', 'Kundali details: Rashi, Nakshatra, Manglik status', 'Parents aur bhai-behen ke vyavasay ka respectful format'],
     contentParagraphs: [

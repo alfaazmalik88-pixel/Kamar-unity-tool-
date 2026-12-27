@@ -1,7 +1,7 @@
 export const RAZORPAY_PUBLIC_KEY =
   (typeof import.meta !== 'undefined' &&
     (import.meta.env as Record<string, string | undefined>)?.VITE_RAZORPAY_KEY_ID?.trim()) ||
-  '';
+  'rzp_live_Tj8CEld1m32qDU';
 const RAZORPAY_CHECKOUT_SCRIPT_SRC = 'https://checkout.razorpay.com/v1/checkout.js';
 const RAZORPAY_LOGO_URL = 'https://viralclipai.in/logo-mark.png';
 

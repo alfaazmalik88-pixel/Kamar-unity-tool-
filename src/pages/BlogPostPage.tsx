@@ -36,6 +36,11 @@ import {
   ToolBlogItem,
   getBlogBySlug,
 } from '../data/toolBlogs';
+import {
+  getToolParagraphHeadings,
+  getToolSpecsLabels,
+  getToolBlogFaqs,
+} from '../data/blogConfigHelper';
 import { PageRoute } from '../App';
 import AdSlot from '../components/common/AdSlot';
 import { applyPageSeoMeta, PRIMARY_ORIGIN } from '../utils/seoManager';
@@ -174,9 +179,9 @@ export const BLOG_TOOL_THEMES: Record<
     badgeBg: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
   },
   biodata: {
-    name: 'Marriage Biodata Maker',
-    shortName: 'Shadi Biodata',
-    spec: 'Royal A4 PDF',
+    name: 'Free Marriage Biodata Maker',
+    shortName: 'Free Shadi Biodata',
+    spec: 'Free Basic / Royal A4',
     path: 'viralclipai.in/marriage-biodata-maker',
     topBar: 'bg-rose-600',
     btnStyle: 'bg-rose-600 hover:bg-rose-700 text-white',
@@ -274,13 +279,6 @@ export const BLOG_TOOL_THEMES: Record<
   },
 };
 
-const PARAGRAPH_HEADINGS = [
-  '01. Official Notification aur Niyam ki Puri Jankari',
-  '02. Aam Galtiyan aur Form Reject Hone ke Karan',
-  '03. FastUtility Par Step-by-Step Sahi Format Banane ka Tarika',
-  '04. Final Portal Upload aur Print Verification Tips',
-];
-
 export default function BlogPostPage({
   slug,
   onSelectBlog,
@@ -315,21 +313,10 @@ export default function BlogPostPage({
   const canonicalFullUrl = `${PRIMARY_ORIGIN}/blog/${article.slug}`;
   const displayUrlPath = `viralclipai.in/blog/${article.slug}`;
 
-  // Generate Blog-Specific Contextual FAQs in Hinglish
-  const blogFaqs = [
-    {
-      q: `${article.targetExamOrUseCase} ke lye exact file size aur dimension kya hona chahiye?`,
-      a: `Official notification ke mutabik ${article.targetExamOrUseCase} me required dimensions ${article.requiredSpecs.dimensions} aur file size limit ${article.requiredSpecs.fileSize} (${article.requiredSpecs.fileFormat} format) rakhi gayi hai. Background niyam: ${article.requiredSpecs.bgColor}.`,
-    },
-    {
-      q: `Kya FastUtility (${toolMeta.path}) par meri photo ya document server par upload hota hai?`,
-      a: `Bilkul nahi. FastUtility 100% browser-native HTML5 Canvas technology par kaam karta hai. Aapki photo, signature ya document aapke mobile/computer browser ke andar hi process hota hai aur kisi external server par save nahi hota.`,
-    },
-    {
-      q: `Agar file size ${article.requiredSpecs.fileSize} se kam ya zyada ho jaye to kya form reject ho sakta hai?`,
-      a: `Haan, online recruitment aur official portals par automatic validation laga hota hai. Isliye ${article.toolName} tool me exact target KB aur dimension preset select karke hi final file download karein.`,
-    },
-  ];
+  // Category-specific headings, specification table labels, and verified Hinglish FAQs
+  const headingsConfig = getToolParagraphHeadings(article.toolId, article);
+  const specsLabels = getToolSpecsLabels(article.toolId);
+  const blogFaqs = getToolBlogFaqs(article);
 
   const handleCopyUrl = async () => {
     try {
@@ -512,7 +499,7 @@ export default function BlogPostPage({
                 <div className="flex items-center gap-2">
                   <FileCheck className={`w-4 h-4 ${toolMeta.accentText}`} />
                   <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-                    Official Size aur Format Table — FastUtility
+                    {specsLabels.tableTitle}
                   </h2>
                 </div>
                 <span className={`text-xs font-mono tabular-nums font-bold ${toolMeta.accentText}`}>
@@ -522,25 +509,25 @@ export default function BlogPostPage({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs">
                 <div className="p-4">
-                  <span className="block text-slate-500 text-[11px] mb-1">Zaroori Dimensions (Aakar)</span>
+                  <span className="block text-slate-500 text-[11px] mb-1">{specsLabels.label1}</span>
                   <span className="font-mono tabular-nums font-bold text-slate-900">
                     {article.requiredSpecs.dimensions}
                   </span>
                 </div>
                 <div className="p-4">
-                  <span className="block text-slate-500 text-[11px] mb-1">File Size Limit (KB)</span>
+                  <span className="block text-slate-500 text-[11px] mb-1">{specsLabels.label2}</span>
                   <span className={`font-mono tabular-nums font-extrabold ${toolMeta.accentText}`}>
                     {article.requiredSpecs.fileSize}
                   </span>
                 </div>
                 <div className="p-4">
-                  <span className="block text-slate-500 text-[11px] mb-1">File Format</span>
+                  <span className="block text-slate-500 text-[11px] mb-1">{specsLabels.label3}</span>
                   <span className="font-mono tabular-nums font-bold text-slate-900">
                     {article.requiredSpecs.fileFormat}
                   </span>
                 </div>
                 <div className="p-4">
-                  <span className="block text-slate-500 text-[11px] mb-1">Background Niyam</span>
+                  <span className="block text-slate-500 text-[11px] mb-1">{specsLabels.label4}</span>
                   <span className="font-bold text-slate-900">
                     {article.requiredSpecs.bgColor}
                   </span>
@@ -561,7 +548,7 @@ export default function BlogPostPage({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                {PARAGRAPH_HEADINGS.map((heading, idx) => (
+                {headingsConfig.headings.map((heading, idx) => (
                   <a
                     key={idx}
                     href={`#blog-section-${idx + 1}`}
@@ -574,7 +561,7 @@ export default function BlogPostPage({
                   href="#blog-checklist"
                   className="p-2.5 rounded-lg bg-[#F8FAFC] hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 font-semibold text-slate-700 hover:text-sky-800 transition-colors truncate"
                 >
-                  05. Upload se Pehle Zaroori Verification Checklist
+                  {headingsConfig.checklistTitle}
                 </a>
                 <a
                   href="#blog-faq"
@@ -595,7 +582,7 @@ export default function BlogPostPage({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h2 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
-                        {PARAGRAPH_HEADINGS[idx] || `0${idx + 1}. Vistrit Hinglish Jankari`}
+                        {headingsConfig.headings[idx] || `0${idx + 1}. Vistrit Hinglish Jankari`}
                       </h2>
                       <span className="text-[11px] font-mono text-slate-400 shrink-0">
                         Bhag 0{idx + 1}
@@ -617,7 +604,7 @@ export default function BlogPostPage({
                           {article.ctaText}
                         </h3>
                         <p className="text-xs text-slate-600">
-                          Sahi Aakar: <strong>{article.requiredSpecs.dimensions}</strong> · Size Limit:{' '}
+                          {specsLabels.label1}: <strong>{article.requiredSpecs.dimensions}</strong> · {specsLabels.label2}:{' '}
                           <strong>{article.requiredSpecs.fileSize}</strong> ({article.requiredSpecs.fileFormat})
                         </p>
                       </div>
@@ -643,7 +630,7 @@ export default function BlogPostPage({
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
-                    05. Final Upload se Pehle Zaroori Baatein (Checklist)
+                    {headingsConfig.checklistTitle}
                   </h2>
                 </div>
                 <span className="text-[11px] font-mono text-slate-500">viralclipai.in</span>
@@ -796,19 +783,19 @@ export default function BlogPostPage({
 
                 <div className="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500">
                   <div className="flex items-center justify-between">
-                    <span>File Size Limit</span>
+                    <span>{specsLabels.sidebarLabel1}</span>
                     <span className="font-mono tabular-nums text-slate-900 font-bold">
                       {article.requiredSpecs.fileSize}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>Sahi Dimensions</span>
+                    <span>{specsLabels.sidebarLabel2}</span>
                     <span className="font-mono tabular-nums text-slate-900 font-bold">
                       {article.requiredSpecs.dimensions}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>File Format</span>
+                    <span>{specsLabels.sidebarLabel3}</span>
                     <span className="font-mono tabular-nums text-slate-900 font-bold">
                       {article.requiredSpecs.fileFormat}
                     </span>

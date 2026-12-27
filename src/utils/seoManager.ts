@@ -1,5 +1,6 @@
 import { PageRoute } from '../App';
 import { ToolBlogItem, getBlogBySlug } from '../data/toolBlogs';
+import { getToolBlogFaqs } from '../data/blogConfigHelper';
 import { CREATOR_TOOLS_SEO_DATA, CreatorToolRouteId } from '../data/creatorToolsSeoData';
 import { HOME_FAQS } from '../components/common/HomeFaqSection';
 import { KHATAUNI_FAQS, LAND_CONVERTER_FAQS } from '../land-app/data/landFaqs';
@@ -23,7 +24,7 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     description:
       'Free browser-based Indian utility tools by FastUtility — GST Bill, Corporate Invoice, Marriage Biodata, Resume Maker, Sarkari Age & Photo Resizer, Khatauni Calculator & Creator tools.',
     keywords:
-      'fastutility, gst bill maker online 2027, indian land area converter, khatauni calculator hectare hissa, bigha biswa katha gaj converter, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
+      'fastutility, free marriage biodata maker 2027, gst bill maker online 2027, indian land area converter, khatauni calculator hectare hissa, bigha biswa katha gaj converter, photo resizer 20kb 50kb 2027, signature resizer 10kb 20kb 2027, name date on photo dop maker 2027, upi qr code generator 2027, cash memo maker 2027, age calculator 2027, cv maker 2027, shaadi biodata maker 2027',
     canonicalPath: '/',
     displayPath: 'viralclipai.in',
   },
@@ -127,11 +128,11 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     displayPath: 'viralclipai.in/corporate-invoice-generator',
   },
   biodata: {
-    title: 'Free Shaadi Bio-Data Maker Online PDF 2027 | FastUtility',
+    title: 'Free Marriage Biodata Maker Online – 100% Free Download PDF Format | FastUtility',
     description:
-      'Shadi aur rishte ke liye royal Hindu (Shree Ganeshay Namah), Islamic (Bismillah) aur Modern matrimonial bio-data banayein with Kundali, Gotra & 1-page HD A4 PDF on FastUtility (viralclipai.in) 2027.',
+      'Free online marriage biodata maker for shadi & matrimonial proposals. Create 100% free basic biodata with photo, Kundali, Gotra & family details. Download free high-resolution A4 PDF instantly on FastUtility (viralclipai.in).',
     keywords:
-      'fastutility biodata maker, viralclipai.in shaadi biodata, marriage biodata maker online 2027, shadi biodata format pdf 2027, hindu matrimonial biodata with kundali 2027, islamic nikah biodata format 2027',
+      'free marriage biodata maker, free shadi biodata format download 2027, 100% free marriage biodata pdf, marriage biodata format in hindi free download, free matrimonial biodata maker online, shadi ke liye biodata maker free, hindu marriage biodata with kundali free, islamic nikah biodata format free, fastutility biodata maker, viralclipai.in shaadi biodata',
     canonicalPath: '/marriage-biodata-maker',
     displayPath: 'viralclipai.in/marriage-biodata-maker',
   },
@@ -571,32 +572,14 @@ export function applyPageSeoMeta(
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `${activeBlog.targetExamOrUseCase} ke lye exact file size aur dimension kya hona chahiye?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Official notification ke mutabik ${activeBlog.targetExamOrUseCase} me required dimensions ${activeBlog.requiredSpecs.dimensions} aur file size limit ${activeBlog.requiredSpecs.fileSize} (${activeBlog.requiredSpecs.fileFormat} format) rakhi gayi hai. Background niyam: ${activeBlog.requiredSpecs.bgColor}.`,
-            },
+        mainEntity: getToolBlogFaqs(activeBlog).map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
           },
-          {
-            '@type': 'Question',
-            name: `Kya FastUtility (viralclipai.in${toolPath}) par meri photo ya document server par upload hota hai?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Bilkul nahi. FastUtility 100% browser-native HTML5 Canvas technology par kaam karta hai. Aapki photo, signature ya document aapke mobile/computer browser ke andar hi process hota hai aur kisi external server par save nahi hota.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: `Agar file size ${activeBlog.requiredSpecs.fileSize} se kam ya zyada ho jaye to kya form reject ho sakta hai?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Haan, online recruitment aur official portals par automatic validation laga hota hai. Isliye ${activeBlog.toolName} tool me exact target KB aur dimension preset select karke hi final file download karein.`,
-            },
-          },
-        ],
+        })),
       },
     ]);
     return;
