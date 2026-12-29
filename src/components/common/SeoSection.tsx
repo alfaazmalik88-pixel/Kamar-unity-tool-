@@ -35,7 +35,9 @@ export interface SeoSectionData {
     | 'biodata'
     | 'landConverter'
     | 'khatauni'
-    | 'corporateInvoice';
+    | 'corporateInvoice'
+    | 'docScanner'
+    | 'signaturePng';
   title: string;
   subtitle: string;
   howToSteps: { step: number; title: string; desc: string }[];

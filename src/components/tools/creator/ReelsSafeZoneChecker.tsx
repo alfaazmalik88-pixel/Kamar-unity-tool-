@@ -15,6 +15,7 @@ import { CREATOR_TOOLS_SEO_DATA } from '../../../data/creatorToolsSeoData';
 import CreatorPromoBanner from './CreatorPromoBanner';
 import CreatorFaqSection from './CreatorFaqSection';
 import WhatsAppShareButton from '../../common/WhatsAppShareButton';
+import TrustBadge from '../../common/TrustBadge';
 
 type PlatformKey = 'reels' | 'shorts' | 'tiktok';
 
@@ -476,6 +477,8 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block">
               2. Upload Image or Video Frame
             </span>
+
+            <TrustBadge />
 
             <label
               htmlFor="safezone-file-upload"

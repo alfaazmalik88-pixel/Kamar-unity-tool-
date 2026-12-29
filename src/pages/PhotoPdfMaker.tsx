@@ -15,6 +15,7 @@ import {
 import { jsPDF } from 'jspdf';
 import SeoSection from '../components/common/SeoSection';
 import WhatsAppShareButton from '../components/common/WhatsAppShareButton';
+import TrustBadge from '../components/common/TrustBadge';
 import { PHOTO_PDF_SEO_DATA } from '../data/toolSeoData';
 
 interface PhotoPdfMakerProps {
@@ -558,6 +559,7 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
           </div>
 
           {/* Upload Dropzone */}
+          <TrustBadge />
           <div
             onClick={() => fileInputRef.current?.click()}
             className="bg-white border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-2xl p-6 text-center cursor-pointer transition-colors"

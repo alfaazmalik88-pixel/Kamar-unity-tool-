@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import SeoSection from '../components/common/SeoSection';
 import WhatsAppShareButton from '../components/common/WhatsAppShareButton';
+import TrustBadge from '../components/common/TrustBadge';
 import { CV_SEO_DATA } from '../data/toolSeoData';
 import { exportHighResolutionPdf } from '../utils/pdfExportEngine';
 import {
@@ -2947,6 +2948,7 @@ export default function CvMaker({ onBack }: CvMakerProps) {
           </div>
 
           {/* STEP 2: PERSONAL INFO */}
+          <TrustBadge className="mb-3" />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
             <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <UserCheck className="w-4 h-4 text-emerald-600" />

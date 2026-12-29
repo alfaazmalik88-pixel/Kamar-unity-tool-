@@ -14,7 +14,12 @@
     />
     <meta name="author" content="FastUtility" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0B192C" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ViralClipAI" />
+    <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/png" sizes="256x256" href="/logo-mark.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="shortcut icon" type="image/png" href="/logo-mark.png" />
@@ -95,5 +100,12 @@
   <body class="bg-[#EEF2F6] text-slate-900 antialiased selection:bg-sky-500/20 selection:text-sky-700">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>

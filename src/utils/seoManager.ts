@@ -198,12 +198,75 @@ export const PAGE_META_MAP: Record<PageRoute, PageMetaConfig> = {
     canonicalPath: '/land-blogs',
     displayPath: 'viralclipai.in/land-blogs',
   },
-  blogs: {
-    title: '85 Sarkari Exam, Land, Business & Creator Hinglish Guides 2027 | FastUtility',
+  docScanner: {
+    title: 'Document Scanner to PDF Online Free (No Watermark) | FastUtility',
     description:
-      'FastUtility (viralclipai.in) Knowledge Base 2027: Read 85 unique Hinglish step-by-step guides (5 per tool across all 17 tools) covering Corporate Invoices, Reels Safe Zone, YouTube Thumbnails, Script Timer, IG Captions, Stylish Fonts, UPSC, SSC, Land, Khatauni, GST, CV & Biodata.',
+      'Scan Aadhar, PAN, marksheets & bills using your mobile camera or gallery in your browser. Crop, rotate, apply B&W Scan / Magic Color filters, and export crisp A4 PDFs with 100% privacy.',
     keywords:
-      'fastutility blogs 2027, viralclipai.in blogs 2027, corporate invoice contractor guide, reels safe zone guide, youtube thumbnail size guide, reels script timer guide, instagram caption formatter, bgmi stylish fonts, sarkari exam photo size guide 2027, land area bigha khatauni guide',
+      'document scanner to pdf online, free camscanner alternative browser, scan aadhar card to pdf mobile, b&w document scan filter, a4 pdf scanner no watermark, viralclipai.in scanner',
+    canonicalPath: '/document-scanner-to-pdf',
+    displayPath: 'viralclipai.in/document-scanner-to-pdf',
+  },
+  signaturePng: {
+    title: 'Image to PNG Converter (Plain & Transparent) | FastUtility',
+    description:
+      'Convert any JPG, JPEG, or WebP image to full-quality Plain PNG or Transparent PNG (remove white background) directly in your browser. 100% free, offline, and zero upload.',
+    keywords:
+      'image to png converter, plain png converter, transparent png maker, jpg to png, webp to png, remove white background png, offline png converter, viralclipai.in',
+    canonicalPath: '/signature-transparent-png',
+    displayPath: 'viralclipai.in/signature-transparent-png',
+  },
+  altCamScanner: {
+    title: 'Free CamScanner Alternative Online (No Watermark & No App) | FastUtility',
+    description:
+      'Looking for a safe CamScanner alternative? Scan multi-page documents with B&W Scan & Magic Color filters directly in your browser. Zero watermark, no login, 100% offline privacy.',
+    keywords:
+      'camscanner alternative online free, browser document scanner no watermark, camscanner replacement india, camscanner web free pdf',
+    canonicalPath: '/camscanner-alternative',
+    displayPath: 'viralclipai.in/camscanner-alternative',
+  },
+  altAdobeScan: {
+    title: 'Free Adobe Scan Alternative (No Sign-In & No Cloud Upload) | FastUtility',
+    description:
+      'Scan Aadhar, PAN & certificates to crisp A4 PDF without Adobe login or cloud uploads. 100% client-side HTML5 Canvas document scanner on FastUtility (viralclipai.in).',
+    keywords:
+      'adobe scan alternative online, pdf scanner without login, private document scanner browser, no cloud upload pdf scanner',
+    canonicalPath: '/adobe-scan-alternative',
+    displayPath: 'viralclipai.in/adobe-scan-alternative',
+  },
+  altMsLens: {
+    title: 'Fast Microsoft Lens Alternative in Browser (Zero Storage Needed) | FastUtility',
+    description:
+      'Lightweight browser alternative to Microsoft Lens. Crop, rotate 90°, enhance notes & receipts, and export A4 PDFs or JPG/PNG instantly on any mobile or desktop browser.',
+    keywords:
+      'microsoft lens alternative browser, office lens web alternative, online notes scanner to pdf, lightweight pdf scanner',
+    canonicalPath: '/microsoft-lens-alternative',
+    displayPath: 'viralclipai.in/microsoft-lens-alternative',
+  },
+  altKaagaz: {
+    title: 'Free Kaagaz Scanner Alternative (Unlimited Pages & No Ads) | FastUtility',
+    description:
+      'Indian browser alternative to Kaagaz Scanner app. Scan unlimited pages with mobile camera, reorder thumbnails, adjust brightness/contrast, and download clean A4 PDFs free.',
+    keywords:
+      'kaagaz scanner alternative online, indian document scanner web, free unlimited pdf scanner online, viralclipai scanner',
+    canonicalPath: '/kaagaz-scanner-alternative',
+    displayPath: 'viralclipai.in/kaagaz-scanner-alternative',
+  },
+  altTapScanner: {
+    title: 'TapScanner Alternative Online (No Daily Limit & Clean A4 Export) | FastUtility',
+    description:
+      'Export crisp A4 PDFs and JPG/PNG pages with zero daily scan limits or subscription paywalls. Crop, rotate, and apply B&W Scan or Magic Color filters on FastUtility.',
+    keywords:
+      'tapscanner alternative free, unlimited scan to pdf browser, no daily limit document scanner, free pdf scanner online',
+    canonicalPath: '/tapscanner-alternative',
+    displayPath: 'viralclipai.in/tapscanner-alternative',
+  },
+  blogs: {
+    title: '95+ Sarkari Exam, Document Scanner, Signature PNG & Land Guides | FastUtility',
+    description:
+      'FastUtility (viralclipai.in) Knowledge Base: Read 95+ unique Hinglish step-by-step guides across all 19 tools covering Signature PNG, Document Scanner, Corporate Invoices, Reels Safe Zone, UPSC, SSC, Land, Khatauni, GST, CV & Biodata.',
+    keywords:
+      'fastutility blogs 2027, viralclipai.in blogs 2027, signature transparent png guide, document scanner pdf guide, corporate invoice contractor guide, reels safe zone guide, youtube thumbnail size guide, sarkari exam photo size guide 2027, land area bigha khatauni guide',
     canonicalPath: '/blogs',
     displayPath: 'viralclipai.in/blogs',
   },
@@ -285,6 +348,13 @@ const PATH_TO_ROUTE_MAP: Record<string, PageRoute> = {
   '/khatauni-calculator': 'khatauni',
   '/khatauni': 'khatauni',
   '/land-blogs': 'landBlogs',
+  '/document-scanner-to-pdf': 'docScanner',
+  '/signature-transparent-png': 'signaturePng',
+  '/camscanner-alternative': 'altCamScanner',
+  '/adobe-scan-alternative': 'altAdobeScan',
+  '/microsoft-lens-alternative': 'altMsLens',
+  '/kaagaz-scanner-alternative': 'altKaagaz',
+  '/tapscanner-alternative': 'altTapScanner',
   '/blogs': 'blogs',
   '/about': 'about',
   '/contact': 'contact',
@@ -499,8 +569,8 @@ export function applyPageSeoMeta(
   deduplicateHeadMetaTags();
 
   if (activeBlog) {
-    const blogTitle = `${activeBlog.title} | FastUtility`;
-    const blogDesc = activeBlog.excerpt;
+    const blogTitle = activeBlog.metaTitle || `${activeBlog.title} | FastUtility`;
+    const blogDesc = activeBlog.metaDescription || activeBlog.excerpt;
     const blogKeywords = `fastutility 2027, viralclipai.in, ${activeBlog.targetExamOrUseCase} 2027, ${activeBlog.category}, ${activeBlog.toolName}, ${activeBlog.requiredSpecs.dimensions}, ${activeBlog.requiredSpecs.fileSize}`;
     const canonicalUrl = `${PRIMARY_ORIGIN}/blog/${activeBlog.slug}`;
     const toolPath = PAGE_META_MAP[activeBlog.toolId]?.canonicalPath || '/';
@@ -525,7 +595,7 @@ export function applyPageSeoMeta(
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: activeBlog.title,
-        description: activeBlog.excerpt,
+        description: blogDesc,
         datePublished: activeBlog.date,
         author: {
           '@type': 'Organization',
@@ -552,7 +622,7 @@ export function applyPageSeoMeta(
           {
             '@type': 'ListItem',
             position: 2,
-            name: '85 Hinglish Guides',
+            name: 'All Hinglish Guides',
             item: `${PRIMARY_ORIGIN}/blogs`,
           },
           {

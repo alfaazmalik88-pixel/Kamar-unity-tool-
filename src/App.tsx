@@ -28,6 +28,8 @@ import {
   Compass,
   Calculator,
   FileSpreadsheet,
+  ScanLine,
+  PenTool,
 } from 'lucide-react';
 
 // Core Functional Tools
@@ -58,6 +60,8 @@ import ReelsScriptTimer from './components/tools/creator/ReelsScriptTimer';
 import InstagramCaptionFormatter from './components/tools/creator/InstagramCaptionFormatter';
 import StylishFontGenerator from './components/tools/creator/StylishFontGenerator';
 import CorporateInvoiceTracker from './components/tools/CorporateInvoiceTracker';
+import DocumentScannerToPdf from './pages/DocumentScannerToPdf';
+import SignatureTransparentPng from './pages/SignatureTransparentPng';
 import LandApp from './land-app/LandApp';
 import {
   applyPageSeoMeta,
@@ -65,7 +69,7 @@ import {
   parseCurrentUrlRoute,
   syncBrowserUrl,
 } from './utils/seoManager';
-import { ALL_BLOG_LIST, getBlogBySlug } from './data/toolBlogs';
+import { ALL_BLOG_LIST, ALL_TOOL_BLOGS, getBlogBySlug } from './data/toolBlogs';
 
 export type PageRoute =
   | 'home'
@@ -89,6 +93,13 @@ export type PageRoute =
   | 'landConverter'
   | 'khatauni'
   | 'landBlogs'
+  | 'docScanner'
+  | 'signaturePng'
+  | 'altCamScanner'
+  | 'altAdobeScan'
+  | 'altMsLens'
+  | 'altKaagaz'
+  | 'altTapScanner'
   | 'blogs'
   | 'blogPost'
   | 'about'
@@ -106,6 +117,11 @@ export interface ToolCardDef {
     | 'gstCalculator'
     | 'gstKhataBook'
     | 'landBlogs'
+    | 'altCamScanner'
+    | 'altAdobeScan'
+    | 'altMsLens'
+    | 'altKaagaz'
+    | 'altTapScanner'
     | 'blogs'
     | 'blogPost'
     | 'about'
@@ -456,6 +472,44 @@ export const ALL_10_TOOLS: ToolCardDef[] = [
     tagline: 'Strict A4 corporate invoice for contractors, plumbers & electricians with saved company profile and payment tracker.',
     features: ['Auto-Saved Company Profile', 'Labour & Material Line Items', 'Payment History & Balance Due', 'A4 PDF Print & WhatsApp Summary'],
   },
+  {
+    id: 'docScanner',
+    index: '18',
+    name: 'Document Scanner to PDF',
+    shortName: 'Document Scanner',
+    urlSlug: 'viralclipai.in/document-scanner-to-pdf',
+    categoryGroup: 'exam',
+    categoryLabel: 'PDF Document Tool',
+    badge: '100% Free',
+    priceTag: 'free',
+    specSummary: 'Camera Scan · B&W & Magic Color · A4 PDF',
+    icon: ScanLine,
+    topBarColor: 'bg-sky-600',
+    iconBoxStyle: 'bg-sky-50 text-sky-600 border-sky-200 group-hover:bg-sky-600 group-hover:text-white',
+    btnStyle: 'bg-sky-600 hover:bg-sky-700 text-white',
+    accentText: 'text-sky-700',
+    tagline: '100% private CamScanner alternative in browser—scan Aadhar, PAN & notes with crop, B&W filter & A4 PDF export.',
+    features: ['Mobile Camera & Multi-Page', 'Interactive Crop & 90° Rotate', 'Magic Color & B&W Scan Filters', 'A4 PDF + Individual JPG/PNG'],
+  },
+  {
+    id: 'signaturePng',
+    index: '19',
+    name: 'Image to PNG Converter (Plain & Transparent)',
+    shortName: 'Image to PNG',
+    urlSlug: 'viralclipai.in/signature-transparent-png',
+    categoryGroup: 'exam',
+    categoryLabel: 'PDF Document Tool',
+    badge: '100% Free',
+    priceTag: 'free',
+    specSummary: 'Plain PNG · Transparent PNG · Offline',
+    icon: PenTool,
+    topBarColor: 'bg-blue-600',
+    iconBoxStyle: 'bg-blue-50 text-blue-600 border-blue-200 group-hover:bg-blue-600 group-hover:text-white',
+    btnStyle: 'bg-blue-600 hover:bg-blue-700 text-white',
+    accentText: 'text-blue-700',
+    tagline: 'Convert JPG, JPEG & WebP images to Plain PNG (full quality) or Transparent PNG (remove white background) offline.',
+    features: ['Plain PNG (Original Background)', 'Transparent PNG (White BG Remover)', 'Threshold & Color Options', '100% Offline Browser Canvas'],
+  },
 ];
 
 export default function App() {
@@ -491,9 +545,18 @@ export default function App() {
       const blogObj = getBlogBySlug(activeBlogSlug) || ALL_BLOG_LIST[0];
       applyPageSeoMeta('blogPost', blogObj);
       syncBrowserUrl('blogPost', blogObj.slug);
-    } else if (activePage === 'gstCalculator') {
-      // SEOMetadata inside gst-app injects category-specific Calculator meta; sync URL here
-      syncBrowserUrl('gstCalculator', null);
+    } else if (
+      activePage === 'gstCalculator' ||
+      activePage === 'docScanner' ||
+      activePage === 'signaturePng' ||
+      activePage === 'altCamScanner' ||
+      activePage === 'altAdobeScan' ||
+      activePage === 'altMsLens' ||
+      activePage === 'altKaagaz' ||
+      activePage === 'altTapScanner'
+    ) {
+      // Child page injects its own richer FAQ/category SEO meta; sync URL cleanly here
+      syncBrowserUrl(activePage, null);
     } else {
       applyPageSeoMeta(activePage, null);
       syncBrowserUrl(activePage, null);
@@ -564,11 +627,18 @@ export default function App() {
     setActivePage('blogs');
   };
 
-  const currentToolDef = ALL_10_TOOLS.find(
-    (t) =>
-      t.id ===
-      (activePage === 'gstCalculator' || activePage === 'gstKhataBook' ? 'gst' : activePage)
-  );
+  const resolvedToolId =
+    activePage === 'gstCalculator' || activePage === 'gstKhataBook'
+      ? 'gst'
+      : activePage === 'altCamScanner' ||
+        activePage === 'altAdobeScan' ||
+        activePage === 'altMsLens' ||
+        activePage === 'altKaagaz' ||
+        activePage === 'altTapScanner'
+      ? 'docScanner'
+      : activePage;
+
+  const currentToolDef = ALL_10_TOOLS.find((t) => t.id === resolvedToolId);
 
   // Filtered tools on home screen
   const filteredHomeTools = ALL_10_TOOLS.filter((tool) => {
@@ -589,15 +659,15 @@ export default function App() {
 
   // Curated 9 Featured Standalone Blog Pages for Home Page preview (1 per tool)
   const featuredHomeGuides = [
-    ALL_BLOG_LIST[0], // Resizer
-    ALL_BLOG_LIST[5], // DOP
-    ALL_BLOG_LIST[10], // QR
-    ALL_BLOG_LIST[15], // Cash Memo
-    ALL_BLOG_LIST[20], // Age
-    ALL_BLOG_LIST[25], // Photo PDF
-    ALL_BLOG_LIST[30], // CV
-    ALL_BLOG_LIST[35], // GST
-    ALL_BLOG_LIST[40], // Biodata
+    ALL_TOOL_BLOGS.resizer[0],
+    ALL_TOOL_BLOGS.dop[0],
+    ALL_TOOL_BLOGS.qr[0],
+    ALL_TOOL_BLOGS.cashmemo[0],
+    ALL_TOOL_BLOGS.age[0],
+    ALL_TOOL_BLOGS.photopdf[0],
+    ALL_TOOL_BLOGS.cv[0],
+    ALL_TOOL_BLOGS.gst[0],
+    ALL_TOOL_BLOGS.biodata[0],
   ].filter(Boolean);
 
   return (
@@ -911,7 +981,7 @@ export default function App() {
                           : 'bg-[#162B48] text-slate-300 border border-slate-700 hover:border-sky-400 hover:text-white'
                       }`}
                     >
-                      Sarkari Exam &amp; PDF (4)
+                      Sarkari Exam &amp; PDF (6)
                     </button>
                     <button
                       onClick={() => setActiveHomeCategory('business')}
@@ -1256,6 +1326,33 @@ export default function App() {
         {activePage === 'corporateInvoice' && (
           <CorporateInvoiceTracker onNavigate={(page) => setActivePage(page)} />
         )}
+        {(activePage === 'docScanner' ||
+          activePage === 'altCamScanner' ||
+          activePage === 'altAdobeScan' ||
+          activePage === 'altMsLens' ||
+          activePage === 'altKaagaz' ||
+          activePage === 'altTapScanner') && (
+          <DocumentScannerToPdf
+            onBack={() => setActivePage('home')}
+            onNavigate={(page) => setActivePage(page)}
+            alternativeFocus={
+              activePage === 'altCamScanner'
+                ? 'camscanner'
+                : activePage === 'altAdobeScan'
+                ? 'adobe-scan'
+                : activePage === 'altMsLens'
+                ? 'microsoft-lens'
+                : activePage === 'altKaagaz'
+                ? 'kaagaz'
+                : activePage === 'altTapScanner'
+                ? 'tapscanner'
+                : null
+            }
+          />
+        )}
+        {activePage === 'signaturePng' && (
+          <SignatureTransparentPng onBack={() => setActivePage('home')} />
+        )}
         {activePage === 'biodata' && <ShaadiBiodata onBack={() => setActivePage('home')} />}
 
         {/* 5. CREATOR & SOCIAL MEDIA TOOLS (100% CLIENT-SIDE) */}
@@ -1451,6 +1548,22 @@ export default function App() {
                     className="hover:text-sky-400 transition-colors cursor-pointer"
                   >
                     Photo Book A4 PDF Maker
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setActivePage('docScanner')}
+                    className="hover:text-sky-400 transition-colors cursor-pointer text-left"
+                  >
+                    Document Scanner to PDF (Free)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setActivePage('signaturePng')}
+                    className="hover:text-sky-400 transition-colors cursor-pointer text-left"
+                  >
+                    Image to PNG Converter (Free)
                   </button>
                 </li>
               </ul>

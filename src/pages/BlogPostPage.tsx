@@ -29,6 +29,8 @@ import {
   Compass,
   Calculator,
   FileSpreadsheet,
+  ScanLine,
+  PenTool,
 } from 'lucide-react';
 import {
   ALL_BLOG_LIST,
@@ -43,7 +45,7 @@ import {
 } from '../data/blogConfigHelper';
 import { PageRoute } from '../App';
 import AdSlot from '../components/common/AdSlot';
-import { applyPageSeoMeta, PRIMARY_ORIGIN } from '../utils/seoManager';
+import { applyPageSeoMeta, PAGE_META_MAP, PRIMARY_ORIGIN } from '../utils/seoManager';
 
 interface BlogPostPageProps {
   slug: string;
@@ -74,6 +76,8 @@ const TOOL_ICONS: Record<
   landConverter: Compass,
   khatauni: Calculator,
   corporateInvoice: FileSpreadsheet,
+  docScanner: ScanLine,
+  signaturePng: PenTool,
 };
 
 export const BLOG_TOOL_THEMES: Record<
@@ -277,6 +281,28 @@ export const BLOG_TOOL_THEMES: Record<
     iconBox: 'bg-slate-100 text-slate-900 border-slate-300',
     badgeBg: 'bg-slate-500/20 text-slate-200 border-slate-500/30',
   },
+  docScanner: {
+    name: 'Document Scanner to PDF',
+    shortName: 'Document Scanner',
+    spec: 'CamScanner Alt · A4 PDF',
+    path: 'viralclipai.in/document-scanner-to-pdf',
+    topBar: 'bg-sky-600',
+    btnStyle: 'bg-sky-600 hover:bg-sky-700 text-white',
+    accentText: 'text-sky-700',
+    iconBox: 'bg-sky-50 text-sky-600 border-sky-200',
+    badgeBg: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+  },
+  signaturePng: {
+    name: 'Signature Transparent PNG Maker',
+    shortName: 'Signature PNG',
+    spec: 'No AI · Alpha PNG',
+    path: 'viralclipai.in/signature-transparent-png',
+    topBar: 'bg-blue-600',
+    btnStyle: 'bg-blue-600 hover:bg-blue-700 text-white',
+    accentText: 'text-blue-700',
+    iconBox: 'bg-blue-50 text-blue-600 border-blue-200',
+    badgeBg: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+  },
 };
 
 export default function BlogPostPage({
@@ -312,6 +338,7 @@ export default function BlogPostPage({
 
   const canonicalFullUrl = `${PRIMARY_ORIGIN}/blog/${article.slug}`;
   const displayUrlPath = `viralclipai.in/blog/${article.slug}`;
+  const toolCanonicalPath = PAGE_META_MAP[article.toolId]?.canonicalPath || '/';
 
   // Category-specific headings, specification table labels, and verified Hinglish FAQs
   const headingsConfig = getToolParagraphHeadings(article.toolId, article);
@@ -574,51 +601,212 @@ export default function BlogPostPage({
 
             {/* 3. Long-Form Editorial Sections */}
             <div className="rounded-xl bg-white border border-slate-200/90 shadow-xs p-6 sm:p-9 space-y-8">
-              {article.fullContent.map((paragraph, idx) => (
-                <React.Fragment key={idx}>
-                  <section
-                    id={`blog-section-${idx + 1}`}
-                    className={idx > 0 ? 'pt-7 border-t border-slate-100 space-y-3' : 'space-y-3'}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
-                        {headingsConfig.headings[idx] || `0${idx + 1}. Vistrit Hinglish Jankari`}
-                      </h2>
-                      <span className="text-[11px] font-mono text-slate-400 shrink-0">
-                        Bhag 0{idx + 1}
-                      </span>
-                    </div>
-                    <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                      {paragraph}
-                    </p>
-                  </section>
+              {article.intro && (
+                <div className="rounded-xl bg-sky-50/70 border border-sky-200/80 p-4 sm:p-5 text-sm sm:text-[15px] text-slate-800 leading-relaxed font-medium">
+                  {article.intro}
+                </div>
+              )}
 
-                  {/* Mid-Article High-CTR Tool Launch Box after Section 2 */}
-                  {idx === 1 && (
-                    <div className="my-6 rounded-xl bg-[#F8FAFC] border-2 border-dashed border-sky-300 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      <div className="space-y-1">
-                        <span className={`text-[11px] font-mono font-extrabold uppercase ${toolMeta.accentText}`}>
-                          Direct Online Tool · {toolMeta.path}
-                        </span>
-                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                          {article.ctaText}
-                        </h3>
-                        <p className="text-xs text-slate-600">
-                          {specsLabels.label1}: <strong>{article.requiredSpecs.dimensions}</strong> · {specsLabels.label2}:{' '}
-                          <strong>{article.requiredSpecs.fileSize}</strong> ({article.requiredSpecs.fileFormat})
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => onNavigateToTool(article.toolId)}
-                        className={`px-5 py-2.5 rounded-lg font-bold text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs ${toolMeta.btnStyle}`}
+              {article.richSections && article.richSections.length > 0
+                ? article.richSections.map((sec, idx) => (
+                    <React.Fragment key={idx}>
+                      <section
+                        id={`blog-section-${idx + 1}`}
+                        className={
+                          idx > 0 || article.intro
+                            ? 'pt-7 border-t border-slate-100 space-y-4'
+                            : 'space-y-4'
+                        }
                       >
-                        <span>{toolMeta.shortName} Open Karein</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
+                        <div className="flex items-center justify-between gap-2">
+                          <h2 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                            {sec.heading}
+                          </h2>
+                          <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                            Bhag 0{idx + 1}
+                          </span>
+                        </div>
+
+                        <div className="space-y-3">
+                          {sec.paragraphs.map((p, pIdx) => (
+                            <p
+                              key={pIdx}
+                              className="text-sm sm:text-[15px] text-slate-700 leading-relaxed"
+                            >
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+
+                        {sec.inlineLink && (
+                          <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed bg-[#F8FAFC] border border-slate-200/80 rounded-lg px-4 py-3">
+                            {sec.inlineLink.prefixText}{' '}
+                            <a
+                              href={sec.inlineLink.href}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                onNavigateToTool(sec.inlineLink!.toolId);
+                              }}
+                              className="font-bold text-sky-700 hover:text-sky-900 underline underline-offset-2"
+                            >
+                              {sec.inlineLink.linkText}
+                            </a>{' '}
+                            {sec.inlineLink.suffixText}
+                          </p>
+                        )}
+
+                        {sec.bullets && sec.bullets.length > 0 && (
+                          <ul className="space-y-2 pt-1 pl-1">
+                            {sec.bullets.map((bullet, bIdx) => (
+                              <li
+                                key={bIdx}
+                                className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
+                              >
+                                <span
+                                  className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${toolMeta.topBar}`}
+                                />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {sec.table && (
+                          <div className="overflow-x-auto rounded-xl border border-slate-200 mt-3">
+                            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                              <thead>
+                                <tr className="bg-[#0B192C] text-white">
+                                  {sec.table.headers.map((header, hIdx) => (
+                                    <th
+                                      key={hIdx}
+                                      className="px-3.5 py-2.5 font-bold whitespace-nowrap border-b border-slate-700"
+                                    >
+                                      {header}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-200 bg-white">
+                                {sec.table.rows.map((row, rIdx) => (
+                                  <tr
+                                    key={rIdx}
+                                    className={rIdx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}
+                                  >
+                                    {row.map((cell, cIdx) => (
+                                      <td
+                                        key={cIdx}
+                                        className={`px-3.5 py-2.5 ${
+                                          cIdx === 0
+                                            ? 'font-bold text-slate-900'
+                                            : 'text-slate-700'
+                                        }`}
+                                      >
+                                        {cell}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </section>
+
+                      {/* Mid-Article High-CTR Tool Launch Box after Section 2 */}
+                      {idx === 1 && (
+                        <div className="my-6 rounded-xl bg-[#F8FAFC] border-2 border-dashed border-sky-300 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                          <div className="space-y-1">
+                            <span
+                              className={`text-[11px] font-mono font-extrabold uppercase ${toolMeta.accentText}`}
+                            >
+                              Direct Online Tool · {toolMeta.path}
+                            </span>
+                            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                              {article.ctaText}
+                            </h3>
+                            <p className="text-xs text-slate-600">
+                              {specsLabels.label1}:{' '}
+                              <strong>{article.requiredSpecs.dimensions}</strong> ·{' '}
+                              {specsLabels.label2}:{' '}
+                              <strong>{article.requiredSpecs.fileSize}</strong> (
+                              {article.requiredSpecs.fileFormat})
+                            </p>
+                          </div>
+                          <a
+                            href={toolCanonicalPath}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigateToTool(article.toolId);
+                            }}
+                            className={`px-5 py-2.5 rounded-lg font-bold text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs ${toolMeta.btnStyle}`}
+                          >
+                            <span>{toolMeta.shortName} Open Karein</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      )}
+                    </React.Fragment>
+                  ))
+                : article.fullContent.map((paragraph, idx) => (
+                    <React.Fragment key={idx}>
+                      <section
+                        id={`blog-section-${idx + 1}`}
+                        className={idx > 0 ? 'pt-7 border-t border-slate-100 space-y-3' : 'space-y-3'}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <h2 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                            {headingsConfig.headings[idx] || `0${idx + 1}. Vistrit Hinglish Jankari`}
+                          </h2>
+                          <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                            Bhag 0{idx + 1}
+                          </span>
+                        </div>
+                        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                          {paragraph}
+                        </p>
+                      </section>
+
+                      {/* Mid-Article High-CTR Tool Launch Box after Section 2 */}
+                      {idx === 1 && (
+                        <div className="my-6 rounded-xl bg-[#F8FAFC] border-2 border-dashed border-sky-300 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                          <div className="space-y-1">
+                            <span className={`text-[11px] font-mono font-extrabold uppercase ${toolMeta.accentText}`}>
+                              Direct Online Tool · {toolMeta.path}
+                            </span>
+                            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                              {article.ctaText}
+                            </h3>
+                            <p className="text-xs text-slate-600">
+                              {specsLabels.label1}: <strong>{article.requiredSpecs.dimensions}</strong> · {specsLabels.label2}:{' '}
+                              <strong>{article.requiredSpecs.fileSize}</strong> ({article.requiredSpecs.fileFormat})
+                            </p>
+                          </div>
+                          <a
+                            href={toolCanonicalPath}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigateToTool(article.toolId);
+                            }}
+                            className={`px-5 py-2.5 rounded-lg font-bold text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs ${toolMeta.btnStyle}`}
+                          >
+                            <span>{toolMeta.shortName} Open Karein</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      )}
+                    </React.Fragment>
+                  ))}
+
+              {article.quickTakeawayBox && (
+                <div className="rounded-xl bg-amber-50/90 border border-amber-200 p-4 sm:p-5 space-y-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800 block">
+                    Quick Key Takeaway
+                  </span>
+                  <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                    {article.quickTakeawayBox}
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* 4. Mandatory Verification Checklist */}
@@ -704,13 +892,17 @@ export default function BlogPostPage({
                 <p className="text-xs text-slate-300">{article.ctaSubtext}</p>
               </div>
 
-              <button
-                onClick={() => onNavigateToTool(article.toolId)}
+              <a
+                href={toolCanonicalPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateToTool(article.toolId);
+                }}
                 className="w-full sm:w-auto px-5 py-3 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer whitespace-nowrap shadow-sm"
               >
                 <span>{article.toolName} Abhi Chalayein</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
 
             {/* 7. Previous & Next Standalone Blog Page Navigation */}
@@ -816,10 +1008,10 @@ export default function BlogPostPage({
             <div className="rounded-xl bg-white border border-slate-200/90 shadow-xs p-5 space-y-3.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                  {toolMeta.shortName} ke Sabhi 5 Hinglish Blogs
+                  {toolMeta.shortName} ke Sabhi {sameToolBlogs.length} Hinglish Blogs
                 </h3>
                 <span className={`text-[11px] font-mono font-bold ${toolMeta.accentText}`}>
-                  5 Blogs
+                  {sameToolBlogs.length} Blogs
                 </span>
               </div>
 

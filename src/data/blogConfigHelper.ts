@@ -20,6 +20,12 @@ export function getToolParagraphHeadings(
   toolId: ToolBlogItem['toolId'],
   article?: ToolBlogItem
 ): ToolHeadingsConfig {
+  if (article?.headings && article.headings.length === 4) {
+    return {
+      headings: article.headings,
+      checklistTitle: article.checklistTitle || '05. Final Verification Checklist',
+    };
+  }
   switch (toolId) {
     case 'cv':
       return {
@@ -129,6 +135,28 @@ export function getToolParagraphHeadings(
           '04. Sequence Arrangement, B&W Printing aur Digital Submission Tips',
         ],
         checklistTitle: '05. Photo PDF Download aur Submit Karne se Pehle Checklist',
+      };
+
+    case 'docScanner':
+      return {
+        headings: [
+          '01. Mobile Browser Document Scanning & KYC Formatting Rules',
+          '02. Scan Blurry, Teda ya Shadow-Heavy Hone ke Mukhya Karan',
+          '03. FastUtility Document Scanner se Crop, Filter aur A4 PDF Banane ka Tarika',
+          '04. Multi-Page Export, Custom Margins aur Offline Browser Privacy Tips',
+        ],
+        checklistTitle: '05. Scanned A4 PDF Download Karne se Pehle Final Checklist',
+      };
+
+    case 'signaturePng':
+      return {
+        headings: [
+          '01. Plain Paper Signature & Stamp Transparency Rules',
+          '02. Grey Shadow, Faint Ink aur White Box Issues ke Mukhya Karan',
+          '03. FastUtility Threshold Slider se Clean Transparent PNG Banane ka Tarika',
+          '04. PDF Invoice, Word Document aur Offline Privacy Tips',
+        ],
+        checklistTitle: '05. Transparent PNG Download Karne se Pehle Final Checklist',
       };
 
     case 'reelsSafeZone':
@@ -346,6 +374,30 @@ export function getToolSpecsLabels(toolId: ToolBlogItem['toolId']): ToolSpecsLab
         sidebarLabel3: 'File Format',
       };
 
+    case 'docScanner':
+      return {
+        tableTitle: 'Document Scanner & A4 PDF Specifications — FastUtility',
+        label1: 'Page Standard',
+        label2: 'Scanning Engine',
+        label3: 'Export Format',
+        label4: 'Filter & Privacy Mode',
+        sidebarLabel1: 'Scanning Engine',
+        sidebarLabel2: 'Page Standard',
+        sidebarLabel3: 'Export Format',
+      };
+
+    case 'signaturePng':
+      return {
+        tableTitle: 'Signature Transparent PNG Specifications — FastUtility',
+        label1: 'Resolution Standard',
+        label2: 'Processing Engine',
+        label3: 'Output Format',
+        label4: 'Transparency Mode',
+        sidebarLabel1: 'Processing Engine',
+        sidebarLabel2: 'Resolution Standard',
+        sidebarLabel3: 'Output Format',
+      };
+
     case 'reelsSafeZone':
       return {
         tableTitle: 'Short-Form Video Safe Zone Specifications — FastUtility',
@@ -421,6 +473,9 @@ export function getToolSpecsLabels(toolId: ToolBlogItem['toolId']): ToolSpecsLab
 }
 
 export function getToolBlogFaqs(article: ToolBlogItem): { q: string; a: string }[] {
+  if (article.faqs && article.faqs.length > 0) {
+    return article.faqs;
+  }
   switch (article.toolId) {
     case 'cv':
       return [
@@ -582,6 +637,38 @@ export function getToolBlogFaqs(article: ToolBlogItem): { q: string; a: string }
         },
       ];
 
+    case 'docScanner':
+      return [
+        {
+          q: 'Kya Document Scanner to PDF bina kisi backend upload ke 100% safe chalta hai?',
+          a: 'Haan, 100% safe. Aadhar, PAN, marksheet ya kisi bhi bill ki image sirf aapke device ke browser me HTML5 Canvas aur jsPDF ke through process hoti hai — kuch bhi server par nahi bheja jata.',
+        },
+        {
+          q: 'CamScanner jaisa crisp scan pane ke liye kaun sa filter chunein?',
+          a: 'Handwritten notes, invoices aur black-and-white forms ke liye "B&W Scan" chunein. Coloured ID cards, stamps aur marksheets ke liye "Magic Color" best output deta hai.',
+        },
+        {
+          q: 'Kya mobile camera se seedha multiple pages scan kar sakte hain?',
+          a: 'Haan. "Open Mobile Camera" se page 1 scan karne ke baad "Add Page" button se aur pages capture karke unhe reorder kar sakte hain aur ek combined A4 PDF download kar sakte hain.',
+        },
+      ];
+
+    case 'signaturePng':
+      return [
+        {
+          q: 'Kya mera signature ya stamp kisi cloud server par upload hota hai?',
+          a: 'Nahi, bilkul nahi. Pure HTML5 Canvas pixel brightness threshold aapke apne browser me offline chalta hai — kuch bhi upload ya save nahi hota.',
+        },
+        {
+          q: 'PDF bill ya Word document par lagane ke liye kaun sa ink color best hai?',
+          a: 'Legal forms aur digital PDFs ke liye "Blue Ink", B&W print invoices ke liye "Pure Black", aur color company stamps ke liye "Original" mode chunein.',
+        },
+        {
+          q: 'Background Sensitivity / Threshold slider kaise adjust karein?',
+          a: 'Grey shadow ya dark paper hatane ke liye slider ko 155–185 par kam karein. Halki pen strokes bachane ke liye 210–235 par badhayein.',
+        },
+      ];
+
     case 'reelsSafeZone':
       return [
         {
@@ -722,6 +809,10 @@ export function getDefaultBg(toolId: ToolBlogItem['toolId']): string {
       return 'High Contrast Scan-Optimized Theme';
     case 'photopdf':
       return 'Print-Ready A4 Booklet Layout';
+    case 'docScanner':
+      return 'Pure White Scan · 100% Browser Privacy';
+    case 'signaturePng':
+      return 'Alpha Transparent PNG · Zero Upload';
     case 'reelsSafeZone':
       return '9:16 Full Screen (1080x1920) Margins';
     case 'ytThumbnail':
@@ -792,6 +883,18 @@ export function getToolTailoredParagraphs(
       return [
         `FastUtility ke ${toolName} me multiple photos aur bills ko upload karke drag-and-drop se sequence set karein aur cover title ke sath clean A4 booklet banayein.`,
         `Black & White contrast filter se document slips ko high-contrast banayein taaki print shop par laser paper par har slip bilkul saaf aur readable print ho.`,
+      ];
+
+    case 'docScanner':
+      return [
+        `FastUtility ke ${toolName} me aap mobile camera ya gallery se documents load karke corner handles se exact crop kar sakte hain, 90° rotate kar sakte hain, aur Magic Color ya B&W Scan filter apply kar sakte hain.`,
+        `Brightness aur contrast sliders se fine-tune karne ke baad zero-watermark A4 PDF (Portrait/Landscape aur None/5mm/10mm margin ke sath) ya individual JPG/PNG turant download karein — bina kisi server upload ke.`,
+      ];
+
+    case 'signaturePng':
+      return [
+        `FastUtility ke ${toolName} me aap plain white paper par kiye signature ya office stamp ki photo select karke pure HTML5 Canvas threshold slider se background smoothly transparent kar sakte hain.`,
+        `Original, Pure Black ya Blue Ink mode chunein, Before / After checkerboard preview par clarity check karein, aur instant zero-watermark Transparent PNG download karein — bina kisi AI ya server upload ke.`,
       ];
 
     case 'reelsSafeZone':

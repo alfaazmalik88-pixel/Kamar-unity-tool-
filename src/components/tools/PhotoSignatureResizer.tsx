@@ -17,6 +17,7 @@ import {
 import SeoSection, { SeoSectionData } from '../common/SeoSection';
 import AdSlot from '../common/AdSlot';
 import WhatsAppShareButton from '../common/WhatsAppShareButton';
+import TrustBadge from '../common/TrustBadge';
 import { PageRoute } from '../../App';
 
 const SEO_DATA: SeoSectionData = {
@@ -484,8 +485,9 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                   <span>Click &amp; drag inside frame to reposition • Scroll zoom slider below</span>
                 </p>
 
-                {/* Upload Action Button */}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                {/* Trust Badge & Upload Action Button */}
+                <TrustBadge className="mt-4 w-full max-w-md" />
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}

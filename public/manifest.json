@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "ViralClipAI Fast Utility",
+  "short_name": "ViralClipAI",
+  "description": "Free offline-ready Indian utility tools — Document Scanner, Signature Transparent PNG, Photo Resizer, GST Bill, Biodata & more.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/logo-mark.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

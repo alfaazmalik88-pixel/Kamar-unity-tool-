@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import SeoSection from '../components/common/SeoSection';
 import WhatsAppShareButton from '../components/common/WhatsAppShareButton';
+import TrustBadge from '../components/common/TrustBadge';
 import { BIODATA_SEO_DATA } from '../data/toolSeoData';
 import { exportHighResolutionPdf } from '../utils/pdfExportEngine';
 import {
@@ -3199,6 +3200,7 @@ export default function ShaadiBiodata({ onBack }: ShaadiBiodataProps) {
             boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
           }}
         >
+          <TrustBadge className="mb-3" />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: '#991b1b', textTransform: 'uppercase' }}>
               1. Personal Details
