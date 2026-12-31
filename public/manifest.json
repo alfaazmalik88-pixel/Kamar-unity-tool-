@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "ViralClipAI Fast Utility",
-  "short_name": "ViralClipAI",
+  "name": "FastUtility",
+  "short_name": "FastUtility",
   "description": "Free offline-ready Indian utility tools — Document Scanner, Signature Transparent PNG, Photo Resizer, GST Bill, Biodata & more.",
   "start_url": "/",
   "scope": "/",

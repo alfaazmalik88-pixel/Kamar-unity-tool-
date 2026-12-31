@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viralclipai-fastutility-v1';
+const CACHE_NAME = 'fastutility-v1';
 const CORE_SHELL_ASSETS = [
   '/',
   '/index.html',

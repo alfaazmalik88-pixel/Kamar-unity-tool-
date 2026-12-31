@@ -1,6 +1,6 @@
 {
-  "name": "Utility Hub — Age, GST & CV Tools",
-  "description": "Multi-page utility hub featuring an Age Calculator, GST Calculator, and Professional CV Maker.",
+  "name": "FastUtility – Free Online Exam, Business & Creator Tools",
+  "description": "Free browser-based Indian utility tools by FastUtility — GST Bill, Corporate Invoice, Marriage Biodata, Resume Maker, Sarkari Age & Photo Resizer, Khatauni Calculator & Creator tools.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
