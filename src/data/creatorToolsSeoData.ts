@@ -28,9 +28,9 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     id: 'reelsSafeZone',
     canonicalPath: '/tools/reels-safe-zone-checker',
     displayPath: 'viralclipai.in/tools/reels-safe-zone-checker',
-    title: 'Reels, Shorts & TikTok Safe-Zone Checker (9:16 Overlay) | FastUtility',
+    title: 'Reels & Shorts Safe-Zone Checker (9:16) | FastUtility',
     description:
-      'Free online Instagram Reels, YouTube Shorts, and TikTok Safe-Zone Checker. Upload a 9:16 image or video frame to preview red UI danger zones, verify text margins, and download a Safe-Zone PNG overlay.',
+      'Free Reels, Shorts & TikTok 9:16 Safe-Zone Checker. Upload a frame or video to preview UI danger zones and download a Safe-Zone PNG overlay.',
     keywords:
       'reels safe zone checker, instagram reels safe zone template 2027, youtube shorts safe zone overlay, tiktok safe area checker, 9:16 vertical video safe margins, viralclipai.in creator tools',
     h1: 'Instagram Reels, YouTube Shorts & TikTok Safe-Zone Checker',
@@ -69,9 +69,9 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     id: 'ytThumbnail',
     canonicalPath: '/tools/youtube-thumbnail-downloader',
     displayPath: 'viralclipai.in/tools/youtube-thumbnail-downloader',
-    title: 'YouTube HD Thumbnail Downloader (1280×720 MaxRes & Shorts) | FastUtility',
+    title: 'YouTube HD Thumbnail Downloader (1280×720) | FastUtility',
     description:
-      'Download any YouTube video or YouTube Shorts thumbnail in Max Resolution HD (1280×720), Standard (640×480), and High Quality (480×360). Free, instant 1-click JPG downloader with automatic fallback.',
+      'Download YouTube video & Shorts thumbnails in HD (1280×720), Standard (640×480) & HQ (480×360). Free 1-click JPG saver with auto fallback.',
     keywords:
       'youtube thumbnail downloader, download youtube thumbnail hd 1280x720, youtube shorts thumbnail extractor, maxresdefault jpg downloader, youtube cover image saver 2027, viralclipai.in',
     h1: 'YouTube HD Thumbnail Downloader (Video & Shorts)',
@@ -110,9 +110,9 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     id: 'scriptTimer',
     canonicalPath: '/tools/reels-script-timer',
     displayPath: 'viralclipai.in/tools/reels-script-timer',
-    title: 'Reels & Shorts Script Timer — Voiceover Duration Calculator | FastUtility',
+    title: 'Reels & Shorts Script Timer (WPM Calc) | FastUtility',
     description:
-      'Calculate exact voiceover speaking time for Hindi, Hinglish, and English Instagram Reels & YouTube Shorts scripts. Live word count, character count, 110/135/160 WPM speed toggle, and 30s/60s/90s progress bars.',
+      'Estimate voiceover time for Hindi, Hinglish & English Reels/Shorts scripts. Live word count, 110/135/160 WPM speed toggle & 30s/60s/90s bars.',
     keywords:
       'reels script timer 2027, youtube shorts voiceover calculator 2027, script to time calculator hinglish, 60 second reel word count, speaking time calculator 135 wpm, viralclipai.in creator tools 2027',
     h1: 'Reels & Shorts Script Timer (Voiceover Duration Calculator)',
@@ -151,9 +151,9 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     id: 'igCaption',
     canonicalPath: '/tools/instagram-caption-formatter',
     displayPath: 'viralclipai.in/tools/instagram-caption-formatter',
-    title: 'Instagram Caption & Bio Line-Break Formatter (Invisible Spacer) | FastUtility',
+    title: 'Instagram Caption & Bio Space Formatter | FastUtility',
     description:
-      'Fix collapsed Instagram paragraphs instantly. Convert normal line breaks into Instagram-safe invisible spacing characters with live 2,200 caption & 150 bio character counters and 1-click copy.',
+      'Fix collapsed Instagram paragraphs fast. Convert line breaks into invisible spacing with live 2,200 caption & 150 bio counters and 1-click copy.',
     keywords:
       'instagram caption line break formatter 2027, instagram bio line break generator 2027, invisible space for instagram captions, fix instagram paragraph spacing, instagram character counter 2200, viralclipai.in',
     h1: 'Instagram Caption & Bio Line-Break Formatter',
@@ -192,9 +192,9 @@ export const CREATOR_TOOLS_SEO_DATA: Record<CreatorToolRouteId, CreatorToolSeoCo
     id: 'stylishFont',
     canonicalPath: '/tools/stylish-font-bgmi-name-generator',
     displayPath: 'viralclipai.in/tools/stylish-font-bgmi-name-generator',
-    title: 'Instagram & BGMI Stylish Font Generator (30 Fonts & Bio Styles) | FastUtility',
+    title: 'Instagram & BGMI Stylish Font Generator | FastUtility',
     description:
-      'Generate 30 stylish Unicode fonts for Instagram Bio, Reels captions, BGMI & Free Fire with 1-tap Instagram aesthetic styles and BGMI Pro Name Frames. 100% free browser tool.',
+      'Generate 30 Unicode stylish fonts for Instagram Bio, Reels, BGMI & Free Fire with 1-tap aesthetic styles & pro name frames. Free browser tool.',
     keywords:
       'instagram stylish font generator 2027, bgmi name generator 2027, instagram bio font style 2027, 30 unicode fonts copy paste, small caps instagram bio, bgmi pro name symbols 2027, aesthetic instagram bio styles 2027, viralclipai.in',
     h1: 'Instagram & BGMI Stylish Font Generator',

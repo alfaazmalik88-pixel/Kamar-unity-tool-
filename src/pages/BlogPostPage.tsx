@@ -45,7 +45,7 @@ import {
 } from '../data/blogConfigHelper';
 import { PageRoute } from '../App';
 import AdSlot from '../components/common/AdSlot';
-import { applyPageSeoMeta, PAGE_META_MAP, PRIMARY_ORIGIN } from '../utils/seoManager';
+import { PAGE_META_MAP, PRIMARY_ORIGIN } from '../utils/seoManager';
 
 interface BlogPostPageProps {
   slug: string;
@@ -325,7 +325,6 @@ export default function BlogPostPage({
       : null;
 
   useEffect(() => {
-    applyPageSeoMeta('blogPost', article);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [article]);
 

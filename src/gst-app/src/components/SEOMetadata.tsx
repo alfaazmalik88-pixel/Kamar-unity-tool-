@@ -80,8 +80,9 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
       '@type': 'WebApplication',
       'name': appName,
       'url': canonicalUrl,
-      'applicationCategory': 'BusinessApplication, FinanceApplication',
+      'applicationCategory': ['BusinessApplication', 'FinanceApplication'],
       'operatingSystem': 'All (Web Browser, iOS, Android, macOS, Windows)',
+      'inLanguage': 'en-IN',
       'description': appDescription,
       'offers': {
         '@type': 'Offer',
@@ -118,7 +119,7 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({ category, activeView }
           '@type': 'ListItem',
           'position': 1,
           'name': 'FastUtility Home',
-          'item': baseOrigin,
+          'item': `${baseOrigin}/`,
         },
         {
           '@type': 'ListItem',
