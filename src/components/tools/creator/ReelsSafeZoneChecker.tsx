@@ -407,26 +407,26 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
       )}
 
       {/* Page Header */}
-      <header className="mb-6 space-y-2">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+      <header className="mb-3 sm:mb-4 space-y-1">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
           <span className="font-bold text-rose-700">Creator Tools</span>
           <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">1080×1920 (9:16 Vertical)</span>
+          <span className="font-mono tabular-nums">1080×1920 (9:16)</span>
           <span aria-hidden="true">·</span>
-          <span className="text-emerald-700 font-semibold">100% Client-Side Canvas</span>
+          <span className="text-emerald-700 font-semibold">Client-Side Canvas</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {seo.h1}
         </h1>
-        <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{seo.subtitle}</p>
+        <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-snug line-clamp-2 sm:line-clamp-none">{seo.subtitle}</p>
       </header>
 
       {/* Main Two-Column Workbench */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
         {/* Left Column: Controls */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="lg:col-span-5 space-y-3 sm:space-y-4">
           {/* Platform Toggle Card */}
-          <div className="rounded-xl bg-white border border-slate-200/90 p-5 shadow-2xs space-y-4">
+          <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                 1. Choose Target Platform
@@ -434,7 +434,7 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
               <Smartphone className="w-4 h-4 text-slate-400" />
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {(['reels', 'shorts', 'tiktok'] as PlatformKey[]).map((key) => {
                 const item = PLATFORM_SPECS[key];
                 const isActive = platform === key;
@@ -443,7 +443,7 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
                     key={key}
                     type="button"
                     onClick={() => setPlatform(key)}
-                    className={`py-2.5 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap border ${
+                    className={`py-2 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap border ${
                       isActive
                         ? 'bg-[#0B192C] text-white border-[#0B192C] shadow-xs'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -456,16 +456,16 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
             </div>
 
             {/* Exact Safe-Zone Pixel Specs */}
-            <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200/80">
-                <span className="text-[11px] font-semibold text-emerald-800 block">Green Safe Box</span>
-                <span className="font-mono font-extrabold text-emerald-950 tabular-nums">
+            <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+              <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200/80">
+                <span className="text-[10px] font-semibold text-emerald-800 block">Green Safe Box</span>
+                <span className="font-mono font-extrabold text-emerald-950 tabular-nums text-[11px] sm:text-xs">
                   {safeWidth} × {safeHeight} px
                 </span>
               </div>
-              <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200/80">
-                <span className="text-[11px] font-semibold text-rose-800 block">Danger Margins</span>
-                <span className="font-mono font-bold text-rose-950 tabular-nums">
+              <div className="p-2 rounded-lg bg-rose-50 border border-rose-200/80">
+                <span className="text-[10px] font-semibold text-rose-800 block">Danger Margins</span>
+                <span className="font-mono font-bold text-rose-950 tabular-nums text-[11px] sm:text-xs">
                   T:{spec.topDangerPx} B:{spec.bottomDangerPx} R:{spec.rightDangerPx}
                 </span>
               </div>
@@ -473,7 +473,7 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
           </div>
 
           {/* Upload Card */}
-          <div className="rounded-xl bg-white border border-slate-200/90 p-5 shadow-2xs space-y-4">
+          <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs space-y-2.5">
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block">
               2. Upload Image or Video Frame
             </span>
@@ -482,13 +482,13 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
 
             <label
               htmlFor="safezone-file-upload"
-              className="flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed border-slate-300 hover:border-sky-500 bg-slate-50 hover:bg-sky-50/40 transition-colors cursor-pointer text-center"
+              className="flex flex-col items-center justify-center gap-1.5 p-4 sm:p-5 rounded-xl border-2 border-dashed border-slate-300 hover:border-sky-500 bg-slate-50 hover:bg-sky-50/40 transition-colors cursor-pointer text-center"
             >
-              <Upload className="w-6 h-6 text-sky-600" />
-              <span className="text-sm font-bold text-slate-900">
+              <Upload className="w-5 h-5 sm:w-6 sm:h-6 text-sky-600" />
+              <span className="text-xs sm:text-sm font-bold text-slate-900">
                 Tap to Upload PNG, JPG, WebP or MP4 Video
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="text-[11px] text-slate-500">
                 Processed locally in browser · 9:16 vertical preview
               </span>
               <input

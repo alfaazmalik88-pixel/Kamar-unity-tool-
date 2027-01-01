@@ -1456,25 +1456,25 @@ export default function DocumentScannerToPdf({
       </div>
 
       {/* Executive Navy Hero Masthead */}
-      <header className="bg-gradient-to-b from-[#0B192C] via-[#102542] to-[#16325B] text-white border-b border-slate-800 py-7 sm:py-9 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span className="px-2.5 py-0.5 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30">
+      <header className="bg-gradient-to-b from-[#0B192C] via-[#102542] to-[#16325B] text-white border-b border-slate-800 py-3.5 sm:py-5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-1.5 sm:space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30">
               100% Free · Zero Watermark
             </span>
-            <span className="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">
-              HTML5 Canvas + jsPDF · No Login
+            <span className="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">
+              No Login · Browser Canvas
             </span>
           </div>
           <h1
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight"
+            className="text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-snug"
             style={{ textWrap: 'balance' }}
           >
             {activeAlt
               ? activeAlt.headline
               : 'Document Scanner to PDF (Free Mobile & Desktop Browser Tool)'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-snug line-clamp-2 sm:line-clamp-none">
             {activeAlt
               ? activeAlt.subheadline
               : 'Mobile camera se Aadhar, PAN, Marksheets ya Notes scan karein, crop/rotate aur B&W ya Magic Color filter lagayein, aur bina kisi watermark ke crisp A4 PDF download karein.'}
@@ -1483,61 +1483,61 @@ export default function DocumentScannerToPdf({
       </header>
 
       {/* Main Tool Workspace */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4 space-y-4 sm:space-y-6">
         {/* Privacy Notice Banner */}
-        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-emerald-900">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-            <span>
-              100% Safe: Your documents never leave your device. Sabhi scans aapke apne browser me process hote hain.
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-emerald-900 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span className="truncate sm:whitespace-normal">
+              100% Safe: Your documents never leave your device. Sabhi scans browser me process hote hain.
             </span>
           </div>
-          <span className="text-[11px] font-mono font-bold text-emerald-700 bg-white px-2.5 py-1 rounded-md border border-emerald-200">
-            0 Server Uploads
+          <span className="text-[10px] font-mono font-bold text-emerald-700 bg-white px-2 py-0.5 rounded-md border border-emerald-200 shrink-0">
+            0 Uploads
           </span>
         </div>
 
-        {/* Capture / Upload Bar (Large Thumb-Friendly Buttons) */}
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-4 sm:p-6">
-          <TrustBadge className="mb-3.5" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {/* Capture / Upload Bar (Fits Single Screen Above the Fold) */}
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-3 sm:p-5">
+          <TrustBadge className="mb-2.5" />
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onClick={() => cameraInputRef.current?.click()}
-              className="w-full min-h-[54px] py-3.5 px-5 rounded-xl bg-orange-600 hover:bg-orange-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-sm transition-all cursor-pointer"
+              className="w-full min-h-[46px] sm:min-h-[52px] py-2.5 px-3 sm:px-5 rounded-xl bg-orange-600 hover:bg-orange-500 active:scale-[0.99] text-white font-extrabold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2.5 shadow-sm transition-all cursor-pointer"
             >
-              <Camera className="w-5 h-5 shrink-0" />
-              <span>Open Mobile Camera (Scan Page)</span>
+              <Camera className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span className="truncate">Camera Scan</span>
             </button>
 
             <button
               type="button"
               onClick={() => galleryInputRef.current?.click()}
-              className="w-full min-h-[54px] py-3.5 px-5 rounded-xl bg-[#0B192C] hover:bg-[#16325B] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-sm transition-all cursor-pointer"
+              className="w-full min-h-[46px] sm:min-h-[52px] py-2.5 px-3 sm:px-5 rounded-xl bg-[#0B192C] hover:bg-[#16325B] active:scale-[0.99] text-white font-extrabold text-xs sm:text-base flex items-center justify-center gap-1.5 sm:gap-2.5 shadow-sm transition-all cursor-pointer"
             >
-              <Upload className="w-5 h-5 shrink-0 text-sky-400" />
-              <span>Upload from Gallery (Multi-Image)</span>
+              <Upload className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-sky-400" />
+              <span className="truncate">Upload Gallery</span>
             </button>
           </div>
 
           {/* Empty State Onboarding */}
           {pages.length === 0 && (
-            <div className="mt-6 rounded-xl border-2 border-dashed border-slate-300 bg-[#F8FAFC] p-8 sm:p-12 text-center space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center">
-                <ScanLine className="w-7 h-7" />
+            <div className="mt-3 sm:mt-4 rounded-xl border-2 border-dashed border-slate-300 bg-[#F8FAFC] p-4 sm:p-6 text-center space-y-2">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-xl bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center">
+                <ScanLine className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
                 Abhi Koi Page Scan Nahi Hua Hai
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Upar diye gaye <strong className="text-orange-600">Open Mobile Camera</strong> ya{' '}
-                <strong className="text-slate-900">Upload from Gallery</strong> button par tap karke Aadhar Card, PAN Card, Marksheet, Bill ya Notes ki photo chunen.
+              <p className="text-[11px] sm:text-xs text-slate-600 max-w-md mx-auto leading-snug">
+                Upar <strong className="text-orange-600">Camera Scan</strong> ya{' '}
+                <strong className="text-slate-900">Upload Gallery</strong> par tap karke Aadhar, PAN, Marksheet, Bill ya Notes ki photo chunen (multi-image supported).
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-semibold text-slate-500">
-                <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200">✓ Crop &amp; Rotate</span>
-                <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200">✓ B&amp;W CamScanner Filter</span>
-                <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200">✓ Magic Color Boost</span>
-                <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200">✓ Multi-Page A4 PDF</span>
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200">✓ Crop &amp; Rotate</span>
+                <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200">✓ B&amp;W Filter</span>
+                <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200">✓ Magic Color</span>
+                <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200">✓ A4 PDF</span>
               </div>
             </div>
           )}

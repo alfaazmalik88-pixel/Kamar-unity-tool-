@@ -361,34 +361,34 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-5">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-5 pb-3 border-b border-slate-200">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             Home
           </button>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <BookOpen className="w-6 h-6 text-amber-600" />
-              Photo to PDF &amp; Book Maker (Page 1, Page 2...)
+            <h1 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-1.5">
+              <BookOpen className="w-5 h-5 text-amber-600 shrink-0" />
+              <span>Photo to PDF &amp; Book Maker</span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Upload multiple photos, choose Color or Black &amp; White, arrange order, and download as a Book PDF (100% Free)
+            <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-1 sm:line-clamp-none">
+              Upload multiple photos, choose Color or B&amp;W, arrange order &amp; download free PDF.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4 text-amber-600" />
             Add Photos
@@ -398,12 +398,12 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
             type="button"
             disabled={pages.length === 0 || isGenerating}
             onClick={handleGeneratePdf}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white rounded-xl disabled:opacity-50 transition-colors cursor-pointer shadow-xs bg-amber-600 hover:bg-amber-700"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2 text-xs font-bold text-white rounded-xl disabled:opacity-50 transition-colors cursor-pointer shadow-xs bg-amber-600 hover:bg-amber-700"
           >
             <Download className="w-4 h-4" />
             {isGenerating
               ? 'Creating PDF...'
-              : `Download Free PDF (${pages.length} Pages)`}
+              : `Free PDF (${pages.length})`}
           </button>
         </div>
       </div>
@@ -417,12 +417,31 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
         className="hidden"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Book Settings & Upload Queue */}
-        <div className="lg:col-span-5 space-y-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        {/* Left Column: Upload Dropzone First (Single-Screen Above the Fold) + Settings */}
+        <div className="lg:col-span-5 space-y-3 sm:space-y-4">
+          {/* Upload Dropzone */}
+          <div className="space-y-2">
+            <TrustBadge />
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              className="bg-white border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-2xl p-4 sm:p-5 text-center cursor-pointer transition-colors"
+            >
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-2">
+                <Upload className="w-5 h-5" />
+              </div>
+              <p className="text-sm font-bold text-slate-900">
+                Tap to Select Photos (Page 1, Page 2...)
+              </p>
+              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                JPG, PNG, WEBP — Select multiple photos at once
+              </p>
+            </div>
+          </div>
+
           {/* Book Configuration Card */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900">Book & PDF Settings</h2>
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3.5">
+            <h2 className="text-sm font-bold text-slate-900">Book &amp; PDF Settings</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -556,23 +575,6 @@ export default function PhotoPdfMaker({ onBack }: PhotoPdfMakerProps) {
                 Print Page Numbers (Page 1, Page 2...)
               </label>
             </div>
-          </div>
-
-          {/* Upload Dropzone */}
-          <TrustBadge />
-          <div
-            onClick={() => fileInputRef.current?.click()}
-            className="bg-white border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-2xl p-6 text-center cursor-pointer transition-colors"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3">
-              <Upload className="w-6 h-6" />
-            </div>
-            <p className="text-sm font-bold text-slate-900">
-              Click to Select Photos for Page 1, Page 2, Page 3...
-            </p>
-            <p className="text-xs text-slate-500 mt-1">
-              Supports JPG, PNG, WEBP — Select multiple photos at once to create a book PDF
-            </p>
           </div>
 
           {/* Page List (Page 1, Page 2...) */}

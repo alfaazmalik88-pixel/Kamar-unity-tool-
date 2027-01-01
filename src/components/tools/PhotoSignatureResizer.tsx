@@ -379,50 +379,50 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Tool Header Card */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 shadow-2xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 sm:p-5 shadow-2xl">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 pb-3 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <Sliders className="w-5 h-5" />
+              <span className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <Sliders className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
-              <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <h1 className="text-base sm:text-xl font-black text-white tracking-tight">
                 Photo &amp; Signature Resizer (Exact KB)
               </h1>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1 sm:line-clamp-none">
               Strictly calibrates photos to 20KB–50KB and signatures to 10KB–20KB with 1-click B&amp;W shadow cleaning.
             </p>
           </div>
 
           {/* Mode Switcher Buttons */}
-          <div className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 w-full sm:w-auto">
+          <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => handleModeChange('passport')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
                 mode === 'passport'
                   ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <ImageIcon className="w-4 h-4" />
-              <span>Passport Photo (3:4)</span>
+              <ImageIcon className="w-3.5 h-3.5" />
+              <span>Passport (3:4)</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleModeChange('signature')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
                 mode === 'signature'
                   ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <PenTool className="w-4 h-4" />
-              <span>Signature Mode (3:1)</span>
+              <PenTool className="w-3.5 h-3.5" />
+              <span>Signature (3:1)</span>
             </button>
           </div>
         </div>
@@ -431,13 +431,13 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
         <AdSlot format="horizontal" slotId="resizer-top-banner" />
 
         {/* Main Workspace: 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mt-3 sm:mt-4">
           {/* Left Column: Drag & Drop Upload + Canvas Preview */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-3">
             <div
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
-              className="relative rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-950/80 p-4 sm:p-6 text-center hover:border-emerald-500/60 transition-colors"
+              className="relative rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-950/80 p-3 sm:p-5 text-center hover:border-emerald-500/60 transition-colors overflow-hidden"
             >
               <input
                 ref={fileInputRef}
@@ -450,11 +450,11 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
               {/* Canvas Interactive Viewport */}
               <div className="flex flex-col items-center justify-center">
                 <div
-                  className="relative overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl cursor-grab active:cursor-grabbing select-none"
-                  style={{
-                    width: mode === 'passport' ? '260px' : '360px',
-                    height: mode === 'passport' ? '334px' : '120px',
-                  }}
+                  className={`relative overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl cursor-grab active:cursor-grabbing select-none ${
+                    mode === 'passport'
+                      ? 'w-[200px] h-[256px] sm:w-[250px] sm:h-[320px]'
+                      : 'w-full max-w-[360px] aspect-[3/1]'
+                  }`}
                 >
                   <canvas
                     ref={canvasRef}
@@ -480,14 +480,14 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-400 mt-3 flex items-center gap-1.5 font-medium">
-                  <Info className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Click &amp; drag inside frame to reposition • Scroll zoom slider below</span>
+                <p className="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5 font-medium">
+                  <Info className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Drag inside frame to reposition • Zoom slider below</span>
                 </p>
 
                 {/* Trust Badge & Upload Action Button */}
-                <TrustBadge className="mt-4 w-full max-w-md" />
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+                <TrustBadge className="mt-2.5 w-full max-w-md" />
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}

@@ -420,79 +420,79 @@ export default function SignatureTransparentPng({ onBack }: SignatureTransparent
       </div>
 
       {/* Header Masthead */}
-      <header className="bg-gradient-to-b from-[#0B192C] via-[#102542] to-[#16325B] text-white border-b border-slate-800 py-7 sm:py-9 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+      <header className="bg-gradient-to-b from-[#0B192C] via-[#102542] to-[#16325B] text-white border-b border-slate-800 py-3.5 sm:py-5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-1.5 sm:space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               100% Free · Zero AI / Zero Upload
             </span>
-            <span className="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">
+            <span className="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">
               Plain PNG &amp; Transparent PNG
             </span>
           </div>
           <h1
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight"
+            className="text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-snug"
             style={{ textWrap: 'balance' }}
           >
             Image to PNG Converter (Plain &amp; Transparent)
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-            Koi bhi JPG, JPEG, ya WebP image upload karein — jisko plain PNG chahiye woh bina background hataye full-quality download karein, aur jisko transparent chahiye woh white background remove karke Transparent PNG lein.
+          <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-snug line-clamp-2 sm:line-clamp-none">
+            Koi bhi JPG, JPEG, ya WebP image upload karein — plain PNG (original background) ya white background remove karke Transparent PNG download karein.
           </p>
         </div>
       </header>
 
       {/* Main Workspace */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-4 sm:p-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4 space-y-4 sm:space-y-6">
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-3 sm:p-5 space-y-3 sm:space-y-4">
           {/* 2-Option Switcher: Plain PNG vs Transparent PNG */}
           <div
             role="tablist"
             aria-label="PNG Output Mode"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200"
+            className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200"
           >
             <button
               type="button"
               role="tab"
               aria-selected={outputMode === 'plain'}
               onClick={() => setOutputMode('plain')}
-              className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 outputMode === 'plain'
                   ? 'bg-[#0B192C] text-white shadow-xs'
                   : 'text-slate-700 hover:bg-white hover:text-slate-900'
               }`}
             >
-              <ImageIcon className="w-4 h-4 shrink-0" />
-              <span>Plain PNG (Original Background)</span>
+              <ImageIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="truncate">Plain PNG</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={outputMode === 'transparent'}
               onClick={() => setOutputMode('transparent')}
-              className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 outputMode === 'transparent'
                   ? 'bg-[#0B192C] text-white shadow-xs'
                   : 'text-slate-700 hover:bg-white hover:text-slate-900'
               }`}
             >
-              <Layers className="w-4 h-4 shrink-0" />
-              <span>Transparent PNG (Remove White BG)</span>
+              <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="truncate">Transparent PNG</span>
             </button>
           </div>
 
           {/* Trust Badge strictly just above the upload button */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             <TrustBadge />
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-2.5">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex-1 min-h-[54px] py-3.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                className="flex-1 min-h-[46px] sm:min-h-[52px] py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-extrabold text-xs sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
               >
-                <Upload className="w-5 h-5 shrink-0" />
+                <Upload className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                 <span>
-                  {originalDataUrl ? 'Upload Another Image' : 'Upload Image (JPG / JPEG / WebP / PNG)'}
+                  {originalDataUrl ? 'Upload Another Image' : 'Upload Image (JPG / WebP / PNG)'}
                 </span>
               </button>
 
@@ -500,7 +500,7 @@ export default function SignatureTransparentPng({ onBack }: SignatureTransparent
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[54px] px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[52px] px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Reset</span>
@@ -512,19 +512,19 @@ export default function SignatureTransparentPng({ onBack }: SignatureTransparent
           {!originalDataUrl ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="rounded-xl border-2 border-dashed border-slate-300 hover:border-blue-500 bg-[#F8FAFC] p-8 sm:p-12 text-center space-y-3 cursor-pointer transition-colors"
+              className="rounded-xl border-2 border-dashed border-slate-300 hover:border-blue-500 bg-[#F8FAFC] p-4 sm:p-6 text-center space-y-2 cursor-pointer transition-colors"
             >
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-blue-700 border border-blue-200 flex items-center justify-center">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-xl bg-blue-100 text-blue-700 border border-blue-200 flex items-center justify-center">
                 {outputMode === 'plain' ? (
-                  <ImageIcon className="w-7 h-7" />
+                  <ImageIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 ) : (
-                  <Layers className="w-7 h-7" />
+                  <Layers className="w-5 h-5 sm:w-6 sm:h-6" />
                 )}
               </div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
                 Select Any Image (JPG / JPEG / WebP / PNG)
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-slate-600 max-w-md mx-auto leading-snug">
                 {outputMode === 'plain'
                   ? 'Plain PNG mode: background bilkul safe rahega aur full-resolution clean PNG download ho jayegi.'
                   : 'Transparent PNG mode: white ya light background apne aap remove ho jayega (stamp, photo ya scan ke liye).'}

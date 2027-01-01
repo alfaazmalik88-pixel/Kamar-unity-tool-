@@ -374,27 +374,27 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Tool Header Card */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 shadow-2xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 sm:p-5 shadow-2xl">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                <Calendar className="w-5 h-5" />
+              <span className="p-1.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
-              <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                Name &amp; Date on Photo Maker (DOP for Govt Exams)
+              <h1 className="text-base sm:text-xl font-black text-white tracking-tight">
+                Name &amp; Date on Photo Maker (DOP)
               </h1>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Prints candidate name and photograph date in the bottom 18% white strip, calibrated strictly under 50KB for SSC, UPSC, and Army portals.
+            <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1 sm:line-clamp-none">
+              Prints candidate name and photograph date in the bottom 18% white strip, strictly under 50KB for SSC, UPSC, and Army portals.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full flex items-center gap-1.5">
-              <CheckCircle className="w-3.5 h-3.5" /> SSC &amp; UPSC Calibrated
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+              <CheckCircle className="w-3 h-3" /> SSC &amp; UPSC Ready
             </span>
           </div>
         </div>
@@ -403,9 +403,9 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
         <AdSlot format="horizontal" slotId="dop-top-banner" />
 
         {/* Main 2-Column Interface */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mt-3 sm:mt-4">
           {/* Left Column: Canvas Preview */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl bg-slate-950/80 border border-slate-800">
+          <div className="lg:col-span-6 flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
             <input
               ref={fileInputRef}
               type="file"
@@ -414,16 +414,15 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
               className="hidden"
             />
 
-            <div className="relative overflow-hidden rounded-xl border-2 border-slate-700 bg-white shadow-2xl">
+            <div className="relative overflow-hidden rounded-xl border-2 border-slate-700 bg-white shadow-2xl w-[210px] h-[270px] sm:w-[260px] sm:h-[334px]">
               <canvas
                 ref={canvasRef}
-                style={{ width: '280px', height: '360px' }}
-                className="block object-contain"
+                className="block w-full h-full object-contain"
               />
             </div>
 
-            <TrustBadge className="mt-4 w-full max-w-md" />
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <TrustBadge className="mt-2.5 w-full max-w-md" />
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -447,7 +446,7 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
             </div>
 
             {/* Quick Live KB Pill */}
-            <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono font-bold">
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] sm:text-xs font-mono font-bold">
               <span className="text-slate-400">File Weight:</span>
               <span className="text-emerald-400">{fileSizeKb || 42} KB</span>
               <span className="text-[10px] text-emerald-400/80 bg-emerald-500/10 px-1.5 py-0.5 rounded">
