@@ -379,32 +379,33 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Tool Header Card */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 sm:p-5 shadow-2xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 pb-3 border-b border-slate-800">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <Sliders className="w-4 h-4 sm:w-5 sm:h-5" />
-              </span>
-              <h1 className="text-base sm:text-xl font-black text-white tracking-tight">
-                Photo &amp; Signature Resizer (Exact KB)
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-2.5 sm:p-5 shadow-2xl">
+        {/* Compact Header + Mode Switcher */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-2 sm:pb-3 border-b border-slate-800">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="p-1 sm:p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+              <Sliders className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-xl font-black text-white tracking-tight truncate">
+                Photo &amp; Sign Resizer (Exact KB)
               </h1>
+              <p className="hidden sm:block text-xs text-slate-400">
+                Strictly calibrates photos to 20KB–50KB and signatures to 10KB–20KB with 1-click B&amp;W shadow cleaning.
+              </p>
             </div>
-            <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1 sm:line-clamp-none">
-              Strictly calibrates photos to 20KB–50KB and signatures to 10KB–20KB with 1-click B&amp;W shadow cleaning.
-            </p>
           </div>
 
           {/* Mode Switcher Buttons */}
-          <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
+          <div className="flex items-center bg-slate-950 p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-slate-800 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => handleModeChange('passport')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
                 mode === 'passport'
-                  ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                  ? 'bg-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -415,9 +416,9 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
             <button
               type="button"
               onClick={() => handleModeChange('signature')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
                 mode === 'signature'
-                  ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                  ? 'bg-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -430,14 +431,14 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
         {/* Top Ad Slot */}
         <AdSlot format="horizontal" slotId="resizer-top-banner" />
 
-        {/* Main Workspace: 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mt-3 sm:mt-4">
-          {/* Left Column: Drag & Drop Upload + Canvas Preview */}
-          <div className="lg:col-span-7 space-y-3">
+        {/* Main Workspace: Compact Single-Screen Mobile / 2-Col Desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-5 mt-2 sm:mt-4">
+          {/* Left Column: Preview + Upload (Side-by-side on mobile!) */}
+          <div className="lg:col-span-7 space-y-2 sm:space-y-3">
             <div
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
-              className="relative rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-950/80 p-3 sm:p-5 text-center hover:border-emerald-500/60 transition-colors overflow-hidden"
+              className="relative rounded-xl sm:rounded-2xl border border-dashed sm:border-2 border-slate-700/80 bg-slate-950/80 p-2 sm:p-5 hover:border-emerald-500/60 transition-colors overflow-hidden"
             >
               <input
                 ref={fileInputRef}
@@ -447,13 +448,13 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                 className="hidden"
               />
 
-              {/* Canvas Interactive Viewport */}
-              <div className="flex flex-col items-center justify-center">
+              <div className="flex flex-row lg:flex-col items-center gap-2.5 sm:gap-3">
+                {/* Canvas Interactive Viewport */}
                 <div
-                  className={`relative overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl cursor-grab active:cursor-grabbing select-none ${
+                  className={`relative overflow-hidden rounded-lg sm:rounded-xl border border-slate-700 bg-slate-900 shadow-lg cursor-grab active:cursor-grabbing select-none shrink-0 ${
                     mode === 'passport'
-                      ? 'w-[200px] h-[256px] sm:w-[250px] sm:h-[320px]'
-                      : 'w-full max-w-[360px] aspect-[3/1]'
+                      ? 'w-[96px] h-[124px] sm:w-[150px] sm:h-[192px] lg:w-[240px] lg:h-[308px]'
+                      : 'w-[140px] aspect-[3/1] sm:w-[240px] lg:w-full lg:max-w-[360px]'
                   }`}
                 >
                   <canvas
@@ -466,7 +467,7 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                   />
 
                   {/* Visual Crop Alignment Overlay */}
-                  <div className="pointer-events-none absolute inset-0 border-2 border-emerald-500/40 rounded-xl" />
+                  <div className="pointer-events-none absolute inset-0 border border-emerald-500/40 rounded-lg sm:rounded-xl" />
                   <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3 opacity-20">
                     <div className="border-r border-b border-emerald-400" />
                     <div className="border-r border-b border-emerald-400" />
@@ -480,41 +481,75 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5 font-medium">
-                  <Info className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Drag inside frame to reposition • Zoom slider below</span>
-                </p>
+                {/* Right of Preview on Mobile / Below on Desktop */}
+                <div className="flex-1 min-w-0 flex flex-col lg:items-center gap-1.5 sm:gap-2 w-full">
+                  <div className="flex flex-wrap lg:justify-center items-center gap-1.5 w-full">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="flex-1 lg:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-[11px] sm:text-xs font-bold text-emerald-300 transition-colors cursor-pointer"
+                    >
+                      <Upload className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Upload Photo / Sign</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setZoom(1);
+                        setPanX(0);
+                        setPanY(0);
+                        setRotation(0);
+                      }}
+                      title="Reset Position"
+                      className="inline-flex items-center justify-center gap-1 px-2 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-300 transition-colors cursor-pointer shrink-0"
+                    >
+                      <RefreshCcw className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Reset</span>
+                    </button>
+                  </div>
 
-                {/* Trust Badge & Upload Action Button */}
-                <TrustBadge className="mt-2.5 w-full max-w-md" />
-                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                  {/* Mobile Compact Live Specs (Hidden on lg where right-col shows full specs) */}
+                  <div className="grid grid-cols-2 gap-1.5 lg:hidden">
+                    <div className="px-2 py-1 rounded-md bg-slate-900 border border-slate-800">
+                      <span className="text-[9px] text-slate-400 uppercase font-semibold block leading-none">Size (px)</span>
+                      <span className="text-[11px] font-extrabold text-white font-mono">
+                        {outputDimensions.width}×{outputDimensions.height}
+                      </span>
+                    </div>
+                    <div className="px-2 py-1 rounded-md bg-slate-900 border border-slate-800">
+                      <span className="text-[9px] text-slate-400 uppercase font-semibold block leading-none">
+                        {isCompressing ? 'Working...' : 'File KB'}
+                      </span>
+                      <span className="text-[11px] font-extrabold text-emerald-400 font-mono inline-flex items-center gap-0.5">
+                        {resultFileSizeKb !== null ? `${resultFileSizeKb} KB` : '...'}
+                        {resultFileSizeKb && resultFileSizeKb <= targetMaxKb && resultFileSizeKb >= targetMinKb && (
+                          <CheckCircle className="w-3 h-3 text-emerald-400" />
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-[10px] sm:text-[11px] text-slate-400 flex items-center gap-1 lg:justify-center leading-tight">
+                    <Info className="w-3 h-3 text-emerald-400 shrink-0" />
+                    <span className="truncate">Drag frame to adjust • Target {targetMinKb}–{targetMaxKb}KB</span>
+                  </p>
+
+                  {/* Quick DOP Link inline on mobile */}
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition-colors cursor-pointer"
+                    onClick={() => onNavigate && onNavigate('dop')}
+                    className="lg:hidden text-left text-[10px] font-bold text-amber-300 hover:underline flex items-center gap-1 cursor-pointer w-fit"
                   >
-                    <Upload className="w-4 h-4 text-emerald-400" />
-                    <span>Upload New Photo / Sign</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setZoom(1);
-                      setPanX(0);
-                      setPanY(0);
-                      setRotation(0);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 transition-colors cursor-pointer"
-                  >
-                    <RefreshCcw className="w-3.5 h-3.5" />
-                    <span>Reset Position</span>
+                    <span>Need Name &amp; Date (DOP)?</span> →
                   </button>
                 </div>
               </div>
+
+              <TrustBadge className="mt-2 w-full" />
             </div>
 
-            {/* Quick Bridge to DOP Tool */}
-            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between text-xs">
+            {/* Quick Bridge to DOP Tool (Desktop) */}
+            <div className="hidden lg:flex p-3 rounded-xl bg-slate-950/70 border border-slate-800 items-center justify-between text-xs">
               <span className="text-slate-300">Need Candidate Name &amp; Date printed at the bottom?</span>
               <button
                 type="button"
@@ -527,9 +562,9 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
           </div>
 
           {/* Right Column: Controls, Target KB, Filters & Download */}
-          <div className="lg:col-span-5 space-y-4">
-            {/* Live Stats Card */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+          <div className="lg:col-span-5 space-y-2 sm:space-y-3">
+            {/* Live Stats Card (Desktop only — mobile shows inline beside preview) */}
+            <div className="hidden lg:block p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Live Output Specs</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
@@ -537,8 +572,8 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold block">Dimensions</span>
                   <span className="text-sm font-extrabold text-white font-mono">
                     {outputDimensions.width} × {outputDimensions.height} px
@@ -548,7 +583,7 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold block">Result File Size</span>
                   <span className="text-base font-extrabold text-emerald-400 font-mono flex items-center gap-1">
                     {resultFileSizeKb !== null ? `${resultFileSizeKb} KB` : '...'}
@@ -564,38 +599,37 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
             </div>
 
             {/* Target KB Slider Controls */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-300 uppercase tracking-wide">Target File Size (KB)</span>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 sm:space-y-2.5">
+              <div className="flex items-center justify-between text-[11px] sm:text-xs">
+                <span className="font-bold text-slate-300 uppercase tracking-wide">Target Size (KB)</span>
                 <span className="font-mono font-bold text-emerald-400">
                   Max: {targetMaxKb} KB
                 </span>
               </div>
 
-              <div className="space-y-1">
-                <input
-                  type="range"
-                  min={10}
-                  max={150}
-                  step={5}
-                  value={targetMaxKb}
-                  onChange={(e) => setTargetMaxKb(Number(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer"
-                />
-                <div className="flex justify-between text-[10px] text-slate-500 font-mono">
-                  <span>10 KB</span>
-                  <span>20 KB</span>
-                  <span>50 KB</span>
-                  <span>100 KB</span>
-                  <span>150 KB</span>
-                </div>
+              <input
+                type="range"
+                min={10}
+                max={150}
+                step={5}
+                value={targetMaxKb}
+                onChange={(e) => setTargetMaxKb(Number(e.target.value))}
+                className="w-full accent-emerald-500 cursor-pointer h-1.5"
+              />
+
+              <div className="hidden sm:flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>10 KB</span>
+                <span>20 KB</span>
+                <span>50 KB</span>
+                <span>100 KB</span>
+                <span>150 KB</span>
               </div>
 
               {/* Quick Preset Buttons */}
-              <div className="flex gap-2 pt-1">
+              <div className="grid grid-cols-3 gap-1.5">
                 {[
-                  { label: '10–20 KB (Sign)', min: 10, max: 20 },
-                  { label: '20–50 KB (Passport)', min: 20, max: 50 },
+                  { label: '10–20 KB', min: 10, max: 20 },
+                  { label: '20–50 KB', min: 20, max: 50 },
                   { label: 'Under 100 KB', min: 40, max: 95 },
                 ].map((preset) => (
                   <button
@@ -605,7 +639,7 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                       setTargetMinKb(preset.min);
                       setTargetMaxKb(preset.max);
                     }}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
+                    className={`py-1 px-1.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                       targetMaxKb === preset.max
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
                         : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
@@ -617,60 +651,50 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
               </div>
             </div>
 
-            {/* Zoom & Rotation Controls */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-300 uppercase tracking-wide">Zoom &amp; Rotation</span>
-                <span className="font-mono text-slate-400">{Math.round(zoom * 100)}%</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <ZoomOut className="w-4 h-4 text-slate-500" />
-                <input
-                  type="range"
-                  min={0.5}
-                  max={3}
-                  step={0.05}
-                  value={zoom}
-                  onChange={(e) => setZoom(Number(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer"
-                />
-                <ZoomIn className="w-4 h-4 text-slate-500" />
-              </div>
-
-              <div className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setRotation((prev) => (prev + 90) % 360)}
-                  className="flex-1 py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <RotateCw className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Rotate 90°</span>
-                </button>
-              </div>
+            {/* Zoom & Rotation (Single Compact Row) */}
+            <div className="p-2.5 sm:p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2">
+              <ZoomOut className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <input
+                type="range"
+                min={0.5}
+                max={3}
+                step={0.05}
+                value={zoom}
+                onChange={(e) => setZoom(Number(e.target.value))}
+                className="w-full accent-emerald-500 cursor-pointer h-1.5"
+              />
+              <ZoomIn className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <span className="text-[10px] font-mono text-slate-400 w-9 text-right shrink-0">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => setRotation((prev) => (prev + 90) % 360)}
+                className="py-1 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200 flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <RotateCw className="w-3 h-3 text-amber-400" />
+                <span>90°</span>
+              </button>
             </div>
 
             {/* Signature B&W Contrast Filter */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-bold text-white block">Clean Signature Paper Shadows</span>
-                  <span className="text-[11px] text-slate-400 block">
-                    Converts signature paper to pure crisp white
-                  </span>
-                </div>
+            <div className="px-2.5 py-2 sm:p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <label className="flex items-center justify-between gap-2 cursor-pointer">
+                <span className="text-[11px] sm:text-xs font-bold text-white">
+                  Clean Sign Shadows <span className="text-[10px] font-normal text-slate-400 hidden sm:inline">— crisp white paper</span>
+                </span>
                 <input
                   type="checkbox"
                   checked={applyBwFilter}
                   onChange={(e) => setApplyBwFilter(e.target.checked)}
-                  className="w-4 h-4 accent-emerald-500 cursor-pointer"
+                  className="w-4 h-4 accent-emerald-500 cursor-pointer shrink-0"
                 />
-              </div>
+              </label>
 
               {applyBwFilter && (
-                <div className="space-y-1.5 pt-2 border-t border-slate-800">
-                  <div className="flex justify-between text-[11px] text-slate-400">
-                    <span>Ink Threshold Sensitivity:</span>
+                <div className="space-y-1 pt-1.5 border-t border-slate-800">
+                  <div className="flex justify-between text-[10px] text-slate-400">
+                    <span>Ink Threshold:</span>
                     <span className="font-mono text-emerald-400 font-bold">{contrastThreshold}</span>
                   </div>
                   <input
@@ -679,33 +703,35 @@ export default function PhotoSignatureResizer({ onNavigate, onOpenRazorpay }: Ph
                     max={220}
                     value={contrastThreshold}
                     onChange={(e) => setContrastThreshold(Number(e.target.value))}
-                    className="w-full accent-emerald-500 cursor-pointer"
+                    className="w-full accent-emerald-500 cursor-pointer h-1.5"
                   />
                 </div>
               )}
             </div>
 
             {/* Main Action Download Button */}
-            <div className="space-y-2 pt-2">
+            <div className="space-y-1.5 pt-0.5">
               <button
                 type="button"
                 onClick={handleDownload}
-                className="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 shadow-xl shadow-emerald-500/20 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 sm:py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span>Download Resized JPG ({resultFileSizeKb || '0'} KB)</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => onOpenRazorpay && onOpenRazorpay(19, 'Premium High-Definition Photo Export')}
-                className="w-full py-2 px-3 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Need 300+ DPI Uncompressed Printable Sheet? (₹19)</span>
-              </button>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenRazorpay && onOpenRazorpay(19, 'Premium High-Definition Photo Export')}
+                  className="w-full py-2 px-2 rounded-lg text-[10px] sm:text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center gap-1 transition-colors cursor-pointer truncate"
+                >
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span className="truncate">300 DPI Sheet (₹19)</span>
+                </button>
 
-              <WhatsAppShareButton fullWidth className="mt-1" />
+                <WhatsAppShareButton fullWidth size="sm" />
+              </div>
             </div>
           </div>
         </div>

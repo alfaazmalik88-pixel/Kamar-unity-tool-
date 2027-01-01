@@ -374,38 +374,36 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Tool Header Card */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 sm:p-5 shadow-2xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
-              </span>
-              <h1 className="text-base sm:text-xl font-black text-white tracking-tight">
-                Name &amp; Date on Photo Maker (DOP)
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-2.5 sm:p-5 shadow-2xl">
+        <div className="flex items-center justify-between gap-2 pb-2 sm:pb-3 border-b border-slate-800">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="p-1 sm:p-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
+              <Calendar className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-xl font-black text-white tracking-tight truncate">
+                Name &amp; Date on Photo (DOP)
               </h1>
+              <p className="hidden sm:block text-xs text-slate-400">
+                Prints candidate name and photograph date in the bottom 18% white strip, strictly under 50KB for SSC, UPSC, and Army portals.
+              </p>
             </div>
-            <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1 sm:line-clamp-none">
-              Prints candidate name and photograph date in the bottom 18% white strip, strictly under 50KB for SSC, UPSC, and Army portals.
-            </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-              <CheckCircle className="w-3 h-3" /> SSC &amp; UPSC Ready
-            </span>
-          </div>
+          <span className="text-[10px] sm:text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 whitespace-nowrap">
+            <CheckCircle className="w-3 h-3" /> &lt;50 KB
+          </span>
         </div>
 
         {/* Top Ad Slot */}
         <AdSlot format="horizontal" slotId="dop-top-banner" />
 
         {/* Main 2-Column Interface */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mt-3 sm:mt-4">
-          {/* Left Column: Canvas Preview */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-5 mt-2 sm:mt-4">
+          {/* Left Column: Side-by-side Preview + Upload on Mobile */}
+          <div className="lg:col-span-6 p-2 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-950/80 border border-slate-800">
             <input
               ref={fileInputRef}
               type="file"
@@ -414,179 +412,181 @@ export default function NameDateOnPhotoMaker({ onNavigate, onOpenRazorpay }: Nam
               className="hidden"
             />
 
-            <div className="relative overflow-hidden rounded-xl border-2 border-slate-700 bg-white shadow-2xl w-[210px] h-[270px] sm:w-[260px] sm:h-[334px]">
-              <canvas
-                ref={canvasRef}
-                className="block w-full h-full object-contain"
-              />
+            <div className="flex flex-row lg:flex-col items-center gap-2.5 sm:gap-3">
+              <div className="relative overflow-hidden rounded-lg sm:rounded-xl border border-slate-700 bg-white shadow-lg w-[96px] h-[124px] sm:w-[150px] sm:h-[192px] lg:w-[250px] lg:h-[320px] shrink-0">
+                <canvas
+                  ref={canvasRef}
+                  className="block w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="flex-1 min-w-0 flex flex-col lg:items-center gap-1.5 sm:gap-2 w-full">
+                <div className="flex items-center gap-1.5 w-full lg:justify-center">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex-1 lg:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-[11px] sm:text-xs font-bold text-emerald-300 transition-colors cursor-pointer"
+                  >
+                    <Upload className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Upload Photo</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setZoom(1);
+                      setPanX(0);
+                      setPanY(0);
+                    }}
+                    className="px-2.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-300 transition-colors cursor-pointer shrink-0"
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                {/* Quick Live KB Pill */}
+                <div className="inline-flex items-center justify-between lg:justify-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] font-mono font-bold">
+                  <span className="text-slate-400">Weight:</span>
+                  <span className="text-emerald-400">{fileSizeKb || 42} KB</span>
+                  <span className="text-[9px] text-emerald-400/90 bg-emerald-500/10 px-1 py-0.5 rounded">
+                    &lt;50 KB
+                  </span>
+                </div>
+
+                {/* Zoom Inline inside Left Card on Mobile */}
+                <div className="flex items-center gap-1.5 w-full px-1">
+                  <ZoomOut className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <input
+                    type="range"
+                    min={0.8}
+                    max={2}
+                    step={0.05}
+                    value={zoom}
+                    onChange={(e) => setZoom(Number(e.target.value))}
+                    className="w-full accent-emerald-500 cursor-pointer h-1.5"
+                  />
+                  <ZoomIn className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <span className="text-[10px] font-mono text-slate-400 w-8 text-right shrink-0">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <TrustBadge className="mt-2.5 w-full max-w-md" />
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition-colors cursor-pointer"
-              >
-                <Upload className="w-4 h-4 text-emerald-400" />
-                <span>Upload Candidate Photo</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setZoom(1);
-                  setPanX(0);
-                  setPanY(0);
-                }}
-                className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-400 transition-colors cursor-pointer"
-              >
-                Reset Zoom
-              </button>
-            </div>
-
-            {/* Quick Live KB Pill */}
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] sm:text-xs font-mono font-bold">
-              <span className="text-slate-400">File Weight:</span>
-              <span className="text-emerald-400">{fileSizeKb || 42} KB</span>
-              <span className="text-[10px] text-emerald-400/80 bg-emerald-500/10 px-1.5 py-0.5 rounded">
-                Strictly &lt; 50 KB
-              </span>
-            </div>
+            <TrustBadge className="mt-2 w-full" />
           </div>
 
           {/* Right Column: Candidate Inputs & Customization */}
-          <div className="lg:col-span-6 space-y-4">
-            {/* Candidate Name Input */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                <User className="w-4 h-4 text-emerald-400" />
-                <span>Candidate Full Name (Auto-Uppercase)</span>
-              </label>
-              <input
-                type="text"
-                placeholder="E.g. AARAV R. SHARMA"
-                value={candidateName}
-                onChange={(e) => setCandidateName(e.target.value.toUpperCase())}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
-              />
-              <p className="text-[11px] text-slate-400">
-                Text automatically auto-scales to fit the white strip without clipping.
-              </p>
+          <div className="lg:col-span-6 space-y-2 sm:space-y-3">
+            {/* Candidate Name + Date (Compact Side-by-Side on Mobile) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="p-2.5 sm:p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <label className="block text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1">
+                  <User className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
+                  <span>Candidate Name</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="E.g. AARAV R. SHARMA"
+                  value={candidateName}
+                  onChange={(e) => setCandidateName(e.target.value.toUpperCase())}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs sm:text-sm font-bold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div className="p-2.5 sm:p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between gap-1">
+                  <label className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1 truncate">
+                    <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
+                    <span>Date (DOP)</span>
+                  </label>
+                  <div className="flex gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setDopDate(getTodayFormatted())}
+                      className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 hover:bg-slate-700 cursor-pointer"
+                    >
+                      Today
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDopDate(getYesterdayFormatted())}
+                      className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer"
+                    >
+                      Yday
+                    </button>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  placeholder="DD-MM-YYYY"
+                  value={dopDate}
+                  onChange={(e) => setDopDate(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs sm:text-sm font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
             </div>
 
-            {/* Date of Photo (DOP) Input */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-amber-400" />
-                  <span>Date of Photo (DD-MM-YYYY)</span>
+            {/* Optional Additional Detail + Strip Height */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="p-2.5 sm:p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <label className="block text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider">
+                  Optional: Roll No / DOB
                 </label>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setDopDate(getTodayFormatted())}
-                    className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-300 hover:bg-slate-700"
-                  >
-                    Today
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDopDate(getYesterdayFormatted())}
-                    className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700"
-                  >
-                    Yesterday
-                  </button>
+                <input
+                  type="text"
+                  placeholder="E.g. DOB: 14-07-2001"
+                  value={additionalNote}
+                  onChange={(e) => setAdditionalNote(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div className="p-2.5 sm:p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 flex flex-col justify-center">
+                <div className="flex justify-between text-[10px] sm:text-xs font-bold text-slate-300">
+                  <span>White Strip Height</span>
+                  <span className="text-emerald-400 font-mono">{stripHeightPercent}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={14}
+                  max={25}
+                  step={1}
+                  value={stripHeightPercent}
+                  onChange={(e) => setStripHeightPercent(Number(e.target.value))}
+                  className="w-full accent-emerald-500 cursor-pointer h-1.5"
+                />
+                <div className="flex justify-between text-[9px] text-slate-500 font-mono">
+                  <span>14%</span>
+                  <span className="text-emerald-400 font-bold">18% Std</span>
+                  <span>25%</span>
                 </div>
               </div>
-
-              <input
-                type="text"
-                placeholder="DD-MM-YYYY"
-                value={dopDate}
-                onChange={(e) => setDopDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
-              />
-              <p className="text-[11px] text-slate-400">
-                Notification Rule: Date must not be older than 3 months from notification release.
-              </p>
-            </div>
-
-            {/* Optional Additional Detail (Roll No / DOB) */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
-                Optional: Exam Roll Number / Reg. No / D.O.B.
-              </label>
-              <input
-                type="text"
-                placeholder="E.g. ROLL: 240501890 or DOB: 14-07-2001"
-                value={additionalNote}
-                onChange={(e) => setAdditionalNote(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-
-            {/* White Strip Height Adjustment */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="flex justify-between text-xs font-bold text-slate-300">
-                <span>Bottom White Strip Height</span>
-                <span className="text-emerald-400 font-mono">{stripHeightPercent}%</span>
-              </div>
-              <input
-                type="range"
-                min={14}
-                max={25}
-                step={1}
-                value={stripHeightPercent}
-                onChange={(e) => setStripHeightPercent(Number(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-slate-500 font-mono">
-                <span>14% (Compact)</span>
-                <span className="text-emerald-400 font-bold">18% (Official Standard)</span>
-                <span>25% (3-Line)</span>
-              </div>
-            </div>
-
-            {/* Zoom Controls */}
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3">
-              <ZoomOut className="w-4 h-4 text-slate-400" />
-              <input
-                type="range"
-                min={0.8}
-                max={2}
-                step={0.05}
-                value={zoom}
-                onChange={(e) => setZoom(Number(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer"
-              />
-              <ZoomIn className="w-4 h-4 text-slate-400" />
-              <span className="text-xs font-mono text-slate-400 w-12 text-right">
-                {Math.round(zoom * 100)}%
-              </span>
             </div>
 
             {/* Download Button */}
-            <div className="space-y-2 pt-2">
+            <div className="space-y-1.5 pt-0.5">
               <button
                 type="button"
                 onClick={handleDownload}
-                className="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 shadow-xl shadow-emerald-500/20 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 sm:py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span>Download Official Photo (JPG &lt; 50KB)</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => onOpenRazorpay && onOpenRazorpay(19, 'Official 8-Photo Printable Sheet')}
-                className="w-full py-2 px-3 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Generate 8-Photo Print Sheet (4×6 Card Ready) — ₹19</span>
-              </button>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenRazorpay && onOpenRazorpay(19, 'Official 8-Photo Printable Sheet')}
+                  className="w-full py-2 px-2 rounded-lg text-[10px] sm:text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center gap-1 transition-colors cursor-pointer truncate"
+                >
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span className="truncate">8-Photo Sheet (₹19)</span>
+                </button>
 
-              <WhatsAppShareButton fullWidth className="mt-1" />
+                <WhatsAppShareButton fullWidth size="sm" />
+              </div>
             </div>
           </div>
         </div>
