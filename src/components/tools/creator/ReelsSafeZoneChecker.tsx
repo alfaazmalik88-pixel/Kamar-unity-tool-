@@ -407,34 +407,111 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
       )}
 
       {/* Page Header */}
-      <header className="mb-3 sm:mb-4 space-y-1">
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+      <header className="mb-2 sm:mb-4 space-y-0.5 sm:space-y-1">
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-600">
           <span className="font-bold text-rose-700">Creator Tools</span>
           <span aria-hidden="true">·</span>
           <span className="font-mono tabular-nums">1080×1920 (9:16)</span>
           <span aria-hidden="true">·</span>
-          <span className="text-emerald-700 font-semibold">Client-Side Canvas</span>
+          <span className="text-emerald-700 font-semibold">Offline Canvas</span>
         </div>
-        <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+        <h1 className="text-base sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {seo.h1}
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-snug line-clamp-2 sm:line-clamp-none">{seo.subtitle}</p>
+        <p className="hidden sm:block text-sm text-slate-600 max-w-3xl leading-snug">{seo.subtitle}</p>
       </header>
 
       {/* Main Two-Column Workbench */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-        {/* Left Column: Controls */}
-        <div className="lg:col-span-5 space-y-3 sm:space-y-4">
-          {/* Platform Toggle Card */}
-          <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                1. Choose Target Platform
-              </span>
-              <Smartphone className="w-4 h-4 text-slate-400" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 items-start">
+        {/* Right Column on Desktop / Shown First Compactly on Mobile? Keep single canvas via CSS order */}
+        <div className="lg:col-span-7 lg:order-2">
+          <div className="rounded-xl bg-white border border-slate-200/90 p-2.5 sm:p-4 shadow-2xs flex flex-row lg:flex-col items-center gap-3">
+            <div className="w-[104px] sm:w-[160px] lg:w-full lg:max-w-[320px] rounded-xl overflow-hidden border-2 sm:border-4 border-slate-900 bg-slate-950 shadow-md shrink-0">
+              <canvas
+                ref={canvasRef}
+                width={CANVAS_W}
+                height={CANVAS_H}
+                className="w-full h-auto block"
+              />
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <div className="flex-1 min-w-0 w-full space-y-2 lg:text-center">
+              <div className="flex flex-wrap lg:justify-center items-center justify-between gap-1.5 text-[11px] sm:text-xs">
+                <span className="font-extrabold text-slate-900">
+                  {spec.label} (9:16)
+                </span>
+                <div className="flex items-center gap-2 font-semibold text-[10px] sm:text-xs">
+                  <span className="inline-flex items-center gap-1 text-rose-700">
+                    <span className="w-2.5 h-2.5 rounded-xs bg-rose-500/45 border border-rose-500 inline-block" />
+                    Danger
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-emerald-700">
+                    <span className="w-2.5 h-2.5 rounded-xs border-2 border-emerald-500 inline-block" />
+                    Safe
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5 text-[10px] sm:text-xs lg:hidden">
+                <div className="px-2 py-1 rounded-md bg-emerald-50 border border-emerald-200/80">
+                  <span className="text-[9px] font-semibold text-emerald-800 block leading-none">Safe Box</span>
+                  <span className="font-mono font-extrabold text-emerald-950 tabular-nums">
+                    {safeWidth}×{safeHeight}
+                  </span>
+                </div>
+                <div className="px-2 py-1 rounded-md bg-rose-50 border border-rose-200/80">
+                  <span className="text-[9px] font-semibold text-rose-800 block leading-none">Margins</span>
+                  <span className="font-mono font-bold text-rose-950 tabular-nums">
+                    T:{spec.topDangerPx} B:{spec.bottomDangerPx}
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-[10px] sm:text-xs text-slate-500">
+                Export: <span className="font-mono font-bold text-slate-700">1080×1920</span> PNG
+              </p>
+
+              {/* Quick Download on Mobile + Desktop */}
+              <div className="space-y-1.5 lg:max-w-[320px] lg:mx-auto">
+                <button
+                  type="button"
+                  onClick={handleDownloadPng}
+                  className={`w-full py-2 px-3 rounded-lg font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm ${
+                    downloadFeedback
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-sky-600 hover:bg-sky-700 text-white'
+                  }`}
+                >
+                  {downloadFeedback ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Downloaded!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Download PNG</span>
+                    </>
+                  )}
+                </button>
+                <WhatsAppShareButton fullWidth size="sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Left Column on Desktop: Platform Toggle + Upload + Display Options */}
+        <div className="lg:col-span-5 lg:order-1 space-y-2.5 sm:space-y-3">
+          {/* Platform Toggle Card */}
+          <div className="rounded-xl bg-white border border-slate-200/90 p-2.5 sm:p-4 shadow-2xs space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                1. Target Platform
+              </span>
+              <Smartphone className="w-3.5 h-3.5 text-slate-400" />
+            </div>
+
+            <div className="grid grid-cols-3 gap-1.5">
               {(['reels', 'shorts', 'tiktok'] as PlatformKey[]).map((key) => {
                 const item = PLATFORM_SPECS[key];
                 const isActive = platform === key;
@@ -443,7 +520,7 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
                     key={key}
                     type="button"
                     onClick={() => setPlatform(key)}
-                    className={`py-2 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap border ${
+                    className={`py-1.5 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap border ${
                       isActive
                         ? 'bg-[#0B192C] text-white border-[#0B192C] shadow-xs'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -455,17 +532,17 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
               })}
             </div>
 
-            {/* Exact Safe-Zone Pixel Specs */}
-            <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            {/* Exact Safe-Zone Pixel Specs (Desktop only — mobile shows beside canvas) */}
+            <div className="hidden lg:grid pt-2 border-t border-slate-100 grid-cols-2 gap-2 text-xs">
               <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200/80">
                 <span className="text-[10px] font-semibold text-emerald-800 block">Green Safe Box</span>
-                <span className="font-mono font-extrabold text-emerald-950 tabular-nums text-[11px] sm:text-xs">
+                <span className="font-mono font-extrabold text-emerald-950 tabular-nums text-xs">
                   {safeWidth} × {safeHeight} px
                 </span>
               </div>
               <div className="p-2 rounded-lg bg-rose-50 border border-rose-200/80">
                 <span className="text-[10px] font-semibold text-rose-800 block">Danger Margins</span>
-                <span className="font-mono font-bold text-rose-950 tabular-nums text-[11px] sm:text-xs">
+                <span className="font-mono font-bold text-rose-950 tabular-nums text-xs">
                   T:{spec.topDangerPx} B:{spec.bottomDangerPx} R:{spec.rightDangerPx}
                 </span>
               </div>
@@ -473,8 +550,8 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
           </div>
 
           {/* Upload Card */}
-          <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs space-y-2.5">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block">
+          <div className="rounded-xl bg-white border border-slate-200/90 p-2.5 sm:p-4 shadow-2xs space-y-2">
+            <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-700 block">
               2. Upload Image or Video Frame
             </span>
 
@@ -482,14 +559,11 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
 
             <label
               htmlFor="safezone-file-upload"
-              className="flex flex-col items-center justify-center gap-1.5 p-4 sm:p-5 rounded-xl border-2 border-dashed border-slate-300 hover:border-sky-500 bg-slate-50 hover:bg-sky-50/40 transition-colors cursor-pointer text-center"
+              className="flex flex-col items-center justify-center gap-1 p-3 sm:p-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-sky-500 bg-slate-50 hover:bg-sky-50/40 transition-colors cursor-pointer text-center"
             >
-              <Upload className="w-5 h-5 sm:w-6 sm:h-6 text-sky-600" />
+              <Upload className="w-5 h-5 text-sky-600" />
               <span className="text-xs sm:text-sm font-bold text-slate-900">
-                Tap to Upload PNG, JPG, WebP or MP4 Video
-              </span>
-              <span className="text-[11px] text-slate-500">
-                Processed locally in browser · 9:16 vertical preview
+                Tap to Upload PNG, JPG, WebP or MP4
               </span>
               <input
                 ref={fileInputRef}
@@ -502,12 +576,12 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
             </label>
 
             {fileName && (
-              <div className="flex items-center justify-between gap-2 p-3 rounded-lg bg-slate-100 text-xs">
-                <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-100 text-[11px]">
+                <div className="flex items-center gap-1.5 min-w-0">
                   {mediaType === 'video' ? (
-                    <Film className="w-4 h-4 text-sky-600 shrink-0" />
+                    <Film className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                   ) : (
-                    <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <ImageIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   )}
                   <span className="font-semibold text-slate-800 truncate">{fileName}</span>
                 </div>
@@ -516,7 +590,7 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
                   onClick={handleReset}
                   className="text-slate-600 hover:text-rose-600 font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3 h-3" />
                   <span>Reset</span>
                 </button>
               </div>
@@ -524,9 +598,9 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
 
             {/* Video Frame Scrubber when video is uploaded */}
             {mediaType === 'video' && videoDuration > 0 && (
-              <div className="p-3.5 rounded-lg bg-sky-50 border border-sky-200 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-sky-950">
-                  <span>Select Video Frame Timestamp</span>
+              <div className="p-2.5 rounded-lg bg-sky-50 border border-sky-200 space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] font-bold text-sky-950">
+                  <span>Video Frame Timestamp</span>
                   <span className="font-mono tabular-nums">
                     {videoTime.toFixed(1)}s / {videoDuration.toFixed(1)}s
                   </span>
@@ -538,146 +612,63 @@ export default function ReelsSafeZoneChecker({ onNavigate }: ReelsSafeZoneChecke
                   step={0.1}
                   value={videoTime}
                   onChange={(e) => handleScrubVideo(Number(e.target.value))}
-                  className="w-full accent-sky-600 cursor-pointer"
+                  className="w-full accent-sky-600 cursor-pointer h-1.5"
                 />
               </div>
             )}
 
             {/* Display Options */}
-            <div className="pt-3 border-t border-slate-100 space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="pt-2 border-t border-slate-100 space-y-2">
+              <div className="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onClick={() => setShowOverlay((v) => !v)}
-                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold border inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
                     showOverlay
                       ? 'bg-rose-50 text-rose-800 border-rose-200'
                       : 'bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
                   {showOverlay ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  <span>{showOverlay ? 'Overlay Visible' : 'Overlay Hidden'}</span>
+                  <span>{showOverlay ? 'Overlay ON' : 'Overlay OFF'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setShowLabels((v) => !v)}
-                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold border cursor-pointer whitespace-nowrap ${
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border cursor-pointer whitespace-nowrap ${
                     showLabels
                       ? 'bg-sky-50 text-sky-800 border-sky-200'
                       : 'bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
-                  {showLabels ? 'Labels & Icons: ON' : 'Labels & Icons: OFF'}
+                  {showLabels ? 'Labels: ON' : 'Labels: OFF'}
                 </button>
               </div>
 
               {mediaType !== 'sample' && (
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="text-slate-600 font-semibold">Frame Fit:</span>
+                <div className="flex items-center gap-1.5 text-[11px]">
+                  <span className="text-slate-600 font-semibold">Fit:</span>
                   <button
                     type="button"
                     onClick={() => setFitMode('cover')}
-                    className={`px-3 py-1.5 rounded-md font-bold cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${
                       fitMode === 'cover' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
                     }`}
                   >
-                    Fill 9:16 (Cover)
+                    Fill 9:16
                   </button>
                   <button
                     type="button"
                     onClick={() => setFitMode('contain')}
-                    className={`px-3 py-1.5 rounded-md font-bold cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${
                       fitMode === 'contain' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
                     }`}
                   >
-                    Fit Full (Contain)
+                    Fit Full
                   </button>
                 </div>
               )}
-            </div>
-          </div>
-
-          {/* Primary Download CTA */}
-          <button
-            type="button"
-            onClick={handleDownloadPng}
-            className={`w-full py-3.5 px-5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm ${
-              downloadFeedback
-                ? 'bg-emerald-600 text-white'
-                : 'bg-sky-600 hover:bg-sky-700 text-white'
-            }`}
-          >
-            {downloadFeedback ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span>Safe-Zone Preview PNG Downloaded!</span>
-              </>
-            ) : (
-              <>
-                <Download className="w-4 h-4" />
-                <span>Download Safe-Zone Preview PNG</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Right Column: Live 9:16 HTML5 Canvas Preview */}
-        <div className="lg:col-span-7">
-          <div className="rounded-xl bg-white border border-slate-200/90 p-5 shadow-2xs flex flex-col items-center">
-            <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100 text-xs">
-              <span className="font-extrabold text-slate-900">
-                Live 9:16 Canvas Preview — {spec.label}
-              </span>
-              <div className="flex items-center gap-3 font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-rose-700">
-                  <span className="w-3 h-3 rounded-xs bg-rose-500/45 border border-rose-500 inline-block" />
-                  Danger Zone
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-700">
-                  <span className="w-3 h-3 rounded-xs border-2 border-emerald-500 inline-block" />
-                  Safe Area
-                </span>
-              </div>
-            </div>
-
-            <div className="w-full max-w-[340px] sm:max-w-[360px] rounded-2xl overflow-hidden border-4 border-slate-900 bg-slate-950 shadow-lg">
-              <canvas
-                ref={canvasRef}
-                width={CANVAS_W}
-                height={CANVAS_H}
-                className="w-full h-auto block"
-              />
-            </div>
-
-            <p className="mt-3 text-xs text-slate-500 text-center">
-              Export resolution: <span className="font-mono font-bold text-slate-700 tabular-nums">1080 × 1920 px</span> (Lossless PNG)
-            </p>
-
-            <div className="mt-4 w-full max-w-[340px] space-y-2.5">
-              <button
-                type="button"
-                onClick={handleDownloadPng}
-                className={`w-full py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm ${
-                  downloadFeedback
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-sky-600 hover:bg-sky-700 text-white'
-                }`}
-              >
-                {downloadFeedback ? (
-                  <>
-                    <Check className="w-4 h-4 shrink-0" />
-                    <span>Safe-Zone Preview PNG Downloaded!</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-4 h-4 shrink-0" />
-                    <span>Download Safe-Zone Preview PNG</span>
-                  </>
-                )}
-              </button>
-
-              <WhatsAppShareButton fullWidth />
             </div>
           </div>
         </div>
