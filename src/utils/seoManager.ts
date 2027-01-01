@@ -431,7 +431,8 @@ export function syncBrowserUrl(page: PageRoute, blogSlug?: string | null, replac
         page === 'gstCalculator' && window.location.hash
           ? `${targetPath}${window.location.hash}`
           : targetPath;
-      if (replace || isAliasUrl) {
+      const shouldReplace = replace || isAliasUrl || normalizedCurrent === targetPath;
+      if (shouldReplace) {
         window.history.replaceState({ page, blogSlug: blogSlug || null }, '', targetUrl);
       } else {
         window.history.pushState({ page, blogSlug: blogSlug || null }, '', targetUrl);

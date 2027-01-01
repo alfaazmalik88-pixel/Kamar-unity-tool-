@@ -542,7 +542,11 @@ export default function App() {
   // URL Sync & Unique SEO Meta per Page/Tool/Blog
   useEffect(() => {
     if (activePage === 'blogPost') {
-      const blogObj = getBlogBySlug(activeBlogSlug) || ALL_BLOG_LIST[0];
+      const blogObj = getBlogBySlug(activeBlogSlug);
+      if (!blogObj) {
+        setActivePage('blogs');
+        return;
+      }
       applyPageSeoMeta('blogPost', blogObj);
       syncBrowserUrl('blogPost', blogObj.slug);
     } else if (
